@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数検マスター｜算数検定・数学検定 対策問題</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1f2430;--muted:#667085;--accent:#2563eb;--accent2:#f59e0b;--ok:#16a34a;--ng:#dc2626;--line:#d9e0ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+header{text-align:center;padding:18px 0 6px}
+h1{font-size:30px;margin:0;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(30,50,90,.05)}
+.card h2{font-size:17px;margin:0 0 10px}
+.gradeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gradeBtn{padding:12px 4px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink)}
+.gradeBtn small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px}
+.gradeBtn.sel{border-color:var(--accent);background:#eaf1fe;color:var(--accent)}
+.modeRow,.topicRow{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:9px 14px;border:2px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.pill.sel{border-color:var(--accent2);background:#fef3d8}
+.qMeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:8px}
+.qText{font-size:22px;line-height:1.7;font-weight:700;white-space:pre-wrap;word-break:break-word}
+.qFig{text-align:center;margin-top:10px}
+.qFig svg{max-width:100%;height:auto;background:#fff}
+.pQ .qFig{margin-top:6px}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 .18em;line-height:1.15;font-size:.8em;font-weight:700}
+.frac .top{display:block;padding:0 .3em;border-bottom:2px solid currentColor}
+.frac .bot{display:block;padding:0 .3em}
+.pProblem .frac,.pAnswer .frac{font-size:.85em}
+.pProblem .frac .top,.pAnswer .frac .top{border-bottom:1.5px solid #000}
+.ansRow{display:flex;gap:8px;margin-top:14px}
+.ansRow input{flex:1;font-size:20px;padding:12px;border:2px solid var(--line);border-radius:12px;min-width:0}
+.unit{font-size:18px;align-self:center;color:var(--muted)}
+button.main{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer}
+button.sub2{background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:11px 18px;font-size:15px;font-weight:800;cursor:pointer}
+button.gold{background:var(--accent2);color:#fff;border:none;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px;line-height:1.7;display:none}
+.feedback.ok{display:block;background:#e9f9ee;border:1px solid #bfe8cc}
+.feedback.ng{display:block;background:#fdecec;border:1px solid #f5c2c2}
+.explain{margin-top:10px;padding:12px 14px;border-radius:12px;background:#f6f8ff;border:1px solid var(--line);font-size:15px;line-height:1.8;display:none;white-space:pre-wrap}
+.stats{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.stats b{color:var(--ink)}
+.progress{height:10px;background:#e6ebf5;border-radius:99px;overflow:hidden;margin-top:8px}
+.progress>div{height:100%;background:var(--accent);width:0%}
+.resultBig{font-size:26px;font-weight:800;text-align:center;line-height:1.6}
+.note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
+.hidden{display:none!important}
+/* ===== 印刷用プリント ===== */
+#printSheet{background:#fff;color:#000;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px;box-shadow:0 2px 10px rgba(30,50,90,.05)}
+#printSheet .sheetHead{border-bottom:3px double #000;padding-bottom:8px;margin-bottom:6px}
+#printSheet .sheetTitle{font-size:22px;font-weight:800}
+#printSheet .sheetMeta{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+#printSheet .blank{display:inline-block;border-bottom:1px solid #000;min-width:150px}
+#printSheet .blankS{display:inline-block;border-bottom:1px solid #000;min-width:70px}
+.pProblem{border-bottom:1px solid #bbb;padding:10px 2px 12px;page-break-inside:avoid}
+.pProblem .pNum{font-weight:800;font-size:16px}
+.pProblem .pTopic{color:#555;font-size:12px;margin-left:6px}
+.pProblem .pQ{font-size:16px;line-height:1.8;margin-top:4px;white-space:pre-wrap}
+.pProblem .pWork{height:34px;border:1px dashed #ccc;margin-top:6px}
+.pProblem .pAns{margin-top:6px;font-size:15px;text-align:right}
+.pProblem .pAnsLine{display:inline-block;border-bottom:1.5px solid #000;min-width:130px;margin:0 4px}
+.pAnswer{font-size:14px;line-height:1.8;padding:7px 2px;border-bottom:1px solid #ccc;page-break-inside:avoid;white-space:pre-wrap}
+.pageBreak{page-break-before:always}
+.secHead{font-size:18px;font-weight:800;border:2px solid #000;padding:8px 10px;margin:14px 0 4px}
+.secHead small{display:block;font-size:13px;font-weight:400;margin-top:2px}
+.ansSheet{width:100%;border-collapse:collapse;margin-top:8px}
+.ansSheet td{border:1.5px solid #000;padding:6px;font-size:13.5px;width:33.3%;height:32px}
+/* ===== 解答・解説の compact 配置と空白ページ ===== */
+.blankPage{break-before:page;break-after:page;height:1px}
+.ansCols{column-count:2;column-gap:18px}
+.ansCols .pAnswer{font-size:11.5px;line-height:1.5;padding:4px 2px}
+.ansSheet .aNum{font-weight:800;margin-right:8px}
+.ansSheet .aLine{display:inline-block;border-bottom:1.5px solid #000;min-width:48%}
+body.printing{background:#fff}
+body.printing .wrap{max-width:none;padding:0}
+body.printing header,body.printing .card{display:none!important}
+body.printing #printSheet{display:block!important;border:none!important;box-shadow:none!important;margin:0!important;padding:0!important}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  header,.card{display:none!important}
+  #printSheet{display:block!important;border:none!important;box-shadow:none!important;margin:0!important;padding:0!important}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🧮 数検マスター</h1>
+<div class="sub">算数検定（11級〜6級）・数学検定（5級〜3級）の本番形式で解く対策アプリ<br>問題数・検定時間・合格基準は実際の検定と同じです</div>
+</header>
+
+<div class="card">
+<h2>① 級を選ぶ</h2>
+<div class="gradeGrid" id="gradeGrid"></div>
+</div>
+
+<div class="card">
+<h2>② 本番形式で解く</h2>
+<div class="sub" style="text-align:left;margin:0 0 12px" id="examInfo"></div>
+<button class="gold" id="btnStartExam" style="width:100%;font-size:19px;padding:16px">🏆 本番形式をはじめる</button>
+<div class="note">タイマーが動きます。時間切れで自動的に終了します。5〜3級は1次（計算）のあと2次（数理）へ進みます。</div>
+</div>
+
+<div class="card hidden" id="qCard">
+<div class="qMeta"><span id="qLabel">問題</span><span id="timer" style="font-weight:800;color:var(--ng)"></span><span id="qCount"></span></div>
+<div class="progress hidden" id="testProgWrap"><div id="testProg"></div></div>
+<div class="qText" id="qText"></div>
+<div class="ansRow">
+<input id="ansInput" type="text" inputmode="decimal" placeholder="答えを入力（分数は 3/4 の形でもOK）" autocomplete="off">
+<span class="unit" id="ansUnit"></span>
+</div>
+<div class="ansRow">
+<button class="main" id="btnCheck">こたえ合わせ</button>
+<button class="sub2 hidden" id="btnNext">つぎの問題へ ➔</button>
+</div>
+<div class="feedback" id="feedback"></div>
+<div class="explain" id="explain"></div>
+<div class="note">※ 本アプリの問題は、検定の出題範囲と形式を参考に自動生成したオリジナル問題です。過去問そのものではありません。分数は「3/4」、小数は「0.75」のどちらでも答えられます。</div>
+</div>
+
+<div class="card">
+<h2>③ 印刷用プリント（紙で解く）</h2>
+<div class="sub" style="text-align:left;margin:0 0 10px">選んだ級の本番形式で、紙のプリントも作れます。解答・解説は問題のあとの別ページに入ります。</div>
+<div class="modeRow">
+<button class="pill sel" id="pAnsToggle">解答・解説つき（別ページ）</button>
+</div>
+<div class="ansRow">
+<button class="main" id="btnMakeExamPrint">🏆 本番形式プリントを作る</button>
+<button class="gold hidden" id="btnDoPrint">印刷する</button>
+</div>
+<div class="note" id="examPrintInfo"></div>
+</div>
+
+<div class="card hidden" id="resultCard">
+<div class="resultBig" id="resultText"></div>
+<div class="sub" style="text-align:center" id="resultSub"></div>
+<div class="ansRow" style="justify-content:center">
+<button class="gold" id="btnRetry">もう一度テスト</button>
+<button class="sub2" id="btnBackPractice">級を選び直す</button>
+</div>
+</div>
+
+<div id="printSheet" class="hidden"></div>
+</div>
+
+<script>
+"use strict";
+/* ========= ユーティリティ ========= */
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=arr=>arr[R(0,arr.length-1)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;}
+function fracStr(n,d){const g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d;}return d===1?String(n):n+"/"+d;}
+function dec(n){return Math.round(n*10000)/10000;}
+function fmt(n){if(typeof n==="string")return n;const v=dec(n);return Number.isInteger(v)?String(v):String(v);}
+function parseAns(s){
+  if(s==null)return NaN;
+  s=String(s).trim().replace(/，/g,"").replace(/,/g,"").replace(/－/g,"-").replace(/．/g,".");
+  if(!s)return NaN;
+  const m=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
+  if(m)return parseFloat(m[1])/parseFloat(m[2]);
+  return parseFloat(s);
+}
+function checkAns(input,ans){
+  const v=parseAns(input);
+  if(isNaN(v))return false;
+  const a=typeof ans==="string"?parseAns(ans):ans;
+  return Math.abs(v-a)<0.011;
+}
+/* 問題オブジェクト: {topic, q, ans(数値または"a/b"), unit, ex} */
+/* ========= 問題ジェネレーター ========= */
+const GEN={
+"11":[
+ {topic:"たし算",gen(){const a=R(2,9),b=R(2,9);return{q:`${a} ＋ ${b} は いくつですか。`,ans:a+b,unit:"",ex:`${a}から ${b}つ 数えると ${a+b} になります。\n${a} ＋ ${b} ＝ ${a+b}`};}},
+ {topic:"ひき算",gen(){const a=R(6,18),b=R(2,a-1);return{q:`${a} － ${b} は いくつですか。`,ans:a-b,unit:"",ex:`${a}から ${b}を 引くと ${a-b} になります。\n${a} － ${b} ＝ ${a-b}`};}},
+ {topic:"たし算（文章）",gen(){const item=pick([["りんご", "こ"],["みかん","こ"],["えんぴつ","ほん"],["シール","まい"]]);const a=R(3,9),b=R(2,8);return{q:`${item[0]}が ${a}${item[1]} あります。${b}${item[1]} もらいました。ぜんぶで 何${item[1]}に なりますか。`,ans:a+b,unit:item[1],ex:`ぜんぶの数は たし算です。\n${a} ＋ ${b} ＝ ${a+b}`};}},
+ {topic:"ひき算（文章）",gen(){const a=R(8,17),b=R(2,7);return{q:`あめが ${a}こ あります。${b}こ 食べました。のこりは 何こですか。`,ans:a-b,unit:"こ",ex:`のこりは ひき算です。\n${a} － ${b} ＝ ${a-b}`};}},
+ {topic:"数の順番",gen(){const a=R(3,15);return{q:`${a} の つぎの 数は いくつですか。`,ans:a+1,unit:"",ex:`数は 1ずつ 大きくなります。${a}の つぎは ${a+1} です。`};}},
+ {topic:"いくつといくつ",gen(){const a=R(5,10),b=R(1,a-1);return{q:`${a} は ${b} と いくつで できていますか。`,ans:a-b,unit:"",ex:`${b} ＋ □ ＝ ${a} なので、□ ＝ ${a} － ${b} ＝ ${a-b} です。`};}},
+],
+"10":[
+ {topic:"たし算（2けた）",gen(){const a=R(12,89),b=R(11,89);return{q:`${a} ＋ ${b} を 計算しなさい。`,ans:a+b,unit:"",ex:`一の位：${a%10}＋${b%10}、十の位：${Math.floor(a/10)}＋${Math.floor(b/10)} を合わせます。\n${a} ＋ ${b} ＝ ${a+b}`};}},
+ {topic:"ひき算（2けた）",gen(){const a=R(25,98),b=R(11,a-5);return{q:`${a} － ${b} を 計算しなさい。`,ans:a-b,unit:"",ex:`位ごとに計算します（たりない時は十の位から借ります）。\n${a} － ${b} ＝ ${a-b}`};}},
+ {topic:"かけ算（九九）",gen(){const a=R(2,9),b=R(2,9);return{q:`${a} × ${b} を 計算しなさい。`,ans:a*b,unit:"",ex:`${a}の段の九九です。${a} × ${b} ＝ ${a*b}`};}},
+ {topic:"長さの単位",gen(){const a=R(2,15);return{q:`${a} cm は 何 mm ですか。`,ans:a*10,unit:"mm",ex:`1 cm ＝ 10 mm なので、${a} × 10 ＝ ${a*10} mm です。`};}},
+ {topic:"たし算（文章）",gen(){const a=R(21,68),b=R(15,59);return{q:`本が ${a}さつ あります。${b}さつ 買いました。全部で 何さつに なりますか。`,ans:a+b,unit:"さつ",ex:`全部の数は たし算です。\n${a} ＋ ${b} ＝ ${a+b}`};}},
+ {topic:"時刻",gen(){const h=R(1,11),m=pick([0,10,20,30,40,50]);const add=pick([10,20,30]);let nh=h,nm=m+add;if(nm>=60){nm-=60;nh+=1;}return{q:`いま ${h}時${m===0?"":m+"分"} です。${add}分後は何時何分ですか。答えは「時」の数字だけを書きなさい。`,ans:nh,unit:"時",ex:`${m}分 ＋ ${add}分 ＝ ${m+add}分。60分をこえると1時間進みます。答えの時は ${nh}時 です。`};}},
+],
+"9":[
+ {topic:"かけ算（2けた×1けた）",gen(){const a=R(12,49),b=R(3,9);return{q:`${a} × ${b} を計算しなさい。`,ans:a*b,unit:"",ex:`${a} × ${b} ＝ ${Math.floor(a/10)*10} × ${b} ＋ ${a%10} × ${b} ＝ ${Math.floor(a/10)*10*b} ＋ ${a%10*b} ＝ ${a*b}`};}},
+ {topic:"わり算",gen(){const b=R(3,9),c=R(3,9);const a=b*c;return{q:`${a} ÷ ${b} を計算しなさい。`,ans:c,unit:"",ex:`${b} × □ ＝ ${a} になる □ を探します。${b} × ${c} ＝ ${a} なので ${c} です。`};}},
+ {topic:"小数のたし算",gen(){const a=dec(R(11,89)/10),b=dec(R(11,59)/10);return{q:`${fmt(a)} ＋ ${fmt(b)} を計算しなさい。`,ans:dec(a+b),unit:"",ex:`小数点の位置をそろえて計算します。\n${fmt(a)} ＋ ${fmt(b)} ＝ ${fmt(a+b)}`};}},
+ {topic:"面積（長方形）",gen(){const a=R(3,12),b=R(3,9);return{q:`たて ${a} cm、横 ${b} cm の長方形の面積を求めなさい。`,ans:a*b,unit:"cm²",ex:`長方形の面積 ＝ たて × 横\n${a} × ${b} ＝ ${a*b} cm²`};}},
+ {topic:"わり算（文章）",gen(){const b=R(3,8),c=R(4,9);const a=b*c;return{q:`クッキーが ${a}まい あります。${b}人に同じ数ずつ分けると、1人何まいになりますか。`,ans:c,unit:"まい",ex:`1人分は わり算です。\n${a} ÷ ${b} ＝ ${c}`};}},
+ {topic:"大きな数",gen(){const a=R(2,9);return{q:`${a}万 は、1000 を何個集めた数ですか。`,ans:a*10,unit:"個",ex:`1万 ＝ 10000 で、1000が10個分です。\n${a}万 はその ${a}倍なので、1000が 10 × ${a} ＝ ${a*10} 個分です。`};}},
+],
+"8":[
+ {topic:"わり算（2けた÷1けた）",gen(){const b=R(3,9),c=R(11,29);const a=b*c;return{q:`${a} ÷ ${b} を計算しなさい。`,ans:c,unit:"",ex:`${b} × ${c} ＝ ${a} なので、${a} ÷ ${b} ＝ ${c} です。`};}},
+ {topic:"小数×整数",gen(){const a=dec(R(12,89)/10),b=R(3,9);return{q:`${fmt(a)} × ${b} を計算しなさい。`,ans:dec(a*b),unit:"",ex:`小数点を考えずに ${Math.round(a*10)} × ${b} ＝ ${Math.round(a*10)*b}、小数点をもどして ${fmt(a*b)} です。`};}},
+ {topic:"分数のたし算",gen(){const d=pick([5,6,7,8,9,10,12]);const a=R(1,Math.floor(d/2)),b=R(1,d-a-1);if(gcd(a,d)!==1||gcd(b,d)!==1)return GEN["8"][2].gen();return{q:`${a}/${d} ＋ ${b}/${d} を計算しなさい（答えは分数でも小数でもよい）。`,ans:dec((a+b)/d),unit:"",ex:`分母はそのまま、分子を足します。\n(${a}＋${b})/${d} ＝ ${fracStr(a+b,d)}`};}},
+ {topic:"角度",gen(){const a=R(25,75),b=R(30,70);const ans=180-a-b;return{q:`三角形の2つの角が ${a}° と ${b}° のとき、残りの角は何度ですか。`,ans:ans,unit:"°",ex:`三角形の3つの角の合計は180°です。\n180 － ${a} － ${b} ＝ ${ans}°`};}},
+ {topic:"がい数（四捨五入）",gen(){const a=R(1234,9876);const ans=Math.round(a/100)*100;return{q:`${a} を百の位までの がい数にしなさい。`,ans:ans,unit:"",ex:`十の位の数字を見て四捨五入します。\n${a} → ${ans}`};}},
+ {topic:"面積（正方形・長方形）",gen(){const a=R(4,15);return{q:`1辺が ${a} cm の正方形の面積を求めなさい。`,ans:a*a,unit:"cm²",ex:`正方形の面積 ＝ 1辺 × 1辺\n${a} × ${a} ＝ ${a*a} cm²`};}},
+],
+"7":[
+ {topic:"小数×小数",gen(){const a=dec(R(12,49)/10),b=dec(R(2,9)/10);return{q:`${fmt(a)} × ${fmt(b)} を計算しなさい。`,ans:dec(a*b),unit:"",ex:`小数点を考えずに計算し、あとで小数点以下のけた数（合計${(String(a).split(".")[1]||"").length+(String(b).split(".")[1]||"").length}けた）だけ左へ動かします。\n答えは ${fmt(a*b)} です。`};}},
+ {topic:"平均",gen(){const n=pick([4,5]);const vals=[];let s=0;const avg=R(12,48);for(let i=0;i<n-1;i++){const v=R(5,60);vals.push(v);s+=v;}const last=avg*n-s;if(last<=0||last>90)return GEN["7"][1].gen();vals.push(last);return{q:`テストの点数が ${vals.join("点、")}点 のとき、平均は何点ですか。`,ans:avg,unit:"点",ex:`平均 ＝ 合計 ÷ 個数\n合計は ${vals.join("＋")} ＝ ${avg*n}点、${avg*n} ÷ ${n} ＝ ${avg}点 です。`};}},
+ {topic:"割合（百分率）",gen(){const base=pick([40,50,80,100,200,400]);const p=pick([10,20,25,30,40,50,60,75]);const ans=base*p/100;return{q:`${base} の ${p}% はいくつですか。`,ans:ans,unit:"",ex:`${p}% は ${p/100}倍です。\n${base} × ${p/100} ＝ ${ans}`};}},
+ {topic:"分数×整数",gen(){const d=pick([3,4,5,6,8]);const a=R(1,d-1);const b=R(2,6);if(gcd(a,d)!==1)return GEN["7"][3].gen();return{q:`${a}/${d} × ${b} を計算しなさい（答えは分数でも小数でもよい）。`,ans:dec(a*b/d),unit:"",ex:`分子に整数をかけます。\n${a}×${b}/${d} ＝ ${fracStr(a*b,d)}`};}},
+ {topic:"体積（直方体）",gen(){const a=R(3,9),b=R(3,8),c=R(2,6);return{q:`たて ${a} cm、横 ${b} cm、高さ ${c} cm の直方体の体積を求めなさい。`,ans:a*b*c,unit:"cm³",ex:`直方体の体積 ＝ たて × 横 × 高さ\n${a} × ${b} × ${c} ＝ ${a*b*c} cm³`};}},
+ {topic:"速さ",gen(){const t=R(2,5),v=R(30,70);const d=v*t;return{q:`時速 ${v} km の自動車が ${t} 時間進むと、何 km 進みますか。`,ans:d,unit:"km",ex:`道のり ＝ 速さ × 時間\n${v} × ${t} ＝ ${d} km`};}},
+ {topic:"単位換算",gen(){const a=pick([2,3,4,5,6,8]);return{q:`${a} L は何 mL ですか。`,ans:a*1000,unit:"mL",ex:`1 L ＝ 1000 mL なので、${a} × 1000 ＝ ${a*1000} mL です。`};}},
+],
+"6":[
+ {topic:"分数×分数",gen(){const a=R(1,5),b=pick([3,4,5,6,7,8]),c=R(1,5),d=pick([3,4,5,6,7,8,9]);if(gcd(a,b)!==1||gcd(c,d)!==1)return GEN["6"][0].gen();return{q:`${a}/${b} × ${c}/${d} を計算しなさい（答えは分数でも小数でもよい）。`,ans:dec(a*c/(b*d)),unit:"",ex:`分子どうし、分母どうしをかけます。\n${a}×${c} / ${b}×${d} ＝ ${fracStr(a*c,b*d)}`};}},
+ {topic:"分数÷分数",gen(){const a=R(1,5),b=pick([3,4,5,6]),c=R(1,5),d=pick([2,3,4,5,6]);if(gcd(a,b)!==1||gcd(c,d)!==1)return GEN["6"][1].gen();return{q:`${a}/${b} ÷ ${c}/${d} を計算しなさい（答えは分数でも小数でもよい）。`,ans:dec(a*d/(b*c)),unit:"",ex:`わる数の分母と分子を入れかえてかけます。\n${a}/${b} × ${d}/${c} ＝ ${fracStr(a*d,b*c)}`};}},
+ {topic:"比",gen(){const k=R(2,6);let a=R(2,7),b=R(2,7);if(gcd(a,b)!==1)return GEN["6"][2].gen();return{q:`比 ${a*k} : ${b*k} を、最も簡単な整数の比に直したとき、前の項（左の数）はいくつですか。`,ans:a,unit:"",ex:`両方を ${k} でわります。\n${a*k} : ${b*k} ＝ ${a} : ${b} なので、前の項は ${a} です。`};}},
+ {topic:"比例（xを求める）",gen(){const a=R(2,8),b=R(2,9),k=R(2,6);const ans=a*k;return{q:`${a} : ${b} ＝ x : ${b*k} のとき、x の値を求めなさい。`,ans:ans,unit:"",ex:`右の比の後項（${b*k}）は、左の後項（${b}）の ${k}倍です。\n前項も ${k}倍になるので、x ＝ ${a} × ${k} ＝ ${ans} です。`};}},
+ {topic:"円の面積",gen(){const r=pick([2,3,4,5,6,7,8,10]);const ans=dec(r*r*3.14);return{q:`半径 ${r} cm の円の面積を求めなさい（円周率は3.14）。`,ans:ans,unit:"cm²",ex:`円の面積 ＝ 半径 × 半径 × 3.14\n${r} × ${r} × 3.14 ＝ ${fmt(ans)} cm²`};}},
+ {topic:"割合（文章）",gen(){const base=pick([200,300,400,500,600,800]);const p=pick([15,20,30,35,40,45]);const ans=base*p/100;return{q:`定員 ${base} 人の会場に、定員の ${p}% の人が入りました。入った人は何人ですか。`,ans:ans,unit:"人",ex:`もとにする量 × 割合 です。\n${base} × ${p/100} ＝ ${ans} 人`};}},
+ {topic:"速さ（分速）",gen(){const t=R(3,9),v=pick([60,70,80,90,100,120]);return{q:`分速 ${v} m で ${t} 分歩くと、何 m 進みますか。`,ans:v*t,unit:"m",ex:`道のり ＝ 速さ × 時間\n${v} × ${t} ＝ ${v*t} m`};}},
+],
+"5":[
+ {topic:"正負の数",kind:"calc",gen(){const a=R(3,15),b=R(4,18);const mode=R(0,2);if(mode===0)return{q:`(－${a}) ＋ (＋${b}) を計算しなさい。`,ans:b-a,unit:"",ex:`符号の違う数の和は、絶対値の大きい方から小さい方を引いて、大きい方の符号をつけます。\n答えは ${b-a} です。`};if(mode===1){const c=R(2,9);return{q:`(－${a}) × (＋${c}) を計算しなさい。`,ans:-a*c,unit:"",ex:`符号が違うかけ算の答えはマイナスになります。\n${a} × ${c} ＝ ${a*c} なので、答えは －${a*c} です。`};}return{q:`${a} － (－${b}) を計算しなさい。`,ans:a+b,unit:"",ex:`マイナスを引くことは、プラスを足すことと同じです。\n${a} ＋ ${b} ＝ ${a+b}`};}},
+ {topic:"文字式の値",kind:"calc",gen(){const a=R(2,6),x=R(2,9),b=R(1,12);return{q:`x ＝ ${x} のとき、${a}x ＋ ${b} の値を求めなさい。`,ans:a*x+b,unit:"",ex:`x に ${x} を代入します。\n${a} × ${x} ＋ ${b} ＝ ${a*x} ＋ ${b} ＝ ${a*x+b}`};}},
+ {topic:"一次方程式",kind:"calc",gen(){const x=R(2,12),a=R(2,9),b=R(1,20);const c=a*x+b;return{q:`方程式 ${a}x ＋ ${b} ＝ ${c} の解を求めなさい。`,ans:x,unit:"",ex:`${b} を移項して ${a}x ＝ ${c} － ${b} ＝ ${a*x}\n両辺を ${a} でわって x ＝ ${x}`};}},
+ {topic:"比例",kind:"applied",gen(){const a=R(2,9),x=R(2,12);return{q:`y は x に比例し、y ＝ ${a}x と表されます。x ＝ ${x} のときの y の値を求めなさい。`,ans:a*x,unit:"",ex:`x ＝ ${x} を代入します。\ny ＝ ${a} × ${x} ＝ ${a*x}`};}},
+ {topic:"円周・おうぎ形",kind:"applied",gen(){const r=pick([2,3,4,5,6,10]);return{q:`半径 ${r} cm の円の周の長さを求めなさい（円周率は π とし、答えは π を除いた係数を書きなさい。例：6π なら 6）。`,ans:2*r,unit:"（係数）",ex:`円周 ＝ 直径 × π ＝ 2 × ${r} × π ＝ ${2*r}π cm。係数は ${2*r} です。`};}},
+ {topic:"空間図形（体積）",kind:"applied",gen(){const a=R(2,8),b=R(2,8),c=R(2,9);return{q:`たて ${a} cm、横 ${b} cm、高さ ${c} cm の直方体の体積を求めなさい。`,ans:a*b*c,unit:"cm³",ex:`直方体の体積 ＝ たて × 横 × 高さ\n${a} × ${b} × ${c} ＝ ${a*b*c} cm³`};}},
+ {topic:"平均・資料",kind:"applied",gen(){const vals=[R(2,9),R(3,9),R(4,10),R(2,8)];const s=vals.reduce((p,c)=>p+c,0);if(s%4!==0)return GEN["5"][6].gen();return{q:`データ ${vals.join("、")} の平均値を求めなさい。`,ans:s/4,unit:"",ex:`平均 ＝ 合計 ÷ 個数\n(${vals.join("＋")}) ÷ 4 ＝ ${s} ÷ 4 ＝ ${s/4}`};}},
+],
+"4":[
+ {topic:"連立方程式",kind:"calc",gen(){const x=R(2,9),y=R(2,9);let a=R(2,5),b=R(2,5);if(a===b)b=a+1;const s1=x+y,s2=a*x+b*y;return{q:`連立方程式「x ＋ y ＝ ${s1}」「${a}x ＋ ${b}y ＝ ${s2}」の解のうち、x の値を求めなさい。`,ans:x,unit:"",ex:`1つ目の式を ${a}倍すると ${a}x ＋ ${a}y ＝ ${a*s1}。2つ目の式との差を取ると (${b}－${a})y ＝ ${s2} － ${a*s1} となり y ＝ ${y} が分かります。\nx ＝ ${s1} － ${y} ＝ ${x} です。`};}},
+ {topic:"一次関数",kind:"applied",gen(){const a=R(2,6),b=R(1,10),x=R(2,8);return{q:`一次関数 y ＝ ${a}x ＋ ${b} について、x ＝ ${x} のときの y の値を求めなさい。`,ans:a*x+b,unit:"",ex:`x ＝ ${x} を代入します。\ny ＝ ${a} × ${x} ＋ ${b} ＝ ${a*x+b}`};}},
+ {topic:"変化の割合",kind:"calc",gen(){const a=R(2,9);return{q:`一次関数 y ＝ ${a}x ＋ ${R(1,9)} の変化の割合を求めなさい。`,ans:a,unit:"",ex:`一次関数 y ＝ ax ＋ b の変化の割合は a です。答えは ${a} です。`};}},
+ {topic:"確率",kind:"applied",gen(){const n=pick([4,5,6,8,10]);const k=R(1,n-1);if(gcd(k,n)!==1)return GEN["4"][3].gen();return{q:`赤玉 ${k} 個、白玉 ${n-k} 個が入った袋から1個取り出すとき、赤玉が出る確率を求めなさい（答えは分数でも小数でもよい）。`,ans:dec(k/n),unit:"",ex:`確率 ＝ 赤玉の数 ÷ 全体の数\n${k} / ${n} ＝ ${fracStr(k,n)}`};}},
+ {topic:"平行線と角",kind:"applied",gen(){const a=R(35,140);return{q:`2つの平行な直線に1本の直線が交わっています。1つの角が ${a}° のとき、その同位角は何度ですか。`,ans:a,unit:"°",ex:`平行な直線の同位角は等しいので、${a}° です。`};}},
+ {topic:"多項式の計算",kind:"calc",gen(){const a=R(2,9),b=R(2,9),x=R(2,6);return{q:`x ＝ ${x} のとき、${a}x ＋ ${b}x の値を求めなさい。`,ans:(a+b)*x,unit:"",ex:`同類項をまとめると (${a}＋${b})x ＝ ${a+b}x です。\nx ＝ ${x} を代入して ${a+b} × ${x} ＝ ${(a+b)*x}`};}},
+],
+"3":[
+ {topic:"二次方程式",kind:"calc",gen(){const r1=R(1,8),r2=R(1,8);if(r1===r2)return GEN["3"][0].gen();const b=r1+r2,c=r1*r2;const big=Math.max(r1,r2);return{q:`方程式 x² － ${b}x ＋ ${c} ＝ 0 の解のうち、大きい方を求めなさい。`,ans:big,unit:"",ex:`因数分解すると (x － ${r1})(x － ${r2}) ＝ 0 となります。\n解は x ＝ ${r1}、${r2} で、大きい方は ${big} です。`};}},
+ {topic:"平方根",kind:"calc",gen(){const a=R(2,12);return{q:`√${a*a} の値を求めなさい。`,ans:a,unit:"",ex:`√(a²) ＝ a（a＞0）です。${a*a} は ${a} の2乗なので、答えは ${a} です。`};}},
+ {topic:"平方根の計算",kind:"calc",gen(){const a=R(2,9),b=R(2,9);return{q:`√${a} × √${b} の値を、√の中の数を1つにまとめた形「√n」の n で答えなさい。`,ans:a*b,unit:"（√の中）",ex:`√a × √b ＝ √(a×b) です。\n√${a} × √${b} ＝ √${a*b} なので n ＝ ${a*b} です。`};}},
+ {topic:"三平方の定理",kind:"applied",gen(){const triples=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]];const t=pick(triples);const k=pick([1,1,2]);const a=t[0]*k,b=t[1]*k,c=t[2]*k;return{q:`直角三角形の2辺が ${a} cm、${b} cm のとき、斜辺の長さを求めなさい。`,ans:c,unit:"cm",ex:`三平方の定理より、斜辺² ＝ ${a}² ＋ ${b}² ＝ ${a*a} ＋ ${b*b} ＝ ${c*c}\nよって斜辺 ＝ ${c} cm です。`};}},
+ {topic:"二次関数",kind:"applied",gen(){const a=R(2,5),x=R(2,6);return{q:`関数 y ＝ ${a}x² について、x ＝ ${x} のときの y の値を求めなさい。`,ans:a*x*x,unit:"",ex:`x ＝ ${x} を代入します。\ny ＝ ${a} × ${x}² ＝ ${a} × ${x*x} ＝ ${a*x*x}`};}},
+ {topic:"展開",kind:"calc",gen(){const a=R(2,9),b=R(2,9),x=R(1,5);return{q:`x ＝ ${x} のとき、(x ＋ ${a})(x ＋ ${b}) の値を求めなさい。`,ans:(x+a)*(x+b),unit:"",ex:`x に ${x} を代入します。\n(${x} ＋ ${a})(${x} ＋ ${b}) ＝ ${x+a} × ${x+b} ＝ ${(x+a)*(x+b)}`};}},
+ {topic:"相似（面積比）",kind:"applied",gen(){const k=R(2,4),a=R(3,10);return{q:`相似比 ${1} : ${k} の2つの図形があります。小さい方の面積が ${a} cm² のとき、大きい方の面積を求めなさい。`,ans:a*k*k,unit:"cm²",ex:`面積比は相似比の2乗で ${1} : ${k*k} です。\n${a} × ${k*k} ＝ ${a*k*k} cm²`};}},
+],
+};
+
+/* ===== 図・グラフ問題（過去問の出題形式に合わせた図形・グラフ・資料の分野） ===== */
+function svgClock(h,m){
+  const cx=60,cy=60,r=52;let s='<svg width="120" height="120" viewBox="0 0 120 120">';
+  s+='<circle cx="60" cy="60" r="52" fill="white" stroke="#333" stroke-width="2.5"/>';
+  for(let i=0;i<12;i++){const a=i*30*Math.PI/180,x1=cx+Math.sin(a)*(r-8),y1=cy-Math.cos(a)*(r-8),x2=cx+Math.sin(a)*r,y2=cy-Math.cos(a)*r;s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#333" stroke-width="2"/>';}
+  const ha=((h%12)+m/60)*30*Math.PI/180, ma=m*6*Math.PI/180;
+  s+='<line x1="60" y1="60" x2="'+(cx+Math.sin(ha)*30).toFixed(1)+'" y2="'+(cy-Math.cos(ha)*30).toFixed(1)+'" stroke="#333" stroke-width="4.5" stroke-linecap="round"/>';
+  s+='<line x1="60" y1="60" x2="'+(cx+Math.sin(ma)*44).toFixed(1)+'" y2="'+(cy-Math.cos(ma)*44).toFixed(1)+'" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>';
+  s+='<circle cx="60" cy="60" r="3.5" fill="#333"/></svg>';
+  return s;
+}
+function svgBars(labels,values,step,maxV){
+  const W=280,H=170,bx=42,by=140,bh=110,bw=36,gap=(W-bx-16-labels.length*bw)/((labels.length-1)||1);
+  let s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
+  for(let v=0;v<=maxV;v+=step){const y=by-bh*v/maxV;s+='<line x1="'+bx+'" y1="'+y+'" x2="'+(W-8)+'" y2="'+y+'" stroke="#bbb" stroke-width="1"/><text x="'+(bx-5)+'" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="#333">'+v+'</text>';}
+  s+='<line x1="'+bx+'" y1="'+by+'" x2="'+(W-8)+'" y2="'+by+'" stroke="#333" stroke-width="1.8"/>';
+  values.forEach((v,i)=>{const x=bx+8+i*(bw+gap),hgt=bh*v/maxV;s+='<rect x="'+x+'" y="'+(by-hgt)+'" width="'+bw+'" height="'+hgt+'" fill="#7fb2e0" stroke="#33506e" stroke-width="1.5"/><text x="'+(x+bw/2)+'" y="'+(by+16)+'" font-size="11.5" text-anchor="middle" fill="#333">'+labels[i]+'</text>';});
+  return s+'</svg>';
+}
+function svgLineGraph(times,vals,maxV,unit){
+  const W=290,H=175,bx=40,by=142,bh=112,stepX=(W-bx-18)/(times.length-1);
+  let s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
+  for(let v=0;v<=maxV;v+=5){const y=by-bh*v/maxV;s+='<line x1="'+bx+'" y1="'+y+'" x2="'+(W-10)+'" y2="'+y+'" stroke="#bbb"/><text x="'+(bx-5)+'" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="#333">'+v+'</text>';}
+  s+='<text x="6" y="16" font-size="11" fill="#333">（'+unit+'）</text>';
+  s+='<line x1="'+bx+'" y1="'+by+'" x2="'+(W-10)+'" y2="'+by+'" stroke="#333" stroke-width="1.8"/>';
+  let pts=vals.map((v,i)=>[(bx+i*stepX).toFixed(1),(by-bh*v/maxV).toFixed(1)]);
+  s+='<polyline points="'+pts.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="#d2691e" stroke-width="2.2"/>';
+  pts.forEach((p,i)=>{s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#d2691e"/><text x="'+p[0]+'" y="'+(by+16)+'" font-size="11.5" text-anchor="middle" fill="#333">'+times[i]+'時</text>';});
+  return s+'</svg>';
+}
+function svgAngle(deg){
+  const ox=40,oy=110,len=105,a=-deg*Math.PI/180;
+  const x2=ox+Math.cos(a)*len,y2=oy+Math.sin(a)*len;
+  const ax=ox+Math.cos(a)*38,ay=oy+Math.sin(a)*38;
+  let s='<svg width="240" height="140" viewBox="0 0 240 140">';
+  s+='<line x1="'+ox+'" y1="'+oy+'" x2="'+(ox+len+25)+'" y2="'+oy+'" stroke="#333" stroke-width="2.2"/>';
+  s+='<line x1="'+ox+'" y1="'+oy+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#333" stroke-width="2.2"/>';
+  s+='<path d="M '+(ox+38)+' '+oy+' A 38 38 0 0 0 '+ax.toFixed(1)+' '+ay.toFixed(1)+'" fill="none" stroke="#d2691e" stroke-width="2"/>';
+  s+='<text x="'+(ox+52)+'" y="'+(oy-10)+'" font-size="14" fill="#d2691e">？</text></svg>';
+  return s;
+}
+function svgCircleD(d){
+  let s='<svg width="170" height="140" viewBox="0 0 170 140">';
+  s+='<circle cx="85" cy="62" r="52" fill="white" stroke="#333" stroke-width="2.2"/>';
+  s+='<line x1="33" y1="62" x2="137" y2="62" stroke="#d2691e" stroke-width="2"/>';
+  s+='<circle cx="85" cy="62" r="3" fill="#333"/>';
+  s+='<text x="85" y="132" font-size="13" text-anchor="middle" fill="#333">直径 '+d+' cm</text></svg>';
+  return s;
+}
+function svgTriangle(b,h){
+  let s='<svg width="250" height="150" viewBox="0 0 250 150">';
+  s+='<polygon points="35,118 215,118 95,28" fill="#eef4fb" stroke="#333" stroke-width="2.2"/>';
+  s+='<line x1="95" y1="28" x2="95" y2="118" stroke="#d2691e" stroke-width="1.8" stroke-dasharray="5 4"/>';
+  s+='<rect x="95" y="106" width="12" height="12" fill="none" stroke="#d2691e" stroke-width="1.5"/>';
+  s+='<text x="125" y="136" font-size="13" text-anchor="middle" fill="#333">底辺 '+b+' cm</text>';
+  s+='<text x="103" y="76" font-size="13" fill="#333">高さ '+h+' cm</text></svg>';
+  return s;
+}
+function svgBand(segs){
+  const W=300,bx=10,bw=W-20;let x=bx;
+  let s='<svg width="'+W+'" height="86" viewBox="0 0 '+W+' 86">';
+  segs.forEach(sg=>{const w=bw*sg.p/100;s+='<rect x="'+x+'" y="10" width="'+w+'" height="30" fill="'+sg.c+'" stroke="#333" stroke-width="1.5"/><text x="'+(x+w/2)+'" y="60" font-size="11.5" text-anchor="middle" fill="#333">'+sg.name+'</text>';x+=w;});
+  for(let p=0;p<=100;p+=20){const tx=bx+bw*p/100;s+='<line x1="'+tx+'" y1="42" x2="'+tx+'" y2="48" stroke="#333"/>';if(p===100){s+='<text x="'+(W-2)+'" y="82" font-size="10.5" text-anchor="end" fill="#333">100（%）</text>';}else{s+='<text x="'+tx+'" y="82" font-size="10.5" text-anchor="middle" fill="#333">'+p+'</text>';}}
+  return s+'</svg>';
+  return s;
+}
+function svgProp(a,x0){
+  const W=210,ox=32,oy=178,cell=30,maxG=5;
+  let s='<svg width="'+W+'" height="'+W+'" viewBox="0 0 '+W+' '+W+'">';
+  for(let i=0;i<=maxG;i++){s+='<line x1="'+(ox+i*cell)+'" y1="'+(oy-maxG*cell)+'" x2="'+(ox+i*cell)+'" y2="'+oy+'" stroke="#ddd"/><line x1="'+ox+'" y1="'+(oy-i*cell)+'" x2="'+(ox+maxG*cell)+'" y2="'+(oy-i*cell)+'" stroke="#ddd"/>';}
+  s+='<line x1="'+ox+'" y1="'+oy+'" x2="'+(ox+maxG*cell+8)+'" y2="'+oy+'" stroke="#333" stroke-width="1.8"/><line x1="'+ox+'" y1="'+oy+'" x2="'+ox+'" y2="'+(oy-maxG*cell-8)+'" stroke="#333" stroke-width="1.8"/>';
+  for(let i=1;i<=maxG;i++){s+='<text x="'+(ox+i*cell)+'" y="'+(oy+15)+'" font-size="11" text-anchor="middle" fill="#333">'+i+'</text><text x="'+(ox-6)+'" y="'+(oy-i*cell+4)+'" font-size="11" text-anchor="end" fill="#333">'+(i*a)+'</text>';}
+  s+='<line x1="'+ox+'" y1="'+oy+'" x2="'+(ox+maxG*cell)+'" y2="'+(oy-maxG*cell)+'" stroke="#2b6cb0" stroke-width="2.4"/>';
+  s+='<circle cx="'+(ox+x0*cell)+'" cy="'+(oy-x0*cell)+'" r="4.5" fill="#d2691e"/>';
+  s+='<text x="'+(ox+maxG*cell)+'" y="'+(oy+28)+'" font-size="11" text-anchor="end" fill="#333">x</text><text x="'+(ox-14)+'" y="'+(oy-maxG*cell-2)+'" font-size="11" fill="#333">y</text></svg>';
+  return s;
+}
+function svgCylinder(r,h){
+  let s='<svg width="205" height="160" viewBox="0 0 205 160">';
+  s+='<ellipse cx="62" cy="34" rx="40" ry="13" fill="#eef4fb" stroke="#333" stroke-width="2"/>';
+  s+='<path d="M 22 34 L 22 118 A 40 13 0 0 0 102 118 L 102 34" fill="none" stroke="#333" stroke-width="2"/>';
+  s+='<line x1="62" y1="34" x2="102" y2="34" stroke="#d2691e" stroke-width="2"/>';
+  s+='<text x="66" y="24" font-size="12.5" fill="#333">半径 '+r+' cm</text>';
+  s+='<line x1="118" y1="34" x2="118" y2="118" stroke="#d2691e" stroke-width="1.8"/>';
+  s+='<text x="124" y="80" font-size="12.5" fill="#333">高さ '+h+' cm</text></svg>';
+  return s;
+}
+function svgShapes(tri){
+  const total=9;
+  const order=shuffle([...Array(total).keys()]);
+  const triSet=new Set(order.slice(0,tri));
+  let s='<svg width="300" height="70" viewBox="0 0 300 70">';
+  for(let i=0;i<total;i++){
+    const x=18+i*32,y=35;
+    if(triSet.has(i)){s+='<polygon points="'+x+','+(y-14)+' '+(x-13)+','+(y+12)+' '+(x+13)+','+(y+12)+'" fill="#ffe3a3" stroke="#333" stroke-width="1.8"/>';}
+    else if(i%2===0){s+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="#cfe8cf" stroke="#333" stroke-width="1.8"/>';}
+    else{s+='<rect x="'+(x-12)+'" y="'+(y-12)+'" width="24" height="24" fill="#f6cfd8" stroke="#333" stroke-width="1.8"/>';}
+  }
+  return s+'</svg>';
+}
+
+/* 11級 */
+GEN["11"].push(
+ {topic:"時計（何時）",gen(){const h=R(1,12);return{q:`とけいは 何時を さしていますか。`,ans:h,unit:"時",fig:svgClock(h,0),ex:`短い針（時を表す針）が ${h} を指しています。長い針が12のとき、ちょうど ${h}時 です。`};}},
+ {topic:"形の数",gen(){const tri=R(2,5);return{q:`ならんでいる 形の 中で、さんかく（三角形）は いくつ ありますか。`,ans:tri,unit:"こ",fig:svgShapes(tri),ex:`さんかくの形を 1つずつ 数えると ${tri}こ あります。`};}},
+ {topic:"数の大小",gen(){const a=R(21,98);let b=R(21,98);if(a===b)b+=3;const big=Math.max(a,b);return{q:`${a} と ${b} では、どちらが 大きい 数ですか。大きい方の 数を 書きなさい。`,ans:big,unit:"",ex:`十の位から くらべます。大きいのは ${big} です。`};}}
+);
+/* 10級 */
+GEN["10"].push(
+ {topic:"時計（何分）",gen(){const h=R(1,11),m=pick([5,10,15,20,25,30,35,40,45,50,55]);return{q:`時計は ${h}時何分を 指していますか。答えは「分」の数字だけを 書きなさい。`,ans:m,unit:"分",fig:svgClock(h,m),ex:`長い針は1目もりが5分です。長い針が指す数字に5をかけると ${m}分 になります。`};}},
+ {topic:"表とグラフ",gen(){const items=[["りんご",R(4,14)],["みかん",R(4,14)],["ぶどう",R(4,14)],["もも",R(4,14)]];const t=pick(items);const vals=items.map(i=>i[1]);const maxV=Math.max(...vals)+2;return{q:`くだもの屋さんで 売れた くだものの数を グラフにしました。${t[0]}は 何こ 売れましたか。`,ans:t[1],unit:"こ",fig:svgBars(items.map(i=>i[0]),vals,2,maxV),ex:`${t[0]}の ぼうの 高さを 目もりで 読むと ${t[1]}こ です。`};}},
+ {topic:"かさの単位",gen(){const a=R(2,9);return{q:`${a} L は 何 dL ですか。`,ans:a*10,unit:"dL",ex:`1 L ＝ 10 dL なので、${a} × 10 ＝ ${a*10} dL です。`};}}
+);
+/* 9級 */
+GEN["9"].push(
+ {topic:"棒グラフ",gen(){const items=[["本",R(3,16)],["ゲーム",R(3,16)],["スポーツ",R(3,16)],["お絵かき",R(3,16)]];const t=pick(items);const vals=items.map(i=>i[1]);const maxV=Math.max(...vals)+2;return{q:`休み時間に したいことを アンケートした 結果の グラフです。「${t[0]}」を 選んだ人は 何人ですか。`,ans:t[1],unit:"人",fig:svgBars(items.map(i=>i[0]),vals,2,maxV),ex:`「${t[0]}」の ぼうの 高さを 目もりで 読むと ${t[1]}人 です。`};}},
+ {topic:"円と球",gen(){const r=R(2,9);return{q:`下の円の半径は何 cm ですか。`,ans:r,unit:"cm",fig:svgCircleD(r*2),ex:`半径は直径の半分です。\n${r*2} ÷ 2 ＝ ${r} cm`};}},
+ {topic:"重さの単位",gen(){const a=R(2,9);return{q:`${a} kg は 何 g ですか。`,ans:a*1000,unit:"g",ex:`1 kg ＝ 1000 g なので、${a} × 1000 ＝ ${a*1000} g です。`};}}
+);
+/* 8級 */
+GEN["8"].push(
+ {topic:"折れ線グラフ",gen(){const times=[9,10,11,12,13,14];let base=R(14,20);const vals=times.map(()=>{base+=R(-1,3);return base;});const idx=R(0,5);return{q:`ある日の 気温の 変わり方を 折れ線グラフにしました。${times[idx]}時の 気温は何 ℃ ですか。`,ans:vals[idx],unit:"℃",fig:svgLineGraph(times,vals,Math.max(...vals)+3,"℃"),ex:`${times[idx]}時の 点の 高さを 目もりで 読むと ${vals[idx]} ℃ です。`};}},
+ {topic:"角の大きさ",gen(){const deg=pick([30,40,50,60,70,80,90,100,110,120]);return{q:`下の角の大きさは何度ですか。`,ans:deg,unit:"°",fig:svgAngle(deg),ex:`分度器で はかると ${deg}° です。直角（90°）より ${deg===90?"同じ":(deg<90?"小さい":"大きい")} 角です。`};}},
+ {topic:"変わり方調べ",gen(){const a=pick([2,3,4,5,6]);const x=R(6,9);return{q:`x の値が 1、2、3、4 のとき、y の値は ${a}、${a*2}、${a*3}、${a*4} になっています。x と y の関係に気づいて、x ＝ ${x} のときの y の値を求めなさい。`,ans:a*x,unit:"",ex:`y は x の ${a}倍になっています。\ny ＝ ${a} × x なので、x ＝ ${x} のとき y ＝ ${a} × ${x} ＝ ${a*x} です。`};}}
+);
+/* 7級 */
+GEN["7"].push(
+ {topic:"帯グラフと円グラフ",gen(){const p1=pick([20,30,40]);const p2=pick([20,30]);const p3=100-p1-p2;const segs=[{name:"歩き",p:p1,c:"#f6cf8b"},{name:"自転車",p:p2,c:"#9fc6e8"},{name:"バス",p:p3,c:"#b5d99c"}];const t=pick(segs);return{q:`通学方法を調べた帯グラフです。「${t.name}」の割合は何 % ですか。`,ans:t.p,unit:"%",fig:svgBand(segs),ex:`帯グラフの目もりで「${t.name}」の幅を読むと ${t.p} % です。`};}},
+ {topic:"三角形の面積",gen(){const b=pick([4,6,8,10,12,14]);const h=pick([3,4,5,6,7,8,9]);return{q:`下の三角形の面積を求めなさい。`,ans:b*h/2,unit:"cm²",fig:svgTriangle(b,h),ex:`三角形の面積 ＝ 底辺 × 高さ ÷ 2\n${b} × ${h} ÷ 2 ＝ ${b*h/2} cm²`};}},
+ {topic:"円周の長さ",gen(){const d=pick([2,3,4,5,6,8,10]);return{q:`直径 ${d} cm の円の周の長さを求めなさい（円周率は3.14）。`,ans:dec(d*3.14),unit:"cm",ex:`円周 ＝ 直径 × 3.14\n${d} × 3.14 ＝ ${fmt(d*3.14)} cm`};}}
+);
+/* 6級 */
+GEN["6"].push(
+ {topic:"比例のグラフ",gen(){const a=pick([2,3]);const x0=R(2,4);return{q:`y が x に比例する関係をグラフにしました。点（●）があるところの x の値が ${x0} のとき、y の値はいくつですか。`,ans:a*x0,unit:"",fig:svgProp(a,x0),ex:`グラフの目もりを読むと、x ＝ ${x0} のとき y ＝ ${a*x0} です（y ＝ ${a}x の関係）。`};}},
+ {topic:"柱体の体積（円柱）",gen(){const r=pick([2,3,4,5,10]);const h=R(3,10);const ans=dec(r*r*3.14*h);return{q:`下の円柱の体積を求めなさい（円周率は3.14）。`,ans:ans,unit:"cm³",fig:svgCylinder(r,h),ex:`円柱の体積 ＝ 底面積 × 高さ\n底面積は ${r} × ${r} × 3.14 ＝ ${fmt(r*r*3.14)} cm²、これに高さ ${h} をかけて ${fmt(ans)} cm³ です。`};}},
+ {topic:"資料の整理",gen(){const cls=["0〜10","10〜20","20〜30","30〜40","40〜50"];const ds=cls.map(()=>R(1,9));const mx=Math.max(...ds);const idx=ds.indexOf(mx);return{q:`テストの点数を度数分布表にまとめました。0点以上10点未満：${ds[0]}人、10点以上20点未満：${ds[1]}人、20点以上30点未満：${ds[2]}人、30点以上40点未満：${ds[3]}人、40点以上50点未満：${ds[4]}人。最も人数が多い階級の人数は何人ですか。`,ans:mx,unit:"人",ex:`各階級の人数を比べると、${cls[idx]}点の階級が最も多く、${mx}人 です。`};}},
+ {topic:"縮図",gen(){const cm=pick([2,3,4,5,6,8]);const ans=cm*25000/100;return{q:`縮尺25000分の1の地図で、ある道のりが ${cm} cm でした。実際の道のりは何 m ですか。`,ans:ans,unit:"m",ex:`実際の長さは地図の長さの25000倍です。\n${cm} × 25000 ＝ ${cm*25000} cm ＝ ${ans} m`};}}
+);
+/* ========= UI ========= */
+const GRADES=[
+ {id:"11",label:"11級",sub:"小学1年程度・算数"},
+ {id:"10",label:"10級",sub:"小学2年程度・算数"},
+ {id:"9",label:"9級",sub:"小学3年程度・算数"},
+ {id:"8",label:"8級",sub:"小学4年程度・算数"},
+ {id:"7",label:"7級",sub:"小学5年程度・算数"},
+ {id:"6",label:"6級",sub:"小学6年程度・算数"},
+ {id:"5",label:"5級",sub:"中学1年程度・数学"},
+ {id:"4",label:"4級",sub:"中学2年程度・数学"},
+ {id:"3",label:"3級",sub:"中学3年程度・数学"},
+];
+let curGrade="6", curTopic="おまかせ", mode="practice";
+let cur=null, answered=false;
+let pracTotal=0, pracOk=0;
+let testIdx=0, testOk=0, testTotal=10, inTest=false;
+const $=id=>document.getElementById(id);
+function saveBest(){}
+function loadBest(){}
+function renderGrades(){
+  $("gradeGrid").innerHTML="";
+  GRADES.forEach(g=>{
+    const b=document.createElement("button");
+    b.className="gradeBtn"+(g.id===curGrade?" sel":"");
+    b.innerHTML=g.label+"<small>"+g.sub+"</small>";
+    b.onclick=()=>{curGrade=g.id;renderGrades();window.scrollTo({top:0,behavior:"smooth"});};
+    $("gradeGrid").appendChild(b);
+  });
+  const ei=$("examInfo"); if(ei)ei.textContent=examInfoText(curGrade);
+  const ep=$("examPrintInfo"); if(ep)ep.textContent="本番形式プリント："+examInfoText(curGrade)+"。答えは別ページの解答用紙に書く形式です。";
+}
+function genProblem(gId,kind){
+  const grade=gId||curGrade;
+  let list=GEN[grade];
+  if(kind){
+    const f=list.filter(g=>(g.kind||"applied")===kind);
+    if(f.length)list=f;
+  }
+  const g=pick(list);
+  const p=g.gen();
+  p.topic=g.topic;
+  return p;
+}
+/* ========= 出題キュー（分野配分の均等化＋重複防止） ========= */
+let examQueue=null;
+function buildQueue(grade,kind,count){
+  let list=GEN[grade];
+  if(kind){const f=list.filter(g=>(g.kind||"applied")===kind); if(f.length)list=f;}
+  const topics=shuffle(list);
+  const base=Math.floor(count/topics.length), rem=count%topics.length;
+  const seen=new Set(); const out=[];
+  topics.forEach((g,ti)=>{
+    const quota=base+(ti<rem?1:0);
+    let made=0,guard=0;
+    while(made<quota&&guard<quota*150){guard++;const p=g.gen();const key=p.q+"|"+(p.fig||"");if(seen.has(key))continue;seen.add(key);p.topic=g.topic;out.push(p);made++;}
+    while(made<quota){const p=g.gen();p.topic=g.topic;out.push(p);made++;}
+  });
+  return orderBalanced(out);
+}
+function orderBalanced(items){
+  const byTopic={};
+  items.forEach(p=>{(byTopic[p.topic]=byTopic[p.topic]||[]).push(p);});
+  Object.values(byTopic).forEach(a=>shuffle(a));
+  const res=[]; let prev=null;
+  while(res.length<items.length){
+    let cands=Object.keys(byTopic).filter(t=>byTopic[t].length&&t!==prev);
+    if(!cands.length)cands=Object.keys(byTopic).filter(t=>byTopic[t].length);
+    const maxLen=Math.max(...cands.map(t=>byTopic[t].length));
+    const ties=cands.filter(t=>byTopic[t].length===maxLen);
+    const t=pick(ties);
+    res.push(byTopic[t].pop()); prev=t;
+  }
+  return res;
+}
+/* ========= 本番形式の仕様（問題数・時間・合格基準） ========= */
+const EXAM_SPEC={
+ "11":{count:20,time:40,pass:70},"10":{count:20,time:40,pass:70},"9":{count:20,time:40,pass:70},
+ "8":{count:30,time:50,pass:70},"7":{count:30,time:50,pass:70},"6":{count:30,time:50,pass:70},
+};
+function examSections(grade){
+  if(EXAM_SPEC[grade]){
+    const s=EXAM_SPEC[grade];
+    return [{name:"本番形式",count:s.count,time:s.time,pass:s.pass,kind:null}];
+  }
+  return [
+    {name:"1次（計算技能検定）",count:30,time:50,pass:70,kind:"calc"},
+    {name:"2次（数理技能検定）",count:20,time:60,pass:60,kind:"applied"},
+  ];
+}
+function examInfoText(grade){
+  const secs=examSections(grade);
+  const gl=(GRADES.find(g=>g.id===grade)||{}).label||grade+"級";
+  if(secs.length===1)return gl+"の本番形式："+secs[0].count+"問・"+secs[0].time+"分・合格基準は全問題の"+secs[0].pass+"%程度";
+  return gl+"の本番形式：1次（計算）30問・50分・合格基準70%程度 ＋ 2次（数理）20問・60分・合格基準60%程度（両方合格で級の合格）";
+}
+let testPassPct=70, testKind=null, curSectionName="";
+let timerId=null, timerLeft=0;
+let examSecs=null, examSecIdx=0, examResults=[], examPendingNext=false;
+function startTimer(sec){
+  stopTimer(); timerLeft=sec;
+  const show=()=>{const m=Math.floor(timerLeft/60),s=timerLeft%60;$("timer").textContent="⏱ 残り "+m+":"+(s<10?"0":"")+s;};
+  show();
+  timerId=setInterval(()=>{timerLeft--; if(timerLeft<=0){stopTimer();$("timer").textContent="⏱ 時間終了"; if(inTest)endTest(); return;} show();},1000);
+}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}$("timer").textContent="";}
+function newProblem(){
+  cur=(inTest&&examQueue&&examQueue[testIdx])?examQueue[testIdx]:((inTest&&testKind)?genProblem(curGrade,testKind):genProblem());answered=false;
+  $("qCard").classList.remove("hidden");$("resultCard").classList.add("hidden");
+  $("qLabel").textContent=curGrade+"級 ・ "+(curSectionName?curSectionName+" ・ ":"")+cur.topic;
+  $("qCount").textContent=inTest?((examSecs?"本番形式 ":"テスト ")+(testIdx+1)+" / "+testTotal+"問"):"れんしゅう";
+  $("testProgWrap").classList.toggle("hidden",!inTest);
+  if(inTest)$("testProg").style.width=(testIdx/testTotal*100)+"%";
+  $("qText").innerHTML=fracHTML(cur.q)+(cur.fig?'<div class="qFig">'+cur.fig+'</div>':"");
+  $("ansUnit").textContent=cur.unit||"";
+  $("ansInput").value="";$("ansInput").disabled=false;
+  $("feedback").className="feedback";$("feedback").textContent="";
+  $("explain").style.display="none";$("explain").textContent="";
+  $("btnNext").classList.toggle("hidden",!inTest);
+  $("btnCheck").classList.remove("hidden");
+  $("ansInput").focus();
+}
+function showExplain(ok){
+  $("feedback").className="feedback "+(ok?"ok":"ng");
+  $("feedback").textContent=ok?"⭕ 正解です！":"❌ 不正解。正しい答えは "+fmt(cur.ans)+(cur.unit?" "+cur.unit:"")+" です。";
+  $("explain").style.display="block";
+  $("explain").innerHTML="【解説】<br>"+fracHTML(cur.ex).replace(/\n/g,"<br>");
+}
+function check(){
+  if(!cur||answered)return;
+  const v=$("ansInput").value;
+  if(!String(v).trim()){$("feedback").className="feedback ng";$("feedback").textContent="答えを入力してください。";return;}
+  const ok=checkAns(v,cur.ans);
+  answered=true;$("ansInput").disabled=true;
+  showExplain(ok);
+  if(inTest){
+    if(ok)testOk++;
+    $("btnCheck").classList.add("hidden");
+    if(testIdx>=testTotal-1)$("btnNext").textContent="結果を見る ➔";else $("btnNext").textContent="つぎの問題へ ➔";
+  }
+}
+function setModeSel(id){}
+function startExam(){
+  examSecs=examSections(curGrade);examSecIdx=0;examResults=[];examPendingNext=false;
+  setModeSel("modeExam");
+  startExamSection();
+}
+function startExamSection(){
+  const sec=examSecs[examSecIdx];
+  mode="exam";inTest=true;testIdx=0;testOk=0;testTotal=sec.count;testPassPct=sec.pass;testKind=sec.kind;curSectionName=sec.name;
+  examQueue=buildQueue(curGrade,sec.kind,sec.count);
+  $("resultCard").classList.add("hidden");$("qCard").classList.remove("hidden");
+  startTimer(sec.time*60);
+  newProblem();
+}
+function endTest(){
+  const wasExam=!!examSecs;
+  const secName=curSectionName, total=testTotal, ok=testOk, pass=testPassPct;
+  inTest=false;stopTimer();
+  if(!wasExam)saveBest();
+  loadBest();
+  $("qCard").classList.add("hidden");$("resultCard").classList.remove("hidden");
+  const pct=Math.round(ok/total*100);
+  if(wasExam){
+    examResults.push({name:secName,ok:ok,total:total,pass:pass,pct:pct});
+    if(examSecIdx<examSecs.length-1){
+      examPendingNext=true;
+      $("resultText").textContent=curGrade+"級 "+secName+" 結果\n"+ok+" / "+total+"問 正解（"+pct+"%）";
+      $("resultSub").textContent=(pct>=pass?"合格基準（"+pass+"%程度）クリアです。":"合格基準は"+pass+"%程度です。")+" つぎは "+examSecs[examSecIdx+1].name+" です。";
+      $("btnRetry").textContent=examSecs[examSecIdx+1].name+" をはじめる";
+    }else{
+      examPendingNext=false;
+      const lines=examResults.map(r=>r.name+"："+r.ok+" / "+r.total+"問（"+r.pct+"%）"+(r.pct>=r.pass?" ⭕合格基準クリア":" ❌基準まであと少し"));
+      const allPass=examResults.every(r=>r.pct>=r.pass);
+      $("resultText").textContent=curGrade+"級 本番形式テスト結果";
+      $("resultSub").textContent=lines.join("\n")+"\n"+(examResults.length>1?(allPass?"1次・2次とも合格基準クリアです！🎉 本番の合格には両方のクリアが必要です。":"合格には1次・2次両方のクリアが必要です。届かなかった方を復習しましょう。"):(allPass?"合格基準クリアです！🎉":"合格基準は"+pass+"%程度です。復習して再挑戦しましょう。"));
+      $("btnRetry").textContent="もう一度テスト";
+      examSecs=null;examResults=[];
+    }
+  }else{
+    $("resultText").textContent=curGrade+"級 テスト結果\n"+ok+" / "+total+"問 正解（"+pct+"%）";
+    $("resultSub").textContent=pct>=pass?"合格目安（"+pass+"%程度）クリアです！🎉":"合格目安は"+pass+"%程度です。間違えた問題は解答・解説で確認しましょう。";
+    $("btnRetry").textContent="もう一度テスト";
+  }
+  $("testProg").style.width="100%";
+  curSectionName="";testKind=null;
+}
+$("btnCheck").onclick=check;
+$("btnNext").onclick=()=>{if(!answered){check();return;}if(testIdx>=testTotal-1){endTest();}else{testIdx++;newProblem();}};
+$("btnStartExam").onclick=startExam;
+$("btnRetry").onclick=()=>{if(examPendingNext){examPendingNext=false;examSecIdx++;startExamSection();}else{startExam();}};
+$("btnBackPractice").onclick=()=>{examSecs=null;examPendingNext=false;stopTimer();inTest=false;$("resultCard").classList.add("hidden");$("qCard").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});};
+$("ansInput").addEventListener("keydown",e=>{if(e.key==="Enter"){if(inTest&&answered)$("btnNext").click();else check();}});
+/* ========= 印刷用プリント ========= */
+let printCount=10, printWithAns=true, printProblems=[];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function fracHTML(s){
+  let h=esc(s);
+  const F=(t,b)=>'<span class="frac"><span class="top">'+t+'</span><span class="bot">'+b+'</span></span>';
+  h=h.replace(/\((\d+\s*[＋+]\s*\d+)\)\s*\/\s*(\d+)/g,(m,t,b)=>F(t,b));
+  h=h.replace(/(?<![\d\/])(\d+\s*×\s*\d+)\s*\/\s*(\d+\s*×\s*\d+)/g,(m,t,b)=>F(t,b));
+  h=h.replace(/(?<![\d\/])(\d+\s*×\s*\d+)\s*\/\s*(\d+)/g,(m,t,b)=>F(t,b));
+  h=h.replace(/(\d+)\s*\/\s*(\d+)/g,(m,t,b)=>F(t,b));
+  return h;
+}
+$("pAnsToggle").onclick=()=>{printWithAns=!printWithAns;$("pAnsToggle").classList.toggle("sel",printWithAns);$("pAnsToggle").textContent=printWithAns?"解答・解説つき（別ページ）":"解答・解説なし";};
+function genUnique(count,kind){
+  const seen=new Set(); const out=[]; let guard=0;
+  while(out.length<count&&guard<count*80){guard++; const p=genProblem(curGrade,kind); if(seen.has(p.q))continue; seen.add(p.q); out.push(p);}
+  return out;
+}
+function measurePages(htmlStr){
+  let m=document.getElementById("measureSheet");
+  if(!m){ m=document.createElement("div"); m.id="measureSheet"; m.style.cssText="position:absolute;left:-10000px;top:0;width:182mm;visibility:hidden;background:#fff;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif"; document.body.appendChild(m); }
+  m.innerHTML=htmlStr;
+  const usable=1012; /* A4縦の印字領域 269mm ≒ 1017px から余裕を引いた値 */
+  let pages=1, cur=0;
+  for(const el of m.children){
+    if(el.classList.contains("pageBreak")){ pages++; cur=0; continue; }
+    const cs=getComputedStyle(el);
+    const mt=parseFloat(cs.marginTop||0), mb=parseFloat(cs.marginBottom||0);
+    const hgt=el.offsetHeight+mb+(cur>0?mt:0);
+    if(cur>0&&cur+hgt>usable){ pages++; cur=el.offsetHeight+mb; }
+    else cur+=hgt;
+  }
+  return pages;
+}
+function makeExamPrint(){
+  const secs=examSections(curGrade);
+  const gradeLabel=(GRADES.find(g=>g.id===curGrade)||{}).label||curGrade+"級";
+  const data=secs.map(sec=>({sec:sec,problems:buildQueue(curGrade,sec.kind,sec.count)}));
+  /* 問題（これまで通りのレイアウト） */
+  let prob='';
+  prob+='<div class="sheetHead"><div class="sheetTitle">🧮 数検マスター '+esc(gradeLabel)+' 本番形式プリント</div>';
+  prob+='<div class="sheetMeta"><span>名前：<span class="blank"></span></span><span>日付：<span class="blankS"></span></span></div>';
+  prob+='<div style="font-size:13px;margin-top:4px">答えは最後の「解答用紙」に書きなさい。計算は問題用紙の余白を使ってかまいません。</div>';
+  prob+='<div style="font-size:11px;color:#555;margin-top:2px">※ 問題数・検定時間・合格基準は実際の検定の形式に合わせています。問題は出題範囲と形式を参考に自動生成したオリジナル問題です。</div></div>';
+  data.forEach((d,si)=>{
+    if(si>0)prob+='<div class="pageBreak"></div>';
+    prob+='<div class="secHead">'+esc(gradeLabel)+' '+esc(d.sec.name)+'<small>問題数 '+d.sec.count+'問 ／ 検定時間 '+d.sec.time+'分 ／ 合格基準 全問題の'+d.sec.pass+'%程度</small></div>';
+    d.problems.forEach((p,i)=>{
+      prob+='<div class="pProblem"><span class="pNum">問'+(i+1)+'</span><span class="pTopic">'+esc(p.topic)+'</span>';
+      prob+='<div class="pQ">'+fracHTML(p.q)+(p.fig?'<div class="qFig">'+p.fig+'</div>':"")+'</div>';
+      prob+='<div class="pWork"></div></div>';
+    });
+  });
+  /* 解答用紙 */
+  let sheet='';
+  sheet+='<div class="sheetHead"><div class="sheetTitle">解答用紙（'+esc(gradeLabel)+'）</div>';
+  sheet+='<div class="sheetMeta"><span>名前：<span class="blank"></span></span><span>得点：<span class="blankS"></span></span></div></div>';
+  data.forEach(d=>{
+    if(data.length>1)sheet+='<div class="secHead">'+esc(d.sec.name)+'</div>';
+    sheet+='<table class="ansSheet">';
+    for(let i=0;i<d.problems.length;i+=3){
+      sheet+='<tr>';
+      for(let j=i;j<Math.min(i+3,d.problems.length);j++){
+        const p=d.problems[j];
+        sheet+='<td><span class="aNum">'+(j+1)+'</span><span class="aLine"></span> '+esc(p.unit||"")+'</td>';
+      }
+      for(let j=d.problems.length;j<i+3;j++)sheet+='<td></td>';
+      sheet+='</tr>';
+    }
+    sheet+='</table>';
+  });
+  /* 解答・解説 */
+  let ans='';
+  if(printWithAns){
+    ans+='<div class="sheetHead"><div class="sheetTitle">解答・解説（'+esc(gradeLabel)+'／先生・保護者用）</div></div>';
+    data.forEach(d=>{
+      if(data.length>1)ans+='<div class="secHead">'+esc(d.sec.name)+'</div>';
+      ans+='<div class="ansCols">';
+      d.problems.forEach((p,i)=>{
+        ans+='<div class="pAnswer"><b>問'+(i+1)+'（'+esc(p.topic)+'）答え：'+esc(fmt(p.ans))+(p.unit?" "+esc(p.unit):"")+'</b>\n'+fracHTML(p.ex)+'</div>';
+      });
+      ans+='</div>';
+    });
+  }
+  /* 両面印刷で各パートが新しい用紙から始まるよう、問題ページ数の偶奇で空白ページを差し込む */
+  const nProb=measurePages(prob);
+  const odd=nProb%2===1;
+  const BLANK='<div class="blankPage"></div>';
+  const BR='<div class="pageBreak"></div>';
+  let h=prob;
+  if(odd)h+=BLANK+sheet; else h+=BR+sheet;
+  if(printWithAns){ if(odd)h+=BR+ans; else h+=BLANK+ans; }
+  $("printSheet").innerHTML=h;
+  $("printSheet").classList.remove("hidden");
+  $("btnDoPrint").classList.remove("hidden");
+  $("printSheet").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("btnMakeExamPrint").onclick=makeExamPrint;
+$("btnDoPrint").onclick=()=>{document.body.classList.add("printing");setTimeout(()=>window.print(),30);};
+window.addEventListener("afterprint",()=>document.body.classList.remove("printing"));
+
+renderGrades();
+</script>
+</body>
+</html>
