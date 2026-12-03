@@ -128,7 +128,7 @@ body.printing #printSheet{display:block!important;border:none!important;box-shad
 <div class="card">
 <h2><span class="secNo">§2</span>本番形式で解く</h2>
 <div class="sub" style="text-align:left;margin:0 0 12px" id="examInfo"></div>
-<button class="gold" id="btnStartExam" style="width:100%;font-size:19px;padding:16px">🏆 本番形式をはじめる</button>
+<button class="gold" id="btnStartExam" style="width:100%;font-size:19px;padding:16px">本番形式をはじめる</button>
 <div class="note">タイマーが動きます。時間切れで自動的に終了します。5〜3級は1次（計算）のあと2次（数理）へ進みます。</div>
 </div>
 
@@ -143,7 +143,7 @@ body.printing #printSheet{display:block!important;border:none!important;box-shad
 </div>
 <div class="ansRow">
 <button class="main" id="btnCheck">こたえ合わせ</button>
-<button class="sub2 hidden" id="btnNext">つぎの問題へ ➔</button>
+<button class="sub2 hidden" id="btnNext">つぎの問題へ →</button>
 </div>
 <div class="feedback" id="feedback"></div>
 <div class="explain" id="explain"></div>
@@ -157,7 +157,7 @@ body.printing #printSheet{display:block!important;border:none!important;box-shad
 <button class="pill sel" id="pAnsToggle">解答・解説つき（別ページ）</button>
 </div>
 <div class="ansRow">
-<button class="main" id="btnMakeExamPrint">🏆 本番形式プリントを作る</button>
+<button class="main" id="btnMakeExamPrint">本番形式プリントを作る</button>
 <button class="gold hidden" id="btnDoPrint">印刷する</button>
 </div>
 <div class="note" id="examPrintInfo"></div>
@@ -690,14 +690,14 @@ function svgRuler(L){
 function svgScale(v){
   let s='<svg width="170" height="150" viewBox="0 0 170 150">';
   s+='<circle cx="85" cy="82" r="58" fill="#ffffff" stroke="#333" stroke-width="2"/>';
-  for(let g=0;g<=1000;g+=50){
-    const a=(-210+g/1000*240)*Math.PI/180;
+  for(let g=0;g<1000;g+=50){
+    const a=(g/1000*360)*Math.PI/180;
     const inner=g%100===0?48:52;
     const x1=85+Math.sin(a)*inner,y1=82-Math.cos(a)*inner,x2=85+Math.sin(a)*56,y2=82-Math.cos(a)*56;
-    s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#333" stroke-width="'+(g%200===0?2:(g%100===0?1.2:0.9))+'"/>';
-    if(g%200===0){const tx=85+Math.sin(a)*38,ty=82-Math.cos(a)*38;s+='<text x="'+tx.toFixed(1)+'" y="'+(ty+4).toFixed(1)+'" font-size="10.5" text-anchor="middle" fill="#333">'+g+'</text>';}
+    s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#333" stroke-width="'+(g%100===0?1.6:0.9)+'"/>';
+    if(g%100===0){const tx=85+Math.sin(a)*37,ty=82-Math.cos(a)*37;s+='<text x="'+tx.toFixed(1)+'" y="'+(ty+4).toFixed(1)+'" font-size="10.5" text-anchor="middle" fill="#333">'+g+'</text>';}
   }
-  const a=(-210+v/1000*240)*Math.PI/180;
+  const a=(v/1000*360)*Math.PI/180;
   s+='<line x1="85" y1="82" x2="'+(85+Math.sin(a)*46).toFixed(1)+'" y2="'+(82-Math.cos(a)*46).toFixed(1)+'" stroke="#d2691e" stroke-width="3"/>';
   s+='<circle cx="85" cy="82" r="4" fill="#333"/><text x="85" y="146" font-size="11.5" text-anchor="middle" fill="#333">（g）</text></svg>';
   return s;
@@ -1953,9 +1953,9 @@ let timerId=null, timerLeft=0;
 let examSecs=null, examSecIdx=0, examResults=[], examPendingNext=false;
 function startTimer(sec){
   stopTimer(); timerLeft=sec;
-  const show=()=>{const m=Math.floor(timerLeft/60),s=timerLeft%60;$("timer").textContent="⏱ 残り "+m+":"+(s<10?"0":"")+s;};
+  const show=()=>{const m=Math.floor(timerLeft/60),s=timerLeft%60;$("timer").textContent="残り "+m+":"+(s<10?"0":"")+s;};
   show();
-  timerId=setInterval(()=>{timerLeft--; if(timerLeft<=0){stopTimer();$("timer").textContent="⏱ 時間終了"; if(inTest)endTest(); return;} show();},1000);
+  timerId=setInterval(()=>{timerLeft--; if(timerLeft<=0){stopTimer();$("timer").textContent="時間終了"; if(inTest)endTest(); return;} show();},1000);
 }
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}$("timer").textContent="";}
 function newProblem(){
@@ -1980,7 +1980,7 @@ function newProblem(){
 }
 function showExplain(ok){
   $("feedback").className="feedback "+(ok?"ok":"ng");
-  $("feedback").textContent=ok?"⭕ 正解です！":"❌ 不正解。正しい答えは "+fmtAns(cur.ans)+(cur.unit?" "+cur.unit:"")+" です。";
+  $("feedback").textContent=ok?"○ 正解です！":"× 不正解。正しい答えは "+fmtAns(cur.ans)+(cur.unit?" "+cur.unit:"")+" です。";
   $("explain").style.display="block";
   $("explain").innerHTML="【解説】<br>"+fracHTML(cur.ex).replace(/\n/g,"<br>");
 }
@@ -1994,7 +1994,7 @@ function check(){
   if(inTest){
     if(ok)testOk++;
     $("btnCheck").classList.add("hidden");
-    if(testIdx>=testTotal-1)$("btnNext").textContent="結果を見る ➔";else $("btnNext").textContent="つぎの問題へ ➔";
+    if(testIdx>=testTotal-1)$("btnNext").textContent="結果を見る →";else $("btnNext").textContent="つぎの問題へ →";
   }
 }
 function setModeSel(id){}
@@ -2028,16 +2028,16 @@ function endTest(){
       $("btnRetry").textContent=examSecs[examSecIdx+1].name+" をはじめる";
     }else{
       examPendingNext=false;
-      const lines=examResults.map(r=>r.name+"："+r.ok+" / "+r.total+"問（"+r.pct+"%）"+(r.pct>=r.pass?" ⭕合格基準クリア":" ❌基準まであと少し"));
+      const lines=examResults.map(r=>r.name+"："+r.ok+" / "+r.total+"問（"+r.pct+"%）"+(r.pct>=r.pass?" ○合格基準クリア":" ×基準まであと少し"));
       const allPass=examResults.every(r=>r.pct>=r.pass);
       $("resultText").textContent=curGrade+"級 本番形式テスト結果";
-      $("resultSub").textContent=lines.join("\n")+"\n"+(examResults.length>1?(allPass?"1次・2次とも合格基準クリアです！🎉 本番の合格には両方のクリアが必要です。":"合格には1次・2次両方のクリアが必要です。届かなかった方を復習しましょう。"):(allPass?"合格基準クリアです！🎉":"合格基準は"+pass+"%程度です。復習して再挑戦しましょう。"));
+      $("resultSub").textContent=lines.join("\n")+"\n"+(examResults.length>1?(allPass?"1次・2次とも合格基準クリアです！ 本番の合格には両方のクリアが必要です。":"合格には1次・2次両方のクリアが必要です。届かなかった方を復習しましょう。"):(allPass?"合格基準クリアです！":"合格基準は"+pass+"%程度です。復習して再挑戦しましょう。"));
       $("btnRetry").textContent="もう一度テスト";
       examSecs=null;examResults=[];
     }
   }else{
     $("resultText").textContent=curGrade+"級 テスト結果\n"+ok+" / "+total+"問 正解（"+pct+"%）";
-    $("resultSub").textContent=pct>=pass?"合格目安（"+pass+"%程度）クリアです！🎉":"合格目安は"+pass+"%程度です。間違えた問題は解答・解説で確認しましょう。";
+    $("resultSub").textContent=pct>=pass?"合格目安（"+pass+"%程度）クリアです！":"合格目安は"+pass+"%程度です。間違えた問題は解答・解説で確認しましょう。";
     $("btnRetry").textContent="もう一度テスト";
   }
   $("testProg").style.width="100%";
@@ -2098,7 +2098,7 @@ function makeExamPrint(){
   const data=secs.map(sec=>({sec:sec,problems:buildExam(curGrade,sec.kind)}));
   /* 問題（これまで通りのレイアウト） */
   let prob='';
-  prob+='<div class="sheetHead"><div class="sheetTitle">🧮 数検マスター '+esc(gradeLabel)+' 本番形式プリント</div>';
+  prob+='<div class="sheetHead"><div class="sheetTitle">数検マスター '+esc(gradeLabel)+' 本番形式プリント</div>';
   prob+='<div class="sheetMeta"><span>名前：<span class="blank"></span></span><span>日付：<span class="blankS"></span></span></div>';
   prob+='<div style="font-size:13px;margin-top:4px">答えは最後の「解答用紙」に書きなさい。計算は問題用紙の余白を使ってかまいません。</div>';
   prob+='<div style="font-size:11px;color:#555;margin-top:2px">※ 問題数・検定時間・合格基準は実際の検定の形式に合わせています。問題は出題範囲と形式を参考に自動生成したオリジナル問題です。</div></div>';
