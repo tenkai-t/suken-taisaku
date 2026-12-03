@@ -602,6 +602,31 @@ function svgLShape(W,H,w2,h2){
   s+='<text x="'+(x0+wpx-nw-5)+'" y="'+(y0+nh/2+4)+'" font-size="11.5" text-anchor="end" fill="#333">'+h2+' cm</text></svg>';
   return s;
 }
+function svgTwoCircles(d){
+  const r=52, cy=88, ax=78, ix=ax+r, ux=ax+r/2, uy=cy-Math.round(Math.sqrt(r*r-(r/2)*(r/2)));
+  let s='<svg width="250" height="180" viewBox="0 0 250 180">';
+  s+='<circle cx="'+ax+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#333" stroke-width="2"/>';
+  s+='<circle cx="'+ix+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#333" stroke-width="2"/>';
+  s+='<polygon points="'+ax+','+cy+' '+ix+','+cy+' '+ux+','+uy+'" fill="none" stroke="#333" stroke-width="1.6"/>';
+  s+='<circle cx="'+ax+'" cy="'+cy+'" r="2.6" fill="#333"/><circle cx="'+ix+'" cy="'+cy+'" r="2.6" fill="#333"/>';
+  s+='<text x="'+(ax-16)+'" y="'+(cy+5)+'" font-size="13" fill="#333">ア</text>';
+  s+='<text x="'+(ix+8)+'" y="'+(cy+5)+'" font-size="13" fill="#333">イ</text>';
+  s+='<text x="'+ux+'" y="'+(uy-8)+'" font-size="13" text-anchor="middle" fill="#333">ウ</text></svg>';
+  return s;
+}
+function svgField(w,h,mode,road){
+  const sc=Math.min(210/w,120/h); const W=Math.round(w*sc),H=Math.round(h*sc);
+  const rw=Math.max(8,Math.round(road*sc));
+  let s='<svg width="'+(W+70)+'" height="'+(H+50)+'" viewBox="0 0 '+(W+70)+' '+(H+50)+'">';
+  s+='<rect x="30" y="22" width="'+W+'" height="'+H+'" fill="#dcdcdc" stroke="#333" stroke-width="2"/>';
+  if(mode>=1){const rx=30+Math.round(W/2-rw/2); s+='<rect x="'+rx+'" y="22" width="'+rw+'" height="'+H+'" fill="#fff" stroke="#333" stroke-width="1.4"/>';
+    s+='<text x="'+(rx+rw/2)+'" y="'+(22+H+26)+'" font-size="12" text-anchor="middle" fill="#333">'+road+' m</text>';}
+  if(mode>=2){const ry=22+Math.round(H/2-rw/2); s+='<rect x="30" y="'+ry+'" width="'+W+'" height="'+rw+'" fill="#fff" stroke="#333" stroke-width="1.4"/>';
+    s+='<text x="'+(30+W+8)+'" y="'+(ry+rw/2+4)+'" font-size="12" fill="#333">'+road+' m</text>';}
+  s+='<text x="'+(30+W/2)+'" y="14" font-size="12.5" text-anchor="middle" fill="#333">'+w+' m</text>';
+  s+='<text x="26" y="'+(22+H/2+4)+'" font-size="12.5" text-anchor="end" fill="#333">'+h+' m</text></svg>';
+  return s;
+}
 function svgBox3d(a,b,c){
   let s='<svg width="220" height="150" viewBox="0 0 220 150">';
   s+='<polygon points="40,52 150,52 178,26 68,26" fill="#dcebfb" stroke="#333" stroke-width="1.8"/>';
@@ -840,6 +865,73 @@ GEN["3"].push(
      ]};
  }}
 );
+/* ===== 8級：本番の大問3〜9（過去問のテーマに合わせた大問セット） ===== */
+GEN["8"].push(
+ {topic:"かさ（大問）",gen(){
+   const A=R(25,65),B=R(30,80),C=R(10,A-10);
+   const a=A/10,b=B/10,c=C/10;
+   return {group:true,skill:"",
+     intro:`水がバケツに ${fmt(a)} L、水そうに ${fmt(b)} L 入っています。このとき、次の問題に答えましょう。`,
+     subs:[
+       {q:"バケツと水そうに入っている水は、合わせて何 L ですか。",ans:dec(a+b),unit:"L",ex:`${fmt(a)} ＋ ${fmt(b)} ＝ ${fmt(dec(a+b))} L です。`},
+       {q:`バケツから水を ${fmt(c)} L 水そうにうつしました。バケツに残っている水は何 L ですか。`,ans:dec(a-c),unit:"L",ex:`${fmt(a)} － ${fmt(c)} ＝ ${fmt(dec(a-c))} L です。`}
+     ]};
+ }},
+ {topic:"時刻（大問）",gen(){
+   const h1=pick([9,10]),m1=pick([10,20,30,40]),travel=pick([30,40,50,60,70]);
+   const arr=h1*60+m1+travel, ah=Math.floor(arr/60), am=arr%60;
+   const stay=pick([1,2,3]), back=pick([30,40,50]);
+   const total=travel+stay*60+back;
+   return {group:true,skill:"",
+     intro:`さくらさんは、午前 ${h1} 時 ${m1} 分に家を出て、午前 ${ah} 時 ${am} 分におじさんの家に着きました。おじさんの家に ${stay} 時間いたあと、${back} 分かけて家に帰りました。このとき、次の問題に答えましょう。`,
+     subs:[
+       {q:"家を出てからおじさんの家に着くまでにかかった時間は何分ですか。",ans:travel,unit:"分",ex:`午前 ${h1} 時 ${m1} 分から午前 ${ah} 時 ${am} 分までは ${travel} 分です。`},
+       {q:"家を出てから、家に帰ってくるまで、全部で何分かかりましたか。",ans:total,unit:"分",ex:`行くのに ${travel} 分、おじさんの家に ${stay*60} 分、帰るのに ${back} 分です。\\n${travel} ＋ ${stay*60} ＋ ${back} ＝ ${total} 分です。`}
+     ]};
+ }},
+ {topic:"円と三角形（大問）",gen(){
+   const d=pick([8,10,12,14,16,20]), r=d/2;
+   return {group:true,skill:"測定技能",
+     intro:`右の図のように、直径 ${d} cm の円が2つならんでいます。点ア、イは、それぞれの円の中心です。これについて、次の問題に単位をつけて答えましょう。`,
+     fig:svgTwoCircles(d),
+     subs:[
+       {q:"円の半径は何 cm ですか。",ans:r,unit:"cm",ex:`半径 ＝ 直径 ÷ 2 ＝ ${d} ÷ 2 ＝ ${r} cm です。`},
+       {q:"三角形アイウのまわりの長さは何 cm ですか。",ans:3*r,unit:"cm",ex:`アイ、アウ、イウの長さは、どれも円の半径と等しく ${r} cm です。\\n${r} × 3 ＝ ${3*r} cm です。`}
+     ]};
+ }},
+ {topic:"わり算（大問）",gen(){
+   const a=pick([3,4,6]), per=R(12,30), N=a*per;
+   const cands=[6,8,9,12,16,18,24].filter(x=>N%x===0&&N/x!==a);
+   if(!cands.length)return GEN["8"].find(x=>x.topic==="わり算（大問）").gen();
+   const s=pick(cands);
+   return {group:true,skill:"",
+     intro:`ある学校の4年生の人数は ${N} 人です。このとき、次の問題に答えましょう。`,
+     subs:[
+       {q:`4年生全員を同じ人数ずつ ${a} つのチームに分けて、つな引きをすることになりました。1つのチームは何人になりますか。`,ans:per,unit:"人",ex:`${N} ÷ ${a} ＝ ${per} 人です。`},
+       {q:`4年生全員を ${s} 人ずつのチームに分けて、ドッジボールをすることになりました。何チームできますか。`,ans:N/s,unit:"チーム",ex:`${N} ÷ ${s} ＝ ${N/s} チームです。`}
+     ]};
+ }},
+ {topic:"持ち物調べ（大問）",gen(){
+   const a=R(4,12),b=R(5,15),c=R(3,10),d=R(4,12),total=a+b+c+d;
+   return {group:true,skill:"統計技能",
+     intro:"下の表は、あるクラスの全員について、ハンカチとティッシュを持っているかどうかを調べて、その結果をまとめたものです。これについて、次の問題に答えましょう。",
+     fig:tableFig(["ティッシュを持っている","ティッシュを持っていない","合計"],[["ハンカチを持っている",a,b,""],["ハンカチを持っていない",c,"",""],["合計","","",total]]),
+     subs:[
+       {q:"ハンカチもティッシュも持っている人は何人ですか。",ans:a,unit:"人",ex:`表の「ハンカチを持っている」行と「ティッシュを持っている」列が交わるマスを見ます。${a} 人です。`},
+       {q:"ティッシュを持っていない人は全部で何人ですか。",ans:b+d,unit:"人",ex:`ハンカチもティッシュも持っていない人は ${total} － ${a} － ${b} － ${c} ＝ ${d} 人です。\\nティッシュを持っていない人は ${b} ＋ ${d} ＝ ${b+d} 人です。`}
+     ]};
+ }},
+ {topic:"畑と道（大問）",gen(){
+   const W=pick([20,24,25,30]),H=pick([12,16,18,20]),w1=pick([2,3]),w2=pick([3,4]);
+   return {group:true,skill:"測定技能",
+     intro:`図のような、たて ${H} m、横 ${W} m の長方形の形をした畑があります。これについて、次の問題に答えましょう。`,
+     subs:[
+       {q:"図1の畑の面積は何 m² ですか。",ans:W*H,unit:"m²",fig:svgField(W,H,0,0),ex:`${W} × ${H} ＝ ${W*H} m² です。`},
+       {q:`図2のように、図1の畑に、はば ${w1} m の道を作るとき、道をのぞいた部分の面積は何 m² ですか。`,ans:(W-w1)*H,unit:"m²",fig:svgField(W,H,1,w1),ex:`道をのぞくと、横の長さは ${W} － ${w1} ＝ ${W-w1} m になります。\\n${W-w1} × ${H} ＝ ${(W-w1)*H} m² です。`},
+       {q:`図3のように、図1の畑に、はば ${w2} m の道をたてと横に作るとき、道をのぞいた部分の面積は何 m² ですか。`,ans:(W-w2)*(H-w2),unit:"m²",fig:svgField(W,H,2,w2),ex:`道をのぞくと、横は ${W} － ${w2} ＝ ${W-w2} m、たては ${H} － ${w2} ＝ ${H-w2} m になります。\\n${W-w2} × ${H-w2} ＝ ${(W-w2)*(H-w2)} m² です。`}
+     ]};
+ }}
+);
 /* ===== 本番構成に必要な追加分野 ===== */
 GEN["8"].push(
  {topic:"□の数",gen(){
@@ -957,13 +1049,13 @@ const BLUE={
 "8":[
  {t:"calc",n:12,pool:["わり算（2けた÷1けた）","小数×整数","分数のたし算","がい数（四捨五入）"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
  {t:"topic",topic:"□の数",n:3,intro:"次の □ にあてはまる数を求めましょう。",skill:"計算技能"},
- {t:"group",topic:"面積（大問）",n:2},
- {t:"topic",topic:"折れ線グラフ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"角の大きさ",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"group",topic:"ともなって変わる量",n:2},
- {t:"topic",topic:"角度",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"topic",topic:"変わり方調べ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"面積（正方形・長方形）",n:3,intro:"次の問題に答えましょう。",skill:"測定技能"}],
+ {t:"group",topic:"かさ（大問）",n:2},
+ {t:"group",topic:"時刻（大問）",n:2},
+ {t:"group",topic:"円と三角形（大問）",n:2},
+ {t:"group",topic:"わり算（大問）",n:2},
+ {t:"group",topic:"持ち物調べ（大問）",n:2},
+ {t:"group",topic:"畑と道（大問）",n:3},
+ {t:"topic",topic:"折れ線グラフ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"}],
 "7":[
  {t:"calc",n:12,pool:["小数×小数","分数×整数","割合（百分率）"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
  {t:"topic",topic:"□の数",n:3,intro:"次の □ にあてはまる数を求めましょう。",skill:"計算技能"},
