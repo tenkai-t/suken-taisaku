@@ -5,26 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>数検マスター｜算数検定・数学検定 対策問題</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#1f2430;--muted:#667085;--accent:#2563eb;--accent2:#f59e0b;--ok:#16a34a;--ng:#dc2626;--line:#d9e0ee}
+:root{--bg:#edf0f5;--card:#fff;--ink:#1c2b45;--muted:#5a6b84;--accent:#14418c;--accent2:#c9a227;--ok:#16a34a;--ng:#dc2626;--line:#d4dae4}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink)}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Ctext x='26' y='96' font-size='76' fill='%2314418c' fill-opacity='0.05' font-family='Georgia'%3E%E2%88%91%3C/text%3E%3Ctext x='196' y='66' font-size='54' fill='%2314418c' fill-opacity='0.05' font-family='Georgia'%3E%CF%80%3C/text%3E%3Ctext x='226' y='206' font-size='82' fill='%2314418c' fill-opacity='0.05' font-family='Georgia'%3E%E2%88%A0%3C/text%3E%3Ctext x='56' y='276' font-size='64' fill='%2314418c' fill-opacity='0.05' font-family='Georgia'%3E%E2%88%9A%3C/text%3E%3Ctext x='166' y='316' font-size='58' fill='%2314418c' fill-opacity='0.05' font-family='Georgia'%3E%E2%88%9E%3C/text%3E%3C/svg%3E");color:var(--ink)}
 .wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
-header{text-align:center;padding:18px 0 6px}
-h1{font-size:30px;margin:0;letter-spacing:.02em}
+header{text-align:center;margin:-16px -14px 2px;padding:26px 14px 20px;background:var(--accent);border-bottom:5px solid var(--accent2)}
+.logoMark{display:flex;width:52px;height:52px;margin:0 auto 9px;background:var(--accent2);color:var(--accent);font-family:Georgia,serif;font-size:34px;font-weight:700;align-items:center;justify-content:center;border-radius:8px}
+h1{font-size:31px;margin:0;letter-spacing:.08em;color:#fff}
 .sub{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.6}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(30,50,90,.05)}
-.card h2{font-size:17px;margin:0 0 10px}
+header .sub{color:rgba(255,255,255,.88)}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent2);border-radius:10px;padding:16px;margin-top:14px;box-shadow:0 3px 10px rgba(20,65,140,.10)}
+.card h2{font-size:17px;margin:0 0 10px;color:var(--accent)}
+.secNo{color:var(--accent2);font-family:Georgia,serif;font-weight:700;margin-right:7px}
 .gradeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.gradeBtn{padding:12px 4px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink)}
+.gradeBtn{position:relative;padding:12px 4px;border:2px solid var(--line);border-radius:8px;background:#fff;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink)}
 .gradeBtn small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px}
-.gradeBtn.sel{border-color:var(--accent);background:#eaf1fe;color:var(--accent)}
+.gradeBtn .sym{position:absolute;top:3px;right:7px;font-family:Georgia,serif;font-style:italic;font-weight:400;color:#b3c0d6;font-size:13px}
+.gradeBtn.sel{border-color:var(--accent);background:#eef3fb;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.gradeBtn.sel .sym{color:var(--accent2)}
 .modeRow,.topicRow{display:flex;gap:8px;flex-wrap:wrap}
 .pill{padding:9px 14px;border:2px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
-.pill.sel{border-color:var(--accent2);background:#fef3d8}
+.pill.sel{border-color:var(--accent2);background:#f7ecd0;color:#7a5f14}
 .qMeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:8px}
 .qText{font-size:22px;line-height:1.7;font-weight:700;white-space:pre-wrap;word-break:break-word}
-.qIntro{background:#f4f7fb;border:1.5px solid #c9d6ea;border-radius:12px;padding:12px 14px;font-size:16.5px;line-height:1.75;margin-bottom:12px;white-space:pre-wrap}
-.qIntro .skillTag{display:inline-block;background:#33506e;color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.qIntro{background:#eef3fb;border:1.5px solid #b9c8e2;border-radius:12px;padding:12px 14px;font-size:16.5px;line-height:1.75;margin-bottom:12px;white-space:pre-wrap}
+.qIntro .skillTag{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;margin-left:8px;vertical-align:middle}
 .qIntro .qFig{margin-top:8px}
 .qTable{border-collapse:collapse;margin:8px auto;font-size:15px;background:#fff}
 .qTable th,.qTable td{border:1.5px solid #333;padding:5px 12px;text-align:center}
@@ -44,7 +49,7 @@ h1{font-size:30px;margin:0;letter-spacing:.02em}
 .unit{font-size:18px;align-self:center;color:var(--muted)}
 button.main{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer}
 button.sub2{background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:11px 18px;font-size:15px;font-weight:800;cursor:pointer}
-button.gold{background:var(--accent2);color:#fff;border:none;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer}
+button.gold{background:var(--accent);color:#fff;border:none;border-bottom:4px solid var(--accent2);border-radius:12px;padding:13px 20px;font-size:16px;font-weight:800;cursor:pointer}
 .feedback{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px;line-height:1.7;display:none}
 .feedback.ok{display:block;background:#e9f9ee;border:1px solid #bfe8cc}
 .feedback.ng{display:block;background:#fdecec;border:1px solid #f5c2c2}
@@ -110,17 +115,18 @@ body.printing #printSheet{display:block!important;border:none!important;box-shad
 <body>
 <div class="wrap">
 <header>
-<h1>🧮 数検マスター</h1>
+<div class="logoMark">Σ</div>
+<h1>数検マスター</h1>
 <div class="sub">算数検定（11級〜6級）・数学検定（5級〜3級）の本番形式で解く対策アプリ<br>問題数・検定時間・合格基準は実際の検定と同じです</div>
 </header>
 
 <div class="card">
-<h2>① 級を選ぶ</h2>
+<h2><span class="secNo">§1</span>級を選ぶ</h2>
 <div class="gradeGrid" id="gradeGrid"></div>
 </div>
 
 <div class="card">
-<h2>② 本番形式で解く</h2>
+<h2><span class="secNo">§2</span>本番形式で解く</h2>
 <div class="sub" style="text-align:left;margin:0 0 12px" id="examInfo"></div>
 <button class="gold" id="btnStartExam" style="width:100%;font-size:19px;padding:16px">🏆 本番形式をはじめる</button>
 <div class="note">タイマーが動きます。時間切れで自動的に終了します。5〜3級は1次（計算）のあと2次（数理）へ進みます。</div>
@@ -145,7 +151,7 @@ body.printing #printSheet{display:block!important;border:none!important;box-shad
 </div>
 
 <div class="card">
-<h2>③ 印刷用プリント（紙で解く）</h2>
+<h2><span class="secNo">§3</span>印刷用プリント（紙で解く）</h2>
 <div class="sub" style="text-align:left;margin:0 0 10px">選んだ級の本番形式で、紙のプリントも作れます。解答・解説は問題のあとの別ページに入ります。</div>
 <div class="modeRow">
 <button class="pill sel" id="pAnsToggle">解答・解説つき（別ページ）</button>
@@ -289,7 +295,7 @@ function svgClock(h,m){
 function svgBars(labels,values,step,maxV){
   const W=280,H=170,bx=42,by=140,bh=110,bw=36,gap=(W-bx-16-labels.length*bw)/((labels.length-1)||1);
   let s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
-  for(let v=0;v<=maxV;v+=step){const y=by-bh*v/maxV;s+='<line x1="'+bx+'" y1="'+y+'" x2="'+(W-8)+'" y2="'+y+'" stroke="#bbb" stroke-width="1"/><text x="'+(bx-5)+'" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="#333">'+v+'</text>';}
+  for(let v=0;v<=maxV;v+=step/2){const y=by-bh*v/maxV;const major=Math.abs(v%step)<0.001;s+='<line x1="'+bx+'" y1="'+y+'" x2="'+(W-8)+'" y2="'+y+'" stroke="'+(major?"#bbb":"#e2e8f0")+'" stroke-width="1"/>';if(major)s+='<text x="'+(bx-5)+'" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="#333">'+v+'</text>';}
   s+='<line x1="'+bx+'" y1="'+by+'" x2="'+(W-8)+'" y2="'+by+'" stroke="#333" stroke-width="1.8"/>';
   values.forEach((v,i)=>{const x=bx+8+i*(bw+gap),hgt=bh*v/maxV;s+='<rect x="'+x+'" y="'+(by-hgt)+'" width="'+bw+'" height="'+hgt+'" fill="#7fb2e0" stroke="#33506e" stroke-width="1.5"/><text x="'+(x+bw/2)+'" y="'+(by+16)+'" font-size="11.5" text-anchor="middle" fill="#333">'+labels[i]+'</text>';});
   return s+'</svg>';
@@ -297,7 +303,7 @@ function svgBars(labels,values,step,maxV){
 function svgLineGraph(times,vals,maxV,unit){
   const W=290,H=175,bx=40,by=142,bh=112,stepX=(W-bx-18)/(times.length-1);
   let s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
-  for(let v=0;v<=maxV;v+=5){const y=by-bh*v/maxV;s+='<line x1="'+bx+'" y1="'+y+'" x2="'+(W-10)+'" y2="'+y+'" stroke="#bbb"/><text x="'+(bx-5)+'" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="#333">'+v+'</text>';}
+  for(let v=0;v<=maxV;v+=1){const y=by-bh*v/maxV;const major=v%5===0;s+='<line x1="'+bx+'" y1="'+y+'" x2="'+(W-10)+'" y2="'+y+'" stroke="'+(major?"#bbb":"#e6e6e6")+'"/>';if(major)s+='<text x="'+(bx-5)+'" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="#333">'+v+'</text>';}
   s+='<text x="6" y="16" font-size="11" fill="#333">（'+unit+'）</text>';
   s+='<line x1="'+bx+'" y1="'+by+'" x2="'+(W-10)+'" y2="'+by+'" stroke="#333" stroke-width="1.8"/>';
   let pts=vals.map((v,i)=>[(bx+i*stepX).toFixed(1),(by-bh*v/maxV).toFixed(1)]);
@@ -337,7 +343,7 @@ function svgBand(segs){
   const W=300,bx=10,bw=W-20;let x=bx;
   let s='<svg width="'+W+'" height="86" viewBox="0 0 '+W+' 86">';
   segs.forEach(sg=>{const w=bw*sg.p/100;s+='<rect x="'+x+'" y="10" width="'+w+'" height="30" fill="'+sg.c+'" stroke="#333" stroke-width="1.5"/><text x="'+(x+w/2)+'" y="60" font-size="11.5" text-anchor="middle" fill="#333">'+sg.name+'</text>';x+=w;});
-  for(let p=0;p<=100;p+=20){const tx=bx+bw*p/100;s+='<line x1="'+tx+'" y1="42" x2="'+tx+'" y2="48" stroke="#333"/>';if(p===100){s+='<text x="'+(W-2)+'" y="82" font-size="10.5" text-anchor="end" fill="#333">100（%）</text>';}else{s+='<text x="'+tx+'" y="82" font-size="10.5" text-anchor="middle" fill="#333">'+p+'</text>';}}
+  for(let p=0;p<=100;p+=10){const tx=bx+bw*p/100;const major=p%20===0;s+='<line x1="'+tx+'" y1="42" x2="'+tx+'" y2="'+(major?48:45.5)+'" stroke="#333" stroke-width="'+(major?1.2:0.8)+'"/>';if(major){if(p===100){s+='<text x="'+(W-2)+'" y="82" font-size="10.5" text-anchor="end" fill="#333">100（%）</text>';}else{s+='<text x="'+tx+'" y="82" font-size="10.5" text-anchor="middle" fill="#333">'+p+'</text>';}}}
   return s+'</svg>';
   return s;
 }
@@ -619,7 +625,7 @@ GEN["7"].push(
  {topic:"円グラフ（大問）",gen(){
    let p1,p2,p3,p4,p5,T,W,tries=0;
    do{
-     p1=pick([56,58,60,62,64]); p2=pick([12,14,16,18]); p3=pick([8,10,12]); p4=pick([4,5,6]);
+     p1=pick([56,58,60,62,64]); p2=pick([12,14,16,18]); p3=pick([8,12,16]); p4=pick([4,6]);
      p5=100-p1-p2-p3-p4; T=pick([8000,9000,10000,12000,15000]); W=T*p1/100; tries++;
    }while((p5<3||p3%p4!==0||!Number.isInteger(W))&&tries<80);
    return {group:true,skill:"統計技能",
@@ -684,10 +690,11 @@ function svgRuler(L){
 function svgScale(v){
   let s='<svg width="170" height="150" viewBox="0 0 170 150">';
   s+='<circle cx="85" cy="82" r="58" fill="#ffffff" stroke="#333" stroke-width="2"/>';
-  for(let g=0;g<=1000;g+=100){
+  for(let g=0;g<=1000;g+=50){
     const a=(-210+g/1000*240)*Math.PI/180;
-    const x1=85+Math.sin(a)*48,y1=82-Math.cos(a)*48,x2=85+Math.sin(a)*56,y2=82-Math.cos(a)*56;
-    s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#333" stroke-width="'+(g%200===0?2:1.2)+'"/>';
+    const inner=g%100===0?48:52;
+    const x1=85+Math.sin(a)*inner,y1=82-Math.cos(a)*inner,x2=85+Math.sin(a)*56,y2=82-Math.cos(a)*56;
+    s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#333" stroke-width="'+(g%200===0?2:(g%100===0?1.2:0.9))+'"/>';
     if(g%200===0){const tx=85+Math.sin(a)*38,ty=82-Math.cos(a)*38;s+='<text x="'+tx.toFixed(1)+'" y="'+(ty+4).toFixed(1)+'" font-size="10.5" text-anchor="middle" fill="#333">'+g+'</text>';}
   }
   const a=(-210+v/1000*240)*Math.PI/180;
@@ -1632,15 +1639,15 @@ GEN["3"].push(
 );
 /* ========= UI ========= */
 const GRADES=[
- {id:"11",label:"11級",sub:"小学1年程度・算数"},
- {id:"10",label:"10級",sub:"小学2年程度・算数"},
- {id:"9",label:"9級",sub:"小学3年程度・算数"},
- {id:"8",label:"8級",sub:"小学4年程度・算数"},
- {id:"7",label:"7級",sub:"小学5年程度・算数"},
- {id:"6",label:"6級",sub:"小学6年程度・算数"},
- {id:"5",label:"5級",sub:"中学1年程度・数学"},
- {id:"4",label:"4級",sub:"中学2年程度・数学"},
- {id:"3",label:"3級",sub:"中学3年程度・数学"},
+ {id:"11",label:"11級",sub:"小学1年程度・算数",sym:"+−"},
+ {id:"10",label:"10級",sub:"小学2年程度・算数",sym:"×÷"},
+ {id:"9",label:"9級",sub:"小学3年程度・算数",sym:"△"},
+ {id:"8",label:"8級",sub:"小学4年程度・算数",sym:"∠"},
+ {id:"7",label:"7級",sub:"小学5年程度・算数",sym:"%"},
+ {id:"6",label:"6級",sub:"小学6年程度・算数",sym:"½"},
+ {id:"5",label:"5級",sub:"中学1年程度・数学",sym:"x"},
+ {id:"4",label:"4級",sub:"中学2年程度・数学",sym:"y="},
+ {id:"3",label:"3級",sub:"中学3年程度・数学",sym:"√"},
 ];
 let curGrade="6", curTopic="おまかせ", mode="practice";
 let cur=null, answered=false;
@@ -1654,7 +1661,7 @@ function renderGrades(){
   GRADES.forEach(g=>{
     const b=document.createElement("button");
     b.className="gradeBtn"+(g.id===curGrade?" sel":"");
-    b.innerHTML=g.label+"<small>"+g.sub+"</small>";
+    b.innerHTML='<span class="sym">'+g.sym+"</span>"+g.label+"<small>"+g.sub+"</small>";
     b.onclick=()=>{curGrade=g.id;renderGrades();window.scrollTo({top:0,behavior:"smooth"});};
     $("gradeGrid").appendChild(b);
   });
