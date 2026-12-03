@@ -1,6 +1,6 @@
 {
-  "name": "数検マスター",
-  "short_name": "数検マスター",
+  "name": "数検対策",
+  "short_name": "数検対策",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#edf0f5",

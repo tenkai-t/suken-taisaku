@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>数検マスター｜算数検定・数学検定 対策問題</title>
+<title>数検対策｜算数検定・数学検定 対策問題</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -120,7 +120,7 @@ body.printing #printSheet{display:block!important;border:none!important;box-shad
 <div class="wrap">
 <header>
 <div class="logoMark">Σ</div>
-<h1>数検マスター</h1>
+<h1>数検対策</h1>
 <div class="sub">算数検定（11級〜6級）・数学検定（5級〜3級）の本番形式で解く対策アプリ<br>問題数・検定時間・合格基準は実際の検定と同じです</div>
 </header>
 
@@ -2176,7 +2176,7 @@ function makeExamPrint(){
   const data=secs.map(sec=>({sec:sec,problems:buildExam(curGrade,sec.kind)}));
   /* 問題（これまで通りのレイアウト） */
   let prob='';
-  prob+='<div class="sheetHead"><div class="sheetTitle">数検マスター '+esc(gradeLabel)+' 本番形式プリント</div>';
+  prob+='<div class="sheetHead"><div class="sheetTitle">数検対策 '+esc(gradeLabel)+' 本番形式プリント</div>';
   prob+='<div class="sheetMeta"><span>名前：<span class="blank"></span></span><span>日付：<span class="blankS"></span></span></div>';
   prob+='<div style="font-size:13px;margin-top:4px">答えは最後の「解答用紙」に書きなさい。計算は問題用紙の余白を使ってかまいません。</div>';
   prob+='<div style="font-size:11px;color:#555;margin-top:2px">※ 問題数・検定時間・合格基準は実際の検定の形式に合わせています。問題は出題範囲と形式を参考に自動生成したオリジナル問題です。</div></div>';
