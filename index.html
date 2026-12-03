@@ -840,6 +840,48 @@ GEN["3"].push(
      ]};
  }}
 );
+/* ===== 本番構成に必要な追加分野 ===== */
+GEN["8"].push(
+ {topic:"□の数",gen(){
+   const t=R(1,3);
+   if(t===1){const a=R(2,9),v=R(2,9);return{q:`□ × ${a} ＝ ${a*v} の □ にあてはまる数を求めなさい。`,ans:v,unit:"",ex:`□ ＝ ${a*v} ÷ ${a} ＝ ${v} です。`};}
+   if(t===2){const a=R(2,9),v=R(3,12);return{q:`□ ÷ ${a} ＝ ${v} の □ にあてはまる数を求めなさい。`,ans:a*v,unit:"",ex:`□ ＝ ${v} × ${a} ＝ ${a*v} です。`};}
+   const a=R(25,480),v=R(15,460);return{q:`□ ＋ ${a} ＝ ${a+v} の □ にあてはまる数を求めなさい。`,ans:v,unit:"",ex:`□ ＝ ${a+v} － ${a} ＝ ${v} です。`};
+ }}
+);
+GEN["7"].push(
+ {topic:"□の数",gen(){
+   const t=R(1,3);
+   if(t===1){const a=R(3,12),v=R(3,12);return{q:`□ × ${a} ＝ ${a*v} の □ にあてはまる数を求めなさい。`,ans:v,unit:"",ex:`□ ＝ ${a*v} ÷ ${a} ＝ ${v} です。`};}
+   if(t===2){const d=pick([0.2,0.4,0.5,0.6,0.8,1.2,1.5,2.5]),v=R(2,15);const e=dec(v*d);return{q:`□ × ${fmt(d)} ＝ ${fmt(e)} の □ にあてはまる数を求めなさい。`,ans:v,unit:"",ex:`□ ＝ ${fmt(e)} ÷ ${fmt(d)} ＝ ${v} です。`};}
+   const v=R(2,9),b=R(2,9);return{q:`${v*b} ÷ □ ＝ ${b} の □ にあてはまる数を求めなさい。`,ans:v,unit:"",ex:`□ ＝ ${v*b} ÷ ${b} ＝ ${v} です。`};
+ }}
+);
+GEN["5"].push(
+ {topic:"最大公約数",kind:"calc",gen(){const pairs=[[40,48],[36,54],[24,60],[45,75],[28,42],[18,48],[56,84],[30,75]];const pr=pick(pairs);const g=gcd(pr[0],pr[1]);return{q:`${pr[0]} と ${pr[1]} の最大公約数を求めなさい。`,ans:g,unit:"",ex:`両方の約数で最も大きいのは ${g} です。`};}},
+ {topic:"最小公倍数",kind:"calc",gen(){const triples=[[10,15,24],[6,8,12],[4,6,9],[5,10,15],[8,12,18],[3,6,8]];const t=pick(triples);const l=lcm2(lcm2(t[0],t[1]),t[2]);return{q:`${t[0]}、${t[1]}、${t[2]} の最小公倍数を求めなさい。`,ans:l,unit:"",ex:`3つの数の公倍数で最も小さいのは ${l} です。`};}},
+ {topic:"比",kind:"calc",gen(){let a=R(2,9),b=R(2,9);if(gcd(a,b)!==1||a===b)return GEN["5"].find(x=>x.topic==="比").gen();const k=pick([0.4,0.6,0.8,1.2,1.5,2.5]);const A=dec(a*k),B=dec(b*k);const front=Math.random()<0.5;return{q:`比 ${fmt(A)} : ${fmt(B)} を、最も簡単な整数の比に直したとき、${front?"前":"後"}の項はいくつですか。`,ans:front?a:b,unit:"",ex:`両方を ${fmt(k)} でわると ${a} : ${b} になります。${front?"前":"後"}の項は ${front?a:b} です。`};}},
+ {topic:"□の数（等式）",kind:"calc",gen(){
+   const a=R(2,9),v=R(2,12),b=R(1,20);
+   if(Math.random()<0.5)return{q:`${a} × □ ＋ ${b} ＝ ${a*v+b} の □ にあてはまる数を求めなさい。`,ans:v,unit:"",ex:`${a} × □ ＝ ${a*v+b} － ${b} ＝ ${a*v} なので、□ ＝ ${a*v} ÷ ${a} ＝ ${v} です。`};
+   return{q:`${a} × □ － ${b} ＝ ${a*v-b} の □ にあてはまる数を求めなさい。`,ans:v,unit:"",ex:`${a} × □ ＝ ${a*v-b} ＋ ${b} ＝ ${a*v} なので、□ ＝ ${a*v} ÷ ${a} ＝ ${v} です。`};
+ }}
+);
+GEN["4"].push(
+ {topic:"比",kind:"calc",gen(){let a=R(2,9),b=R(2,9);if(gcd(a,b)!==1||a===b)return GEN["4"].find(x=>x.topic==="比").gen();const k=pick([2,3,4,5]);const front=Math.random()<0.5;return{q:`比 ${a*k} : ${b*k} を、最も簡単な整数の比に直したとき、${front?"前":"後"}の項はいくつですか。`,ans:front?a:b,unit:"",ex:`両方を ${k} でわると ${a} : ${b} になります。${front?"前":"後"}の項は ${front?a:b} です。`};}},
+ {topic:"一次方程式",kind:"calc",gen(){const x=R(2,12),a=R(2,9),b=R(1,20);const c=a*x+b;return{q:`方程式 ${a}x ＋ ${b} ＝ ${c} の解を求めなさい。`,ans:x,unit:"",ex:`${b} を移項して ${a}x ＝ ${c} － ${b} ＝ ${a*x}。両辺を ${a} でわって x ＝ ${x} です。`};}},
+ {topic:"単項式の計算",kind:"calc",gen(){
+   if(Math.random()<0.5){const a=R(2,9),b=R(2,9);return{q:`単項式 ${a}x × ${b}x を計算したとき、x² の係数はいくつですか。`,ans:a*b,unit:"",ex:`係数どうしをかけて ${a} × ${b} ＝ ${a*b}、文字は x × x ＝ x² です。`};}
+   const b=pick([2,3,4,5]),m=R(2,8),a=b*m;return{q:`単項式 ${a}x² ÷ ${b}x を計算したとき、x の係数はいくつですか。`,ans:m,unit:"",ex:`係数は ${a} ÷ ${b} ＝ ${m}、文字は x² ÷ x ＝ x です。`};
+ }}
+);
+GEN["3"].push(
+ {topic:"因数分解",kind:"calc",gen(){
+   if(Math.random()<0.5){const r=R(3,12);return{q:`x² － ${r*r} を因数分解すると (x ＋ a)(x － a) となります。a の値を求めなさい。`,ans:r,unit:"",ex:`${r*r} ＝ ${r}² なので、x² － ${r}² ＝ (x ＋ ${r})(x － ${r}) と因数分解できます。a ＝ ${r} です。`};}
+   let a=R(2,8),b=R(a+1,10);const p=a+b,q=a*b;return{q:`x² ＋ ${p}x ＋ ${q} を因数分解すると (x ＋ m)(x ＋ n)（m ＜ n）となります。n の値を求めなさい。`,ans:b,unit:"",ex:`たして ${p}、かけて ${q} になる2数は ${a} と ${b} です。大きい方が n なので、n ＝ ${b} です。`};
+ }},
+ {topic:"連立方程式",kind:"calc",gen(){const x=R(2,9),y=R(2,9);let a=R(2,5),b=R(2,5);if(a===b)b=a+1;const s1=x+y,s2=a*x+b*y;return{q:`連立方程式「x ＋ y ＝ ${s1}」「${a}x ＋ ${b}y ＝ ${s2}」の解のうち、x の値を求めなさい。`,ans:x,unit:"",ex:`1つ目の式を ${a} 倍すると ${a}x ＋ ${a}y ＝ ${a*s1}。2つ目の式との差を取ると (${b}－${a})y ＝ ${s2} － ${a*s1} となり y ＝ ${y} が分かります。x ＝ ${s1} － ${y} ＝ ${x} です。`};}}
+);
 /* ========= UI ========= */
 const GRADES=[
  {id:"11",label:"11級",sub:"小学1年程度・算数"},
@@ -885,6 +927,178 @@ function genProblem(gId,kind){
 }
 /* ========= 出題キュー（分野配分の均等化＋重複防止） ========= */
 let examQueue=null;
+/* ===== 本番の大問構成（過去問の構成に合わせた設計図） =====
+   算数検定： 大問1＝計算（最後の1問は1つ上の級の範囲から）＋テーマ大問
+   数学検定1次： 大問1＝計算＋テーマ別2問＋「次の問いに答えなさい」8問
+   数学検定2次： テーマ大問9つ */
+const NEXT_GRADE={"11":"10","10":"9","9":"8","8":"7","7":"6","6":"5"};
+const BLUE={
+"11":[
+ {t:"calc",n:10,pool:["たし算","ひき算","たし算（文章）","ひき算（文章）","数の順番","いくつといくつ"],intro:"つぎの けいさんを しましょう。",skill:"計算技能",next:true},
+ {t:"group",topic:"かずをかぞえよう",n:2},
+ {t:"topic",topic:"形の数",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"group",topic:"くだもの屋さん",n:2},
+ {t:"topic",topic:"時計（何時）",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"topic",topic:"数の大小",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"}],
+"10":[
+ {t:"calc",n:10,pool:["たし算（2けた）","ひき算（2けた）","かけ算（九九）","たし算（文章）"],intro:"つぎの 計算を しましょう。",skill:"計算技能",next:true},
+ {t:"topic",topic:"表とグラフ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"group",topic:"ものさし",n:2},
+ {t:"topic",topic:"時計（何分）",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"group",topic:"お店で買い物",n:2},
+ {t:"topic",topic:"かさの単位",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"}],
+"9":[
+ {t:"calc",n:10,pool:["かけ算（2けた×1けた）","わり算","小数のたし算","わり算（文章）","大きな数"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
+ {t:"topic",topic:"棒グラフ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"group",topic:"はかり",n:2},
+ {t:"topic",topic:"円と球",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"group",topic:"まわりの長さ",n:2},
+ {t:"topic",topic:"重さの単位",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"}],
+"8":[
+ {t:"calc",n:12,pool:["わり算（2けた÷1けた）","小数×整数","分数のたし算","がい数（四捨五入）"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
+ {t:"topic",topic:"□の数",n:3,intro:"次の □ にあてはまる数を求めましょう。",skill:"計算技能"},
+ {t:"group",topic:"面積（大問）",n:2},
+ {t:"topic",topic:"折れ線グラフ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"角の大きさ",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"group",topic:"ともなって変わる量",n:2},
+ {t:"topic",topic:"角度",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"topic",topic:"変わり方調べ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"面積（正方形・長方形）",n:3,intro:"次の問題に答えましょう。",skill:"測定技能"}],
+"7":[
+ {t:"calc",n:12,pool:["小数×小数","分数×整数","割合（百分率）"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
+ {t:"topic",topic:"□の数",n:3,intro:"次の □ にあてはまる数を求めましょう。",skill:"計算技能"},
+ {t:"group",topic:"体積（大問）",n:2},
+ {t:"topic",topic:"帯グラフと円グラフ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"三角形の面積",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"group",topic:"割引（割合）",n:2},
+ {t:"topic",topic:"円周の長さ",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"topic",topic:"速さ",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"topic",topic:"単位換算",n:3,intro:"次の問題に答えましょう。",skill:"測定技能"}],
+"6":[
+ {t:"calc",n:8,pool:["分数×分数","分数÷分数","分数を小数に"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
+ {t:"mix",n:2,pool:["最大公約数","最小公倍数","公倍数の個数","速さ（分速）","割合（文章）"],intro:"次の問題に答えましょう。",skill:""},
+ {t:"mix",n:2,pool:["比","比（小数）"],intro:"次の比をもっとも簡単な整数の比にしましょう。",skill:""},
+ {t:"topic",topic:"□の数（10分の1）",n:3,intro:"次の問題に答えましょう。",skill:""},
+ {t:"group",topic:"玉入れ（表の推理）",n:2},
+ {t:"group",topic:"単位量（鉄の棒）",n:3},
+ {t:"group",topic:"組み合わせ（メニュー）",n:2},
+ {t:"group",topic:"正多角形の角",n:2},
+ {t:"group",topic:"複合図形の面積",n:2},
+ {t:"topic",topic:"資料の整理",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"比例のグラフ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"}],
+"5-1":[
+ {t:"calc",n:12,pool:["正負の数","文字式の値","一次方程式"],intro:"次の計算をしなさい。",skill:""},
+ {t:"topic",topic:"最大公約数",n:2,intro:"次の（　）の中の数の最大公約数を求めなさい。",skill:""},
+ {t:"topic",topic:"最小公倍数",n:2,intro:"次の（　）の中の数の最小公倍数を求めなさい。",skill:""},
+ {t:"topic",topic:"比",n:2,intro:"次の比をもっとも簡単な整数の比にしなさい。",skill:""},
+ {t:"topic",topic:"□の数（等式）",n:2,intro:"次の式の □ にあてはまる数を求めなさい。",skill:""},
+ {t:"topic",topic:"一次方程式",n:2,intro:"次の方程式を解きなさい。",skill:""},
+ {t:"mix",n:8,pool:["比例","円周・おうぎ形","空間図形（体積）","平均・資料"],intro:"次の問いに答えなさい。",skill:""}],
+"5-2":[
+ {t:"group",topic:"資料の平均（大問）",n:2},
+ {t:"topic",topic:"比例",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"円周・おうぎ形",n:3,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"group",topic:"比例の表（大問）",n:2},
+ {t:"topic",topic:"空間図形（体積）",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"topic",topic:"平均・資料",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"円周・おうぎ形",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"topic",topic:"比例",n:3,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"空間図形（体積）",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"}],
+"4-1":[
+ {t:"calc",n:14,pool:["多項式の計算","単項式の計算"],intro:"次の計算をしなさい。",skill:""},
+ {t:"topic",topic:"比",n:2,intro:"次の比をもっとも簡単な整数の比にしなさい。",skill:""},
+ {t:"topic",topic:"多項式の計算",n:2,intro:"次の式を計算しなさい。",skill:""},
+ {t:"topic",topic:"一次方程式",n:2,intro:"次の方程式を解きなさい。",skill:""},
+ {t:"topic",topic:"連立方程式",n:2,intro:"次の連立方程式を解きなさい。",skill:""},
+ {t:"mix",n:8,pool:["一次関数","確率","平行線と角","変化の割合"],intro:"次の問いに答えなさい。",skill:""}],
+"4-2":[
+ {t:"group",topic:"一次関数のグラフ（大問）",n:2},
+ {t:"topic",topic:"確率",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"平行線と角",n:3,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"group",topic:"連立方程式の利用",n:2},
+ {t:"topic",topic:"一次関数",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"変化の割合",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"確率",n:3,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"平行線と角",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"topic",topic:"一次関数",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"}],
+"3-1":[
+ {t:"calc",n:12,pool:["平方根","平方根の計算","展開","因数分解"],intro:"次の計算をしなさい。",skill:""},
+ {t:"topic",topic:"展開",n:2,intro:"次の式を展開して計算しなさい。",skill:""},
+ {t:"topic",topic:"因数分解",n:2,intro:"次の式を因数分解しなさい。",skill:""},
+ {t:"topic",topic:"二次方程式",n:4,intro:"次の方程式を解きなさい。",skill:""},
+ {t:"topic",topic:"連立方程式",n:2,intro:"次の連立方程式を解きなさい。",skill:""},
+ {t:"mix",n:8,pool:["三平方の定理","二次関数","相似（面積比）"],intro:"次の問いに答えなさい。",skill:""}],
+"3-2":[
+ {t:"group",topic:"二次関数のグラフ（大問）",n:2},
+ {t:"topic",topic:"三平方の定理",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"topic",topic:"二次関数",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"相似（面積比）",n:3,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"group",topic:"三平方の定理（大問）",n:2},
+ {t:"topic",topic:"二次関数",n:3,intro:"次の問題に答えましょう。",skill:"整理技能"},
+ {t:"topic",topic:"三平方の定理",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"topic",topic:"相似（面積比）",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
+ {t:"topic",topic:"二次関数",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"}]
+};
+function buildExam(grade,kind){
+  const key=kind?grade+(kind==="calc"?"-1":"-2"):grade;
+  const slots=BLUE[key];
+  const seen=new Set(); const out=[];
+  const genOf=(g,topic)=>GEN[g].find(x=>x.topic===topic);
+  function drawSingle(g,topic){
+    const gg=genOf(g,topic); if(!gg)return null;
+    for(let t=0;t<80;t++){
+      const r=gg.gen(); if(!r||r.group)continue;
+      const k=(r.q||"")+"|"+(r.fig||"");
+      if(seen.has(k))continue;
+      seen.add(k);
+      const p=Object.assign({},r); p.topic=topic; return p;
+    }
+    return null;
+  }
+  function drawGroup(g,topic,n){
+    const gg=genOf(g,topic); if(!gg)return null;
+    for(let t=0;t<80;t++){
+      const r=gg.gen(); if(!r||!r.group)continue;
+      const key=r.intro+"§"+r.subs.map(s=>s.q).join("§");
+      if(seen.has(key))continue;
+      seen.add(key);
+      return r.subs.slice(0,n).map(s=>Object.assign({},s,{topic:topic,intro:r.intro,skill:r.skill||"",introFig:r.fig||""}));
+    }
+    return null;
+  }
+  slots.forEach((slot,si)=>{
+    let items=[];
+    if(slot.t==="calc"){
+      const mainN=slot.next?slot.n-1:slot.n;
+      const order=shuffle(slot.pool.slice());
+      for(let i=0;i<mainN;i++){const p=drawSingle(grade,order[i%order.length]); if(p)items.push(p);}
+      if(slot.next){
+        const nk=NEXT_GRADE[grade];
+        const nslots=BLUE[nk+(nk==="5"?"-1":"")];
+        const npool=nslots&&nslots[0]&&nslots[0].pool?nslots[0].pool:slot.pool;
+        const p=drawSingle(nk,pick(npool));
+        if(p){p.advanced=true; items.push(p);}
+      }
+    }else if(slot.t==="topic"){
+      for(let i=0;i<slot.n;i++){const p=drawSingle(grade,slot.topic); if(p)items.push(p);}
+    }else if(slot.t==="mix"){
+      const order=shuffle(slot.pool.slice());
+      for(let i=0;i<slot.n;i++){const p=drawSingle(grade,order[i%order.length]); if(p)items.push(p);}
+    }else if(slot.t==="group"){
+      items=drawGroup(grade,slot.topic,slot.n)||[];
+    }
+    items.forEach((p,i)=>{
+      p.daiNo=si+1; p.daiFirst=i===0;
+      if(slot.t!=="group"){
+        p.intro=slot.intro||"次の問題に答えましょう。";
+        p.skill=slot.skill||"";
+      }
+      p.subLabel="（"+(i+1)+"）";
+      out.push(p);
+    });
+  });
+  return out;
+}
 function buildQueue(grade,kind,count){
   let list=GEN[grade];
   if(kind){const f=list.filter(g=>(g.kind||"applied")===kind); if(f.length)list=f;}
@@ -1037,7 +1251,7 @@ function startExam(){
 function startExamSection(){
   const sec=examSecs[examSecIdx];
   mode="exam";inTest=true;testIdx=0;testOk=0;testTotal=sec.count;testPassPct=sec.pass;testKind=sec.kind;curSectionName=sec.name;
-  examQueue=buildQueue(curGrade,sec.kind,sec.count);
+  examQueue=buildExam(curGrade,sec.kind);
   $("resultCard").classList.add("hidden");$("qCard").classList.remove("hidden");
   startTimer(sec.time*60);
   newProblem();
@@ -1126,7 +1340,7 @@ function measurePages(htmlStr){
 function makeExamPrint(){
   const secs=examSections(curGrade);
   const gradeLabel=(GRADES.find(g=>g.id===curGrade)||{}).label||curGrade+"級";
-  const data=secs.map(sec=>({sec:sec,problems:buildQueue(curGrade,sec.kind,sec.count)}));
+  const data=secs.map(sec=>({sec:sec,problems:buildExam(curGrade,sec.kind)}));
   /* 問題（これまで通りのレイアウト） */
   let prob='';
   prob+='<div class="sheetHead"><div class="sheetTitle">🧮 数検マスター '+esc(gradeLabel)+' 本番形式プリント</div>';
@@ -1137,21 +1351,13 @@ function makeExamPrint(){
     if(si>0)prob+='<div class="pageBreak"></div>';
     prob+='<div class="secHead">'+esc(gradeLabel)+' '+esc(d.sec.name)+'<small>問題数 '+d.sec.count+'問 ／ 検定時間 '+d.sec.time+'分 ／ 合格基準 全問題の'+d.sec.pass+'%程度</small></div>';
     /* 本番の冊子風：大問（四角囲みの番号＋導入文＋技能ラベル）の中に小問（全体の連番） */
-    let daiNo=0, openGid="closed", openBundle=false;
-    const closeBox=()=>{ if(openGid!=="closed"||openBundle){prob+='</div>';openGid="closed";openBundle=false;} };
+    let boxOpen=false;
+    const closeBox=()=>{ if(boxOpen){prob+='</div>';boxOpen=false;} };
     d.problems.forEach((p,i)=>{
-      if(p.gid){
-        if(p.groupFirst){
-          closeBox(); daiNo++;
-          prob+='<div class="pDaimon"><div class="pDaiHead"><span class="pDaiNum">'+daiNo+'</span><div class="pDaiIntro">'+fracHTML(p.intro)+(p.skill?'<span class="pSkill">（'+esc(p.skill)+'）</span>':"")+(p.introFig?'<div class="qFig">'+p.introFig+'</div>':"")+'</div></div>';
-          openGid=p.gid;
-        }
-      }else{
-        if(openGid!=="closed"||!openBundle){
-          closeBox(); daiNo++;
-          prob+='<div class="pDaimon"><div class="pDaiHead"><span class="pDaiNum">'+daiNo+'</span><div class="pDaiIntro">次の問題に答えましょう。'+(d.sec.kind==="calc"?'<span class="pSkill">（計算技能）</span>':"")+'</div></div>';
-          openBundle=true;
-        }
+      if(p.daiFirst){
+        closeBox();
+        prob+='<div class="pDaimon"><div class="pDaiHead"><span class="pDaiNum">'+p.daiNo+'</span><div class="pDaiIntro">'+fracHTML(p.intro||"次の問題に答えましょう。")+(p.skill?'<span class="pSkill">（'+esc(p.skill)+'）</span>':"")+(p.introFig?'<div class="qFig">'+p.introFig+'</div>':"")+'</div></div>';
+        boxOpen=true;
       }
       prob+='<div class="pSub"><span class="pSubNum">（'+(i+1)+'）</span><span class="pSubQ">'+fracHTML(p.q)+'</span>'+(p.fig?'<div class="qFig">'+p.fig+'</div>':"")+'<div class="pWork"></div></div>';
     });
