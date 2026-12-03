@@ -187,6 +187,7 @@ function parseAns(s){
   if(m)return parseFloat(m[1])/parseFloat(m[2]);
   return parseFloat(s);
 }
+function fmtAns(a){return typeof a==="string"?a:fmt(a);}
 function checkAns(input,ans){
   const v=parseAns(input);
   if(isNaN(v))return false;
@@ -547,6 +548,118 @@ GEN["6"].push(
      subs:[
        {q:`中心のまわりの角を ${n} 等分した1つの角（オレンジの2辺がつくる角）の大きさは何度ですか。`,ans:360/n,unit:"°",ex:`中心のまわりは360°です。\\n360 ÷ ${n} ＝ ${360/n}°`},
        {q:`正${["","","","","","五","六","","八","九","十","","十二"][n]}角形の1つの内角の大きさは何度ですか。`,ans:(n-2)*180/n,unit:"°",ex:`内角の和は 180 × (${n} － 2) ＝ ${(n-2)*180}°。\\n${(n-2)*180} ÷ ${n} ＝ ${(n-2)*180/n}° です。`}
+     ]};
+ }}
+);
+GEN["6"].push(
+ {topic:"公約数の個数",gen(){const pr=pick([[24,36],[28,42],[36,60],[40,60],[48,72],[54,90],[36,48],[60,84],[42,70],[56,84]]);const g=gcd(pr[0],pr[1]);let cnt=0;for(let d=1;d<=g;d++)if(g%d===0)cnt++;return{q:`${pr[0]} と ${pr[1]} の公約数は何個ありますか。`,ans:cnt,unit:"個",ex:`公約数は、最大公約数 ${g} の約数と同じです。\n${g} の約数は ${cnt} 個あります。`};}},
+ {topic:"比例式",gen(){const a=R(2,9),b=R(2,9),k=R(2,9);if(gcd(a,b)!==1||a===b)return GEN["6"].find(x=>x.topic==="比例式").gen();if(Math.random()<0.5)return{q:`${a} : ${b} ＝ □ : ${b*k} の □ にあてはまる数を求めなさい。`,ans:a*k,unit:"",ex:`後項が ${k} 倍になっているので、前項も ${k} 倍します。\n□ ＝ ${a} × ${k} ＝ ${a*k}`};return{q:`${a} : ${b} ＝ ${a*k} : □ の □ にあてはまる数を求めなさい。`,ans:b*k,unit:"",ex:`前項が ${k} 倍になっているので、後項も ${k} 倍します。\n□ ＝ ${b} × ${k} ＝ ${b*k}`};}}
+);
+/* ===== 7級：写真で確定した本番の大問セット ===== */
+GEN["7"].push(
+ {topic:"単位換算（□）",gen(){
+   const t=R(0,4);
+   if(t===0){const k=R(2,9);return{q:`${k*1000000} cm³ ＝ □ m³ の □ にあてはまる数を求めなさい。`,ans:k,unit:"",ex:`1 m³ ＝ 1000000 cm³ なので、${k*1000000} ÷ 1000000 ＝ ${k} です。`};}
+   if(t===1){const k=pick([1.5,2.5,3.5,4.5]);return{q:`□ cm³ ＝ ${fmt(k)} m³ の □ にあてはまる数を求めなさい。`,ans:k*1000000,unit:"",ex:`1 m³ ＝ 1000000 cm³ なので、${fmt(k)} × 1000000 ＝ ${k*1000000} です。`};}
+   if(t===2){const k=pick([2500,3500,4200,5050,6005]);return{q:`${k} mL ＝ □ L の □ にあてはまる数を求めなさい。`,ans:dec(k/1000),unit:"",ex:`1000 mL ＝ 1 L なので、${k} ÷ 1000 ＝ ${fmt(dec(k/1000))} です。`};}
+   if(t===3){const k=R(2,9);return{q:`${k} m² ＝ □ cm² の □ にあてはまる数を求めなさい。`,ans:k*10000,unit:"",ex:`1 m² ＝ 10000 cm² なので、${k} × 10000 ＝ ${k*10000} です。`};}
+   const k=pick([1.2,2.4,3.05,4.5,5.25]);return{q:`${fmt(k)} kg ＝ □ g の □ にあてはまる数を求めなさい。`,ans:Math.round(k*1000),unit:"",ex:`1 kg ＝ 1000 g なので、${fmt(k)} × 1000 ＝ ${Math.round(k*1000)} です。`};}},
+ {topic:"重さ（大問）",gen(){
+   const wb=pick([0.24,0.28,0.32,0.35,0.4,0.45]), nb=pick([3,4,5]);
+   const wd=pick([0.72,0.84,0.96,1.05,1.2]), nd=pick([5,6,8]);
+   const box=pick([0.5,0.56,0.66,0.75,0.84,0.92,1.1]);
+   const bw=dec(wb*nb), dw=dec(wd*nd), T=dec(bw+dw+box);
+   return {group:true,skill:"",
+     intro:`本が ${nb} さつと、辞典が ${nd} さつあります。本1さつの重さは ${fmt(wb)} kg、辞典1さつの重さは ${fmt(wd)} kg です。この本と辞典をすべて箱に入れたところ、全体の重さは ${fmt(T)} kg になりました。これについて、次の問題に答えましょう。`,
+     subs:[
+       {q:`本 ${nb} さつの重さは何 kg ですか。`,ans:bw,unit:"kg",ex:`${fmt(wb)} × ${nb} ＝ ${fmt(bw)} kg です。`},
+       {q:`箱の重さは何 kg ですか。`,ans:box,unit:"kg",ex:`辞典 ${nd} さつは ${fmt(wd)} × ${nd} ＝ ${fmt(dw)} kg。\n箱の重さは ${fmt(T)} － ${fmt(bw)} － ${fmt(dw)} ＝ ${fmt(box)} kg です。`}
+     ]};
+ }},
+ {topic:"切手（大問）",gen(){
+   const p=pick([52,63,84,94,110,120,140]);
+   const k=pick([6,7,8,9,10]);
+   return {group:true,skill:"表現技能",
+     intro:`下の表は、${p} 円切手の、まい数と代金の関係を表したものです。これについて、次の問題に答えましょう。`,
+     fig:tableFig(["1 まい","2 まい","3 まい","4 まい","5 まい"],[["代金（円）",p,p*2,p*3,"あ",p*5]]),
+     subs:[
+       {q:`表の あ にあてはまる数を求めましょう。`,ans:p*4,unit:"円",ex:`代金は まい数 × ${p} 円 です。\n${p} × 4 ＝ ${p*4} 円`},
+       {q:`切手を ${k} まい買ったときの代金は何円ですか。`,ans:p*k,unit:"円",ex:`${p} × ${k} ＝ ${p*k} 円です。`}
+     ]};
+ }},
+ {topic:"四角形（大問）",gen(){
+   const props=[
+     ["2本の対角線が垂直に交わる",2,"ひし形と正方形"],
+     ["2本の対角線の長さが等しい",2,"長方形と正方形"],
+     ["2本の対角線が、それぞれの中点で交わる",4,"平行四辺形、長方形、ひし形、正方形"],
+     ["向かい合う2組の辺が、どちらも平行である",4,"平行四辺形、長方形、ひし形、正方形"],
+     ["4つの角がすべて直角である",2,"長方形と正方形"],
+     ["4つの辺の長さがすべて等しい",2,"ひし形と正方形"]];
+   const i1=R(0,5); let i2=R(0,5); if(i2===i1)i2=(i2+1)%6;
+   const P1=props[i1],P2=props[i2];
+   return {group:true,skill:"",
+     intro:`四角形について、① 台形、② 平行四辺形、③ 長方形、④ ひし形、⑤ 正方形 があります。次の問題に答えましょう。`,
+     subs:[
+       {q:`${P1[0]}四角形は、①〜⑤のうち何種類ありますか。`,ans:P1[1],unit:"種類",ex:`あてはまるのは ${P1[2]} の ${P1[1]} 種類です。`},
+       {q:`${P2[0]}四角形は、①〜⑤のうち何種類ありますか。`,ans:P2[1],unit:"種類",ex:`あてはまるのは ${P2[2]} の ${P2[1]} 種類です。`}
+     ]};
+ }},
+ {topic:"配る（大問）",gen(){
+   const g=pick([6,8,9,10,12,15]);
+   let x=R(2,6),y=R(2,6),t=0;
+   while((gcd(x,y)!==1||x===y)&&t<50){x=R(2,6);y=R(2,6);t++;}
+   const A=g*x,B=g*y;
+   return {group:true,skill:"",
+     intro:`あめが ${A} 個、ガムが ${B} 個あります。それぞれ同じ数ずつ、あまりが出ないように子どもに配ります。できるだけ多くの子どもに配るとき、次の問題に答えましょう。`,
+     subs:[
+       {q:`何人の子どもに配ることができますか。`,ans:g,unit:"人",ex:`${A} と ${B} の最大公約数は ${g} です。`},
+       {q:`1人の子どもに配るガムは何個ですか。`,ans:y,unit:"個",ex:`${B} ÷ ${g} ＝ ${y} 個です。`}
+     ]};
+ }},
+ {topic:"円グラフ（大問）",gen(){
+   let p1,p2,p3,p4,p5,T,W,tries=0;
+   do{
+     p1=pick([56,58,60,62,64]); p2=pick([12,14,16,18]); p3=pick([8,10,12]); p4=pick([4,5,6]);
+     p5=100-p1-p2-p3-p4; T=pick([8000,9000,10000,12000,15000]); W=T*p1/100; tries++;
+   }while((p5<3||p3%p4!==0||!Number.isInteger(W))&&tries<80);
+   return {group:true,skill:"統計技能",
+     intro:`下の円グラフは、ある町で集められたゴミの種類と重さの割合を表したものです。これについて、次の問題に答えましょう。`,
+     fig:svgPie([{label:"燃やせるゴミ",pct:p1},{label:"資源ゴミ",pct:p2},{label:"粗大ゴミ",pct:p3},{label:"燃やせないゴミ",pct:p4},{label:"その他",pct:p5}]),
+     subs:[
+       {q:`資源ゴミの割合は、全体の何 % ですか。`,ans:p2,unit:"%",ex:`円グラフの目もりから読み取ります。燃やせるゴミが終わる目もりから資源ゴミが終わる目もりまでが、資源ゴミの割合で ${p2} % です。`},
+       {q:`粗大ゴミの重さは、燃やせないゴミの重さの何倍ですか。`,ans:p3/p4,unit:"倍",ex:`粗大ゴミは ${p3} %、燃やせないゴミは ${p4} % です。\n${p3} ÷ ${p4} ＝ ${p3/p4} 倍`},
+       {q:`燃やせるゴミの重さが ${W} kg のとき、ゴミ全体の重さは何 kg ですか。`,ans:T,unit:"kg",ex:`燃やせるゴミは全体の ${p1} % です。\n${W} ÷ ${p1/100} ＝ ${T} kg`}
+     ]};
+ }},
+ {topic:"水そう（大問）",gen(){
+   let s,y,h,V,depth,tries=0;
+   do{
+     s=pick([10,12,15,20]); y=pick([6,8,9,10,12,15,18,20,24]); h=pick([4,5,6,8,9,10,12]);
+     V=s*y*h; depth=V/(s*s); tries++;
+   }while((!Number.isInteger(depth*2)||depth>=s)&&tries<80);
+   return {group:true,skill:"",
+     intro:`図1のような直方体の水そうに、水がいっぱいに入っています。図2は、1辺が ${s} cm の立方体の水そうで、からっぽです。図1の水を、図2の水そうに移します。これについて、次の問題に答えましょう。（図1の水そうの内側の長さは、横 ${s} cm、奥行き ${y} cm、高さ ${h} cm です。）`,
+     fig:'<div style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap"><div><div style="text-align:center;font-size:12px">図1</div>'+svgBox3d(s,y,h)+'</div><div><div style="text-align:center;font-size:12px">図2</div>'+svgBox3d(s,s,s)+'</div></div>',
+     subs:[
+       {q:`図1の水そうに入っている水の体積は何 cm³ ですか。`,ans:V,unit:"cm³",ex:`${s} × ${y} × ${h} ＝ ${V} cm³ です。`},
+       {q:`図2の水そうに移したとき、水の深さは何 cm ですか。`,ans:depth,unit:"cm",ex:`図2の底面積は ${s} × ${s} ＝ ${s*s} cm²。\n${V} ÷ ${s*s} ＝ ${fmt(depth)} cm です。`}
+     ]};
+ }},
+ {topic:"八角形（大問）",gen(){
+   const names=["A","H","G","F","E","D","C","B"];
+   const vi=pick([1,2,3,4,5,6]);
+   const roll=vi%2===1?vi:(8-vi)%8;
+   let cnt=0;
+   for(let x=1;x<=6;x++)for(let y=1;y<=6;y++){
+     const d1=x%2===0?x:-x, d2=y%2===0?y:-y;
+     if(((d1+d2)%8+8)%8===0)cnt++;
+   }
+   return {group:true,skill:"整理技能",
+     intro:`下の図のような八角形のコマとさいころがあります。コマを頂点に置き、さいころをふって、出た目の数だけ頂点を移動します。出た目が奇数のときは左回りに、偶数のときは右回りに移動します。これについて、次の問題に答えましょう。`,
+     fig:svgOctagon(),
+     subs:[
+       {q:`コマが頂点 ${names[vi]} にあります。コマを頂点 A に止めるには、さいころで何の目を出せばよいですか。`,ans:roll,unit:"",ex:`頂点 ${names[vi]} から頂点 A へは、${roll%2===1?"左回り":"右回り"}に ${roll} つ進むと止まります。${roll} は${roll%2===1?"奇数":"偶数"}なので、${roll%2===1?"左回り":"右回り"}に進む目です。`},
+       {q:`コマが頂点 A にあります。さいころを2回ふって移動したとき、コマが頂点 A に止まるのは何通りありますか。`,ans:cnt,unit:"通り",ex:`2回の移動の合計が、ちょうど1周（8つ分）になるか、0になるときです。\nあてはまるのは全部で ${cnt} 通りです。`}
      ]};
  }}
 );
@@ -954,6 +1067,527 @@ GEN["8"].push(
      ]};
  }}
 );
+/* ===== 写真で確定した大問用の図ヘルパー ===== */
+function svgPie(segs){
+  const cx=120,cy=120,r=78;
+  let s='<svg width="240" height="240" viewBox="0 0 240 240">';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="98" fill="none" stroke="#bbb" stroke-width="1"/>';
+  for(let i=0;i<50;i++){
+    const a=(i*7.2-90)*Math.PI/180, big=i%5===0;
+    const r1=big?88:93, r2=98;
+    s+='<line x1="'+(cx+r1*Math.cos(a)).toFixed(1)+'" y1="'+(cy+r1*Math.sin(a)).toFixed(1)+'" x2="'+(cx+r2*Math.cos(a)).toFixed(1)+'" y2="'+(cy+r2*Math.sin(a)).toFixed(1)+'" stroke="#888" stroke-width="'+(big?1.6:1)+'"/>';
+    if(big)s+='<text x="'+(cx+109*Math.cos(a)).toFixed(1)+'" y="'+(cy+109*Math.sin(a)+4).toFixed(1)+'" font-size="10.5" text-anchor="middle" fill="#555">'+(i*2)+'</text>';
+  }
+  const fills=["#9ec7ee","#f6c98b","#a8d5a2","#f2a3a3","#d5c6ee"];
+  let acc=0;
+  segs.forEach((sg,i)=>{
+    const a0=(acc*3.6-90)*Math.PI/180, a1=((acc+sg.pct)*3.6-90)*Math.PI/180;
+    const x0=cx+r*Math.cos(a0), y0=cy+r*Math.sin(a0), x1=cx+r*Math.cos(a1), y1=cy+r*Math.sin(a1);
+    s+='<path d="M '+cx+' '+cy+' L '+x0.toFixed(1)+' '+y0.toFixed(1)+' A '+r+' '+r+' 0 '+(sg.pct>50?1:0)+' 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+' Z" fill="'+fills[i%fills.length]+'" stroke="#333" stroke-width="1.6"/>';
+    const am=(acc+sg.pct/2)*3.6-90, ar=am*Math.PI/180;
+    s+='<text x="'+(cx+50*Math.cos(ar)).toFixed(1)+'" y="'+(cy+50*Math.sin(ar)+4).toFixed(1)+'" font-size="'+(sg.pct>=12?11.5:10)+'" text-anchor="middle" fill="#333">'+sg.label+'</text>';
+    acc+=sg.pct;
+  });
+  return s+'</svg>';
+}
+function svgOctagon(){
+  const cx=110,cy=105,r=80,labels=["A","H","G","F","E","D","C","B"];
+  let pts=[];
+  for(let k=0;k<8;k++){const a=(-112.5+k*45)*Math.PI/180;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}
+  let s='<svg width="220" height="210" viewBox="0 0 220 210">';
+  s+='<polygon points="'+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")+'" fill="#eef4fb" stroke="#333" stroke-width="2"/>';
+  pts.forEach((p,k)=>{const a=(-112.5+k*45)*Math.PI/180;
+    s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.2" fill="#333"/><text x="'+(cx+(r+15)*Math.cos(a)).toFixed(1)+'" y="'+(cy+(r+15)*Math.sin(a)+4).toFixed(1)+'" font-size="13" text-anchor="middle" fill="#333">'+labels[k]+'</text>';});
+  return s+'</svg>';
+}
+function svgPolyomino(figs){
+  const cell=13, labels=["①","②","③","④","⑤","⑥"];
+  let s='<svg width="436" height="96" viewBox="0 0 436 96">';
+  figs.forEach((cells,i)=>{
+    const ox=i*72+6, oy=20;
+    s+='<text x="'+(ox+26)+'" y="13" font-size="12" text-anchor="middle" fill="#333">'+labels[i]+'</text>';
+    const mx=Math.min(...cells.map(c=>c[0])), my=Math.min(...cells.map(c=>c[1]));
+    const wdt=(Math.max(...cells.map(c=>c[0]))-mx+1)*cell, hgt=(Math.max(...cells.map(c=>c[1]))-my+1)*cell;
+    const sx=ox+(52-wdt)/2, sy=oy+(64-hgt)/2;
+    cells.forEach(c=>{s+='<rect x="'+(sx+(c[0]-mx)*cell)+'" y="'+(sy+(c[1]-my)*cell)+'" width="'+cell+'" height="'+cell+'" fill="#eef4fb" stroke="#333" stroke-width="1.5"/>';});
+  });
+  return s+'</svg>';
+}
+function svgGuard(eA,eB){
+  function grid(x0,labels){
+    let g='<g transform="translate('+x0+',16)">';
+    const cell=(x,y,w,h,t)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="'+(x+w/2)+'" y="'+(y+h/2+4)+'" font-size="11.5" text-anchor="middle" fill="#333">'+t+'</text>';
+    g+=cell(0,0,30,30,labels[0])+cell(106,0,30,30,labels[0])+cell(0,106,30,30,labels[0])+cell(106,106,30,30,labels[0]);
+    g+=cell(30,0,76,30,labels[1])+cell(30,106,76,30,labels[1])+cell(0,30,30,76,labels[1])+cell(106,30,30,76,labels[1]);
+    g+='<rect x="30" y="30" width="76" height="76" fill="#d9d9d9" stroke="#333" stroke-width="1.5"/><text x="68" y="72" font-size="12" text-anchor="middle" fill="#333">建物</text>';
+    return g+'</g>';
+  }
+  let s='<svg width="310" height="168" viewBox="0 0 310 168">';
+  s+='<text x="68" y="12" font-size="12" text-anchor="middle" fill="#333">図1</text><text x="228" y="12" font-size="12" text-anchor="middle" fill="#333">図2</text>';
+  s+=grid(0,["A","B"]);
+  s+=grid(160,[eA+" 人",eB+" 人"]);
+  return s+'</svg>';
+}
+function svgLinHyp(p,q,m,n,a){
+  const S=10.5,ox=105,oy=105,X=x=>(ox+x*S).toFixed(1),Y=y=>(oy-y*S).toFixed(1);
+  let s='<svg width="215" height="215" viewBox="0 0 215 215">';
+  for(let i=-9;i<=9;i++){s+='<line x1="'+X(i)+'" y1="4" x2="'+X(i)+'" y2="206" stroke="#e7edf5"/><line x1="4" y1="'+Y(i)+'" x2="206" y2="'+Y(i)+'" stroke="#e7edf5"/>';}
+  s+='<line x1="4" y1="'+oy+'" x2="206" y2="'+oy+'" stroke="#333" stroke-width="1.5"/><line x1="'+ox+'" y1="4" x2="'+ox+'" y2="206" stroke="#333" stroke-width="1.5"/>';
+  const sl=p/q;
+  s+='<line x1="'+X(-9)+'" y1="'+Y(-9*sl)+'" x2="'+X(9)+'" y2="'+Y(9*sl)+'" stroke="#2563eb" stroke-width="2.2"/>';
+  let pts1=[],pts2=[];
+  for(let x=0.6;x<=9;x+=0.3)pts1.push(X(x)+","+Y(a/x));
+  for(let x=-9;x<=-0.6;x+=0.3)pts2.push(X(x)+","+Y(a/x));
+  s+='<polyline points="'+pts1.join(" ")+'" fill="none" stroke="#d2691e" stroke-width="2.2"/><polyline points="'+pts2.join(" ")+'" fill="none" stroke="#d2691e" stroke-width="2.2"/>';
+  const Ay=sl*(-m), By=a/n;
+  s+='<line x1="'+X(-m)+'" y1="'+oy+'" x2="'+X(-m)+'" y2="'+Y(Ay)+'" stroke="#888" stroke-dasharray="3 3"/><line x1="'+X(n)+'" y1="'+oy+'" x2="'+X(n)+'" y2="'+Y(By)+'" stroke="#888" stroke-dasharray="3 3"/>';
+  s+='<circle cx="'+X(-m)+'" cy="'+Y(Ay)+'" r="4" fill="#333"/><circle cx="'+X(n)+'" cy="'+Y(By)+'" r="4" fill="#333"/>';
+  s+='<text x="'+(X(-m)-14)+'" y="'+(Y(Ay)+4)+'" font-size="12" fill="#333">A</text><text x="'+(X(n)+7)+'" y="'+(Y(By)+4)+'" font-size="12" fill="#333">B</text>';
+  s+='<text x="'+X(-m)+'" y="'+(oy+15)+'" font-size="11.5" text-anchor="middle" fill="#333">'+(-m)+'</text><text x="'+X(n)+'" y="'+(oy+15)+'" font-size="11.5" text-anchor="middle" fill="#333">'+n+'</text>';
+  s+='<text x="200" y="'+(oy-6)+'" font-size="12" text-anchor="end" fill="#333">x</text><text x="'+(ox+6)+'" y="14" font-size="12" fill="#333">y</text>';
+  s+='<text x="'+X(5.2)+'" y="'+Y(5.2*sl+1.8)+'" font-size="11.5" fill="#2563eb">y＝'+(q===1?p:fracStr(p,q))+'x</text>';
+  s+='<text x="'+X(1.1)+'" y="'+Y(a/1.1+1.4)+'" font-size="11.5" fill="#d2691e">y＝a/x</text>';
+  return s+'</svg>';
+}
+function svgParabola2(p,q,px,qx){
+  const a=p/q, S=11, ox=100, oy=170, X=x=>(ox+x*S).toFixed(1), Y=y=>(oy-y*S).toFixed(1);
+  const pyA=a*px*px, pyB=a*qx*qx;
+  let s='<svg width="205" height="196" viewBox="0 0 205 196">';
+  for(let i=-8;i<=8;i++)s+='<line x1="'+X(i)+'" y1="4" x2="'+X(i)+'" y2="190" stroke="#e7edf5"/>';
+  for(let i=0;i<=15;i++)s+='<line x1="4" y1="'+Y(i)+'" x2="196" y2="'+Y(i)+'" stroke="#e7edf5"/>';
+  s+='<line x1="4" y1="'+oy+'" x2="196" y2="'+oy+'" stroke="#333" stroke-width="1.5"/><line x1="'+ox+'" y1="4" x2="'+ox+'" y2="190" stroke="#333" stroke-width="1.5"/>';
+  let pts=[];const lim=Math.sqrt(15.5/a);
+  for(let x=-lim;x<=lim;x+=0.25)pts.push(X(x)+","+Y(a*x*x));
+  s+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="#2563eb" stroke-width="2.2"/>';
+  s+='<line x1="'+X(px)+'" y1="'+oy+'" x2="'+X(px)+'" y2="'+Y(pyA)+'" stroke="#888" stroke-dasharray="3 3"/><line x1="'+X(-qx)+'" y1="'+oy+'" x2="'+X(-qx)+'" y2="'+Y(pyB)+'" stroke="#888" stroke-dasharray="3 3"/>';
+  s+='<line x1="'+ox+'" y1="'+Y(pyA)+'" x2="'+X(px)+'" y2="'+Y(pyA)+'" stroke="#888" stroke-dasharray="3 3"/>';
+  s+='<circle cx="'+X(px)+'" cy="'+Y(pyA)+'" r="4" fill="#333"/><circle cx="'+X(-qx)+'" cy="'+Y(pyB)+'" r="4" fill="#333"/>';
+  s+='<text x="'+(X(px)+6)+'" y="'+(Y(pyA)+4)+'" font-size="12" fill="#333">A</text><text x="'+(X(-qx)-14)+'" y="'+(Y(pyB)+4)+'" font-size="12" fill="#333">B</text>';
+  s+='<text x="'+X(px)+'" y="'+(oy+15)+'" font-size="11.5" text-anchor="middle" fill="#333">'+px+'</text><text x="'+X(-qx)+'" y="'+(oy+15)+'" font-size="11.5" text-anchor="middle" fill="#333">'+(-qx)+'</text>';
+  s+='<text x="'+(ox-8)+'" y="'+(Y(pyA)+4)+'" font-size="11.5" text-anchor="end" fill="#333">'+fmt(pyA)+'</text>';
+  s+='<text x="192" y="'+(oy-6)+'" font-size="12" text-anchor="end" fill="#333">x</text><text x="'+(ox+6)+'" y="14" font-size="12" fill="#333">y</text>';
+  return s+'</svg>';
+}
+function svgParaProof(){
+  const A=[52,18],B=[18,104],C=[172,104],D=[206,18];
+  const E=[A[0]+(C[0]-A[0])/3, A[1]+(C[1]-A[1])/3], F=[A[0]+(C[0]-A[0])*2/3, A[1]+(C[1]-A[1])*2/3];
+  let s='<svg width="230" height="130" viewBox="0 0 230 130">';
+  s+='<polygon points="'+A+' '+D+' '+C+' '+B+'" fill="#eef4fb" stroke="#333" stroke-width="2"/>';
+  s+='<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+C[0]+'" y2="'+C[1]+'" stroke="#333" stroke-width="1.6"/>';
+  s+='<line x1="'+B[0]+'" y1="'+B[1]+'" x2="'+E[0]+'" y2="'+E[1]+'" stroke="#333" stroke-width="1.6"/>';
+  s+='<line x1="'+D[0]+'" y1="'+D[1]+'" x2="'+F[0]+'" y2="'+F[1]+'" stroke="#333" stroke-width="1.6"/>';
+  const L=(p,t,dx,dy)=>'<text x="'+(p[0]+dx)+'" y="'+(p[1]+dy)+'" font-size="12.5" fill="#333">'+t+'</text>';
+  s+=L(A,"A",-4,-4)+L(B,"B",-14,4)+L(C,"C",4,12)+L(D,"D",4,-4)+L(E,"E",2,-4)+L(F,"F",4,12);
+  return s+'</svg>';
+}
+/* ===== 5級2次：写真で確定した本番の大問セット ===== */
+GEN["5"].push(
+ {topic:"配り分け（大問）",gen(){
+   const g=pick([8,10,12,15,20,24]);
+   let x=R(2,6),y=R(2,6),t=0;
+   while((gcd(x,y)!==1||x===y)&&t<50){x=R(2,7);y=R(2,7);t++;}
+   const A=g*x,B=g*y, it=pick([["チョコレート",A,x],["クッキー",B,y]]);
+   return {group:true,skill:"",
+     intro:`チョコレートが ${A} 個、クッキーが ${B} 個あります。それぞれ同じ数ずつ、あまりが出ないように子どもに配ります。できるだけ多くの子どもに配るとき、次の問題に答えましょう。`,
+     subs:[
+       {q:`何人の子どもに配ることができますか。`,ans:g,unit:"人",ex:`${A} と ${B} の最大公約数は ${g} です。`},
+       {q:`1人に配る${it[0]}の数は何個ですか。`,ans:it[2],unit:"個",ex:`${it[1]} ÷ ${g} ＝ ${it[2]} 個です。`}
+     ]};
+ }},
+ {topic:"三角柱（大問）",gen(){
+   const facts=[["面",5,"個"],["辺",9,"本"],["頂点",6,"個"]];
+   const shuffled=[...facts].sort(()=>Math.random()-0.5).slice(0,2);
+   return {group:true,skill:"",
+     intro:`三角柱の展開図を組み立てて、三角柱をつくります。この三角柱について、次の問題に答えましょう。`,
+     subs:shuffled.map(f=>({q:`${f[0]}の数は何${f[2]}ですか。`,ans:f[1],unit:f[2],ex:`三角柱の${f[0]}の数は ${f[1]} ${f[2]}です。`}))};
+ }},
+ {topic:"ノートの値段（大問）",gen(){
+   const counts=pick([[3,5,7],[2,4,6],[3,4,6],[4,6,8]]);
+   let us,t=0;
+   do{us=[R(95,165),R(95,165),R(95,165)];t++;}while(new Set(us).size<3&&t<50);
+   const names=["A","B","C"];
+   const rows=counts.map((n,i)=>[names[i],n+" 冊",(n*us[i])+" 円"]);
+   const mi=us.indexOf(Math.min(...us));
+   return {group:true,skill:"",
+     intro:`ある文房具店では、A、B、Cの3種類のノートのセットが売られています。それぞれのノートの冊数と値段は下の表のとおりです。次の問題に答えましょう。ただし、消費税は値段に含まれているので、考える必要はありません。`,
+     fig:tableFig(["冊数","値段"],rows),
+     subs:[
+       {q:`Aのセットのノート1冊あたりの値段は何円ですか。`,ans:us[0],unit:"円",ex:`${counts[0]*us[0]} ÷ ${counts[0]} ＝ ${us[0]} 円です。`},
+       {q:`ノート1冊あたりの値段がもっとも安いセットの、1冊あたりの値段は何円ですか。`,ans:us[mi],unit:"円",ex:`1冊あたりは、Aが ${us[0]} 円、Bが ${us[1]} 円、Cが ${us[2]} 円です。\nもっとも安いのは ${names[mi]} のセットで、${us[mi]} 円です。`}
+     ]};
+ }},
+ {topic:"ボール（大問）",gen(){
+   const pq=pick([[3,7],[2,5],[3,5],[3,4],[5,8],[3,8],[2,3],[5,6],[3,10],[7,10]]);
+   const p=pq[0],q=pq[1];
+   const mixS=(n,d)=>{const w=Math.floor(n/d),r=n%d;if(r===0)return String(w);if(w===0)return fracStr(n,d);return w+" "+fracStr(r,d);};
+   const d1=pick([2,3,4,5,6]), k1=R(2,14);
+   const d2=pick([2,3,4,5,6]); let k2=R(2,14); if(k2===k1&&d2===d1)k2++;
+   return {group:true,skill:"",
+     intro:`あるボールについて、落とした高さとはね上がる高さを調べました。このボールは、落とした高さの ${fracStr(p,q)} 倍の高さまではね上がることがわかりました。次の問題に答えましょう。`,
+     subs:[
+       {q:`このボールを ${mixS(k1*q,d1)} m の高さから床に落としたとき、はね上がる高さは何 m ですか。`,ans:fracStr(k1*p,d1),unit:"m",ex:`${mixS(k1*q,d1)} × ${fracStr(p,q)} ＝ ${mixS(k1*p,d1)} m です。`},
+       {q:`このボールをある高さから床に落としたところ、${mixS(k2*p,d2)} m の高さまではね上がりました。ボールを落とした高さは何 m ですか。`,ans:fracStr(k2*q,d2),unit:"m",ex:`はね上がった高さを ${fracStr(p,q)} でわります。\n${mixS(k2*p,d2)} ÷ ${fracStr(p,q)} ＝ ${mixS(k2*q,d2)} m です。`}
+     ]};
+ }},
+ {topic:"対称（大問）",gen(){
+   function grow(n){
+     let cells=[[0,0]],guard=0;
+     while(cells.length<n&&guard<200){
+       guard++;
+       const c=pick(cells), d=pick([[1,0],[-1,0],[0,1],[0,-1]]);
+       const nx=c[0]+d[0], ny=c[1]+d[1];
+       if(!cells.some(e=>e[0]===nx&&e[1]===ny))cells.push([nx,ny]);
+     }
+     return cells;
+   }
+   function props(cells){
+     const C=cells.map(c=>[2*c[0]+1,2*c[1]+1]);
+     const key=new Set(C.map(p=>p[0]+","+p[1]));
+     const xs=C.map(p=>p[0]), ys=C.map(p=>p[1]);
+     const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+     const same=arr=>arr.length===C.length&&arr.every(p=>key.has(p[0]+","+p[1]));
+     let axes=0;
+     for(let A=minx-1;A<=maxx+1;A++)if(same(C.map(p=>[2*A-p[0],p[1]])))axes++;
+     for(let B=miny-1;B<=maxy+1;B++)if(same(C.map(p=>[p[0],2*B-p[1]])))axes++;
+     for(let K=minx-maxy-2;K<=maxx-miny+2;K++)if(same(C.map(p=>[p[1]-K,p[0]+K])))axes++;
+     for(let K=minx+miny-2;K<=maxx+maxy+2;K++)if(same(C.map(p=>[K-p[1],K-p[0]])))axes++;
+     let point=false;
+     for(let A=minx-1;A<=maxx+1&&!point;A++)for(let B=miny-1;B<=maxy+1;B++)if(same(C.map(p=>[2*A-p[0],2*B-p[1]]))){point=true;break;}
+     return {axes,line:axes>0,point};
+   }
+   let figs,pr,tries=0;
+   do{
+     figs=[];pr=[];
+     for(let i=0;i<6;i++){const f=grow(pick([1,2,3,3,4,4,5,5,6]));figs.push(f);pr.push(props(f));}
+     tries++;
+   }while((pr.filter(x=>x.line).length<2||pr.filter(x=>x.point).length<1)&&tries<60);
+   const cLine=pr.filter(x=>x.line).length, cPoint=pr.filter(x=>x.point).length, cOne=pr.filter(x=>x.axes===1).length;
+   return {group:true,skill:"",
+     intro:`下の①〜⑥のような、同じ大きさの正方形を並べた図形があります。次の問題に答えましょう。`,
+     fig:svgPolyomino(figs),
+     subs:[
+       {q:`線対称な図形は、①〜⑥のうち何個ありますか。`,ans:cLine,unit:"個",ex:`線対称な図形は ${cLine} 個です。`},
+       {q:`点対称な図形は、①〜⑥のうち何個ありますか。`,ans:cPoint,unit:"個",ex:`点対称な図形は ${cPoint} 個です。`},
+       {q:`対称の軸が1本だけである線対称な図形は、①〜⑥のうち何個ありますか。`,ans:cOne,unit:"個",ex:`対称の軸が1本だけの図形は ${cOne} 個です。`}
+     ]};
+ }},
+ {topic:"方程式（速さ）",gen(){
+   const v1=pick([70,80]), v2=pick([100,110,120,130]);
+   const x=R(3,12), run=R(3,10), T=x+run, D=v1*x+v2*run;
+   const name=pick(["ひかり","そら","ゆうと","あおい"]);
+   return {group:true,skill:"表現技能",
+     intro:`${name}さんは家から駅に向かいました。家を出発してから、分速 ${v1} m で歩いていましたが、電車に乗り遅れないよう、途中から分速 ${v2} m で走って駅に向かいました。家を出発してから駅に到着するまでにかかった時間は ${T} 分で、家から駅までの道のりは ${D} m です。${name}さんが歩いた時間を x 分とするとき、次の問題に答えましょう。`,
+     subs:[
+       {q:`${name}さんが走った時間は何分ですか。`,ans:run,unit:"分",ex:`歩いた時間を求めると x ＝ ${x} 分です。\n走った時間は ${T} － ${x} ＝ ${run} 分です。`},
+       {q:`${name}さんが歩いた時間は何分ですか。`,ans:x,unit:"分",ex:`方程式は ${v1}x ＋ ${v2}(${T} － x) ＝ ${D} です。\nこれを解くと x ＝ ${x} となります。`}
+     ]};
+ }},
+ {topic:"比例と反比例（大問）",gen(){
+   const c=pick([[3,4,4,6],[3,4,4,3],[1,2,4,4],[1,2,6,3],[2,3,3,6],[3,2,2,3],[4,3,3,4],[1,3,6,3]]);
+   const p=c[0],q=c[1],m=c[2],n=c[3];
+   const Ay=-(p*m)/q, a=m*(p*m)/q, By=a/n;
+   return {group:true,skill:"",
+     intro:`右の図のように、関数 y ＝ ${fracStr(p,q)}x のグラフと関数 y ＝ a/x のグラフが点Aで交わっていて、関数 y ＝ a/x のグラフ上に点Bがあります。点A、Bの x 座標がそれぞれ ${-m}、${n} のとき、次の問題に答えましょう。`,
+     fig:svgLinHyp(p,q,m,n,a),
+     subs:[
+       {q:`点Aの y 座標を求めなさい。`,ans:Ay,unit:"",ex:`y ＝ ${fracStr(p,q)}x に x ＝ ${-m} を代入します。\ny ＝ ${fmt(Ay)}`},
+       {q:`a の値を求めなさい。`,ans:a,unit:"",ex:`点A（${-m}、${fmt(Ay)}）は y ＝ a/x のグラフ上にあるので、a ＝ ${-m} × (${fmt(Ay)}) ＝ ${a} です。`},
+       {q:`点Bの y 座標を求めなさい。`,ans:By,unit:"",ex:`y ＝ ${a}/x に x ＝ ${n} を代入します。\ny ＝ ${fmt(By)}`}
+     ]};
+ }},
+ {topic:"度数分布（大問）",gen(){
+   const NB=pick([20,25,40,50]);
+   const NA=pick([24,26,27,28,30,32]);
+   function mkFreq(N){const f=[];let rem=N;for(let i=0;i<6;i++){const v=R(0,Math.min(9,rem));f.push(v);rem-=v;}f.push(rem);return f;}
+   let fA=mkFreq(NA), fB=mkFreq(NB), tries=0;
+   while((fB[2]===0||fA.some(v=>v>12)||fB.some(v=>v>14))&&tries<60){fA=mkFreq(NA);fB=mkFreq(NB);tries++;}
+   const classes=["7.0 以上 7.5 未満","7.5 ～ 8.0","8.0 ～ 8.5","8.5 ～ 9.0","9.0 ～ 9.5","9.5 ～ 10.0","10.0 ～ 10.5"];
+   const rows=classes.map((c,i)=>[c,fA[i],fB[i]]); rows.push(["合計",NA,NB]);
+   const rel=dec(fB[2]/NB);
+   const cum=fA[0]+fA[1]+fA[2]+fA[3];
+   return {group:true,skill:"統計技能",
+     intro:`下の度数分布表は、ある中学校の1年生男子 ${NA} 人と2年生男子 ${NB} 人の50 m 走の記録を調べてまとめたものです。次の問題に答えましょう。`,
+     fig:tableFig(["1年生 度数（人）","2年生 度数（人）"],rows),
+     subs:[
+       {q:`2年生について、8.0 秒以上 8.5 秒未満の階級の相対度数を求めなさい。`,ans:rel,unit:"",ex:`相対度数 ＝ その階級の度数 ÷ 合計\n${fB[2]} ÷ ${NB} ＝ ${fmt(rel)}`},
+       {q:`1年生について、9.0 秒未満の人の数（累積度数）は何人ですか。`,ans:cum,unit:"人",ex:`8.5 ～ 9.0 の階級までの度数を合計します。\n${fA[0]}＋${fA[1]}＋${fA[2]}＋${fA[3]} ＝ ${cum} 人`}
+     ]};
+ }},
+ {topic:"警備員（大問）",gen(){
+   const S=pick([9,10,11,12,13]);
+   const valid=[]; for(let A=2;A<=6;A++){const B=S-2*A; if(B>=2)valid.push([A,B]);}
+   const i1=R(0,valid.length-1); let i2=R(0,valid.length-1); if(i2===i1)i2=(i2+1)%valid.length;
+   const P1=valid[i1],P2=valid[i2], eA=1, eB=S-2;
+   return {group:true,skill:"整理技能",
+     intro:`ある建物を警備するために、警備員を建物の周りに配置します。建物を上から見た形は正方形で、警備員は4つのかど（図1のA）に立つ人と、かどを除く壁沿い（図1のB）に立つ人に分かれます。このとき、警備員を次のルールにしたがって配置します。ルール：どのAにも同じ人数の警備員が立ち、どのBにも同じ人数の警備員が立つ。1つのBとその両端のAには、合わせて ${S} 人の警備員が立つ。たとえば、${4*(eA+eB)} 人で警備をするときは、図2のようにAに ${eA} 人ずつ、Bに ${eB} 人ずつ配置します。次の問題に答えましょう。`,
+     fig:svgGuard(eA,eB),
+     subs:[
+       {q:`${4*(P1[0]+P1[1])} 人で警備をするとき、A 1か所に何人配置すればよいですか。`,ans:P1[0],unit:"人",ex:`Aを x 人とすると、Bは ${S} － 2x 人です。全体で 4(x ＋ ${S} － 2x) ＝ ${4*(P1[0]+P1[1])} となるので、x ＝ ${P1[0]} 人です。`},
+       {q:`${4*(P2[0]+P2[1])} 人で警備をするとき、B 1か所に何人配置すればよいですか。`,ans:P2[1],unit:"人",ex:`このときAは ${P2[0]} 人になるので、Bは ${S} － 2 × ${P2[0]} ＝ ${P2[1]} 人です。`}
+     ]};
+ }}
+);
+/* ===== 4級2次：写真で確定した本番の大問セット ===== */
+GEN["4"].push(
+ {topic:"数量の関係（大問）",gen(){
+   const M=pick([240,300,320,360,400,450]), K=pick([60,80,95,120,150]);
+   const N=pick([24,25,26,28,30,32,36]), k2=R(5,N-8);
+   return {group:true,skill:"表現技能",
+     intro:`次の問題に答えましょう。`,
+     subs:[
+       {q:`${M} g のオレンジを ${K} g の箱に入れると、全体の重さは何 g ですか。`,ans:M+K,unit:"g",ex:`${M} ＋ ${K} ＝ ${M+K} g です。`},
+       {q:`生徒が ${N} 人のクラスで、自転車で通学している生徒が ${k2} 人います。残りの生徒は何人ですか。`,ans:N-k2,unit:"人",ex:`${N} － ${k2} ＝ ${N-k2} 人です。`}
+     ]};
+ }},
+ {topic:"立体の体積（大問）",gen(){
+   const B=pick([120,150,180,200,240,300,350,400]), h1=pick([6,8,9,10,12,15]);
+   const r=pick([3,4,5,6,10]), h2=pick([8,10,12,15,20]);
+   const V2=dec(3.14*r*r*h2);
+   return {group:true,skill:"測定技能",
+     intro:`次の立体の体積は、それぞれ何 cm³ ですか。円周率は3.14とします。`,
+     subs:[
+       {q:`底面積が ${B} cm² で、高さが ${h1} cm の六角柱の体積を求めなさい。`,ans:B*h1,unit:"cm³",ex:`角柱の体積 ＝ 底面積 × 高さ\n${B} × ${h1} ＝ ${B*h1} cm³`},
+       {q:`右の図のような円柱の体積を求めなさい。`,ans:V2,unit:"cm³",fig:svgCylinder(r,h2),ex:`円柱の体積 ＝ 底面積 × 高さ\n${r} × ${r} × 3.14 × ${h2} ＝ ${fmt(V2)} cm³`}
+     ]};
+ }},
+ {topic:"組み合わせ（定食）",gen(){
+   const A=["白飯","チャーハン"], B=["餃子","酢豚","八宝菜","麻婆豆腐"], C=["サラダ","スープ","デザート"];
+   const aN=2,bN=pick([3,4]),cN=pick([2,3]);
+   const fixed=pick(A);
+   return {group:true,skill:"",
+     intro:`下の表は、ある中華料理店の定食のメニューです。Ⓐは ${aN} 種類、Ⓑは ${bN} 種類、Ⓒは ${cN} 種類あり、それぞれから1品選んで注文します。Ⓐ：${A.slice(0,aN).join("、")}　Ⓑ：${B.slice(0,bN).join("、")}　Ⓒ：${C.slice(0,cN).join("、")}　次の問題に答えましょう。`,
+     subs:[
+       {q:`Ⓐから${fixed}を選んだとき、ⒷとⒸの組み合わせは何通りありますか。`,ans:bN*cN,unit:"通り",ex:`Ⓑ ${bN} 種類 × Ⓒ ${cN} 種類 ＝ ${bN*cN} 通りです。`},
+       {q:`定食のメニューの組み合わせは、全部で何通りありますか。`,ans:aN*bN*cN,unit:"通り",ex:`${aN} × ${bN} × ${cN} ＝ ${aN*bN*cN} 通りです。`}
+     ]};
+ }},
+ {topic:"気温（大問）",gen(){
+   const B0=pick([20,25,30]);
+   const days=["月","火","水","木","金"];
+   let hi,lo,tries=0;
+   do{
+     hi=Array.from({length:5},()=>R(-6,9)); lo=Array.from({length:5},()=>R(-12,-1));
+     tries++;
+   }while((hi.some((h,i)=>h<=lo[i])||new Set(hi.map((h,i)=>h-lo[i])).size<5)&&tries<80);
+   const ranges=hi.map((h,i)=>h-lo[i]);
+   const mx=Math.max(...ranges), mxi=ranges.indexOf(mx);
+   const xi=pick([0,1,2,3,4]); let yi=pick([0,1,2,3,4]); if(yi===xi)yi=(yi+2)%5;
+   return {group:true,skill:"",
+     intro:`下の表は、ある地域における月曜日から金曜日までの最高気温と最低気温を、${B0} ℃を基準として、それより高いときはその差を正の数で、低いときはその差を負の数で表したものです。次の問題に答えましょう。`,
+     fig:tableFig(days,[["最高気温の差（℃）",...hi],["最低気温の差（℃）",...lo]]),
+     subs:[
+       {q:`${days[xi]}曜日の最高気温は何 ℃ ですか。`,ans:B0+hi[xi],unit:"℃",ex:`基準 ${B0} ℃ に差を合わせます。\n${B0} ＋ (${hi[xi]}) ＝ ${B0+hi[xi]} ℃`},
+       {q:`${days[yi]}曜日の最高気温は、最低気温より何 ℃ 高いですか。`,ans:ranges[yi],unit:"℃",ex:`差どうしを比べます。\n${hi[yi]} － (${lo[yi]}) ＝ ${ranges[yi]} ℃`},
+       {q:`最高気温から最低気温をひいた差がもっとも大きい曜日の、その差は何 ℃ ですか。`,ans:mx,unit:"℃",ex:`各曜日の差は ${ranges.join("、")} ℃ で、もっとも大きいのは ${days[mxi]}曜日の ${mx} ℃ です。`}
+     ]};
+ }},
+ {topic:"一次関数（変域）",gen(){
+   const cf=pick([[1,4],[1,2],[3,4],[2,3],[1,3]]);
+   const p=cf[0],q=cf[1];
+   const x1=q*pick([2,3,4]);
+   const y1=-(p*x1)/q;
+   const lo=-q*pick([1,2,3]), hi=q*pick([2,3,4]);
+   const yLo=-(p*lo)/q, yHi=-(p*hi)/q;
+   const askMax=Math.random()<0.5;
+   return {group:true,skill:"",
+     intro:`関数 y ＝ －${fracStr(p,q)}x について、次の問題に答えましょう。`,
+     fig:svgLinFn(-p/q,0,x1),
+     subs:[
+       {q:`x ＝ ${x1} のときの y の値を求めなさい。`,ans:y1,unit:"",ex:`y ＝ －${fracStr(p,q)} × ${x1} ＝ ${fmt(y1)} です。`},
+       {q:`x の変域が ${lo} ≦ x ≦ ${hi} のとき、y の${askMax?"最大値":"最小値"}を求めなさい。`,ans:askMax?yLo:yHi,unit:"",ex:`y は x が増えると減る関数です。\n${askMax?`x ＝ ${lo} のとき最大で、y ＝ ${fmt(yLo)}`:`x ＝ ${hi} のとき最小で、y ＝ ${fmt(yHi)}`} です。`}
+     ]};
+ }},
+ {topic:"連立方程式（買い物）",gen(){
+   const p=pick([120,130,140]), q=pick([150,180,200,240]);
+   const x=R(4,12); let y=R(3,12); if(y===x)y++;
+   const N=x+y, T=p*x+q*y;
+   const name=pick(["たつや","みさき","けんた"]);
+   return {group:true,skill:"",
+     intro:`${name}さんは、洋菓子店で1個 ${p} 円のクッキーと1個 ${q} 円のシュークリームを合わせて ${N} 個買い、その代金として ${T} 円を払いました。クッキーの個数を x 個、シュークリームの個数を y 個とするとき、次の問題に答えましょう。`,
+     subs:[
+       {q:`クッキーは何個買いましたか。`,ans:x,unit:"個",ex:`連立方程式は x ＋ y ＝ ${N}、${p}x ＋ ${q}y ＝ ${T} です。\nこれを解くと x ＝ ${x} となります。`},
+       {q:`シュークリームは何個買いましたか。`,ans:y,unit:"個",ex:`x ＝ ${x} なので、y ＝ ${N} － ${x} ＝ ${y} 個です。`}
+     ]};
+ }},
+ {topic:"水そう（一次関数）",gen(){
+   const C=pick([100,110,120,150]), I=pick([10,20,30]);
+   const a=pick([5,8,10,12,15]);
+   if((C-I)%a!==0)return GEN["4"].find(x=>x.topic==="水そう（一次関数）").gen();
+   const t1=pick([2,3,4]), V1=I+a*t1, k=pick([5,6,7,8]);
+   return {group:true,skill:"表現技能",
+     intro:`容積が ${C} L の水槽に、水が ${I} L 入っています。この水槽に一定の割合で水を入れたところ、${t1} 分後に水槽の中の水の量が ${V1} L になりました。水を入れ始めてから x 分後の水槽の中の水の量を y L とするとき、次の問題に答えましょう。`,
+     subs:[
+       {q:`x ＝ ${k} のときの y の値を求めなさい。`,ans:I+a*k,unit:"L",ex:`y ＝ ${a}x ＋ ${I} なので、y ＝ ${a} × ${k} ＋ ${I} ＝ ${I+a*k} L です。`},
+       {q:`水は1分間に何 L ずつ増えますか。`,ans:a,unit:"L",ex:`${t1} 分で ${V1} － ${I} ＝ ${a*t1} L 増えたので、1分間では ${a*t1} ÷ ${t1} ＝ ${a} L です。`},
+       {q:`水槽の中の水の量が ${C} L になるのは、水を入れ始めてから何分後ですか。`,ans:(C-I)/a,unit:"分後",ex:`${a}x ＋ ${I} ＝ ${C} を解くと、x ＝ ${(C-I)/a} 分後です。`}
+     ]};
+ }},
+ {topic:"合同条件（大問）",gen(){
+   const opts="① 3組の辺がそれぞれ等しい。　② 2組の辺とその間の角がそれぞれ等しい。　③ 1組の辺とその両端の角がそれぞれ等しい。　④ 直角三角形の斜辺と1つの鋭角がそれぞれ等しい。　⑤ 直角三角形の斜辺と他の1辺がそれぞれ等しい。";
+   const cfgs=[
+     ["線分ABと線分CDが、それぞれの中点Oで交わっています。点AとD、点BとCを結んでできる △AOD と △BOC について、AO＝BO、OD＝OC、∠AOD＝∠BOC（対頂角）が成り立ちます。",2],
+     ["△ABC と △DEF について、AB＝DE、BC＝EF、CA＝FD が成り立ちます。",1],
+     ["△ABC と △DEF について、BC＝EF、∠B＝∠E、∠C＝∠F が成り立ちます。",3],
+     ["直角三角形ABC と DEF について、∠B＝∠E＝90°、斜辺 AC＝DF、∠A＝∠D が成り立ちます。",4],
+     ["直角三角形ABC と DEF について、∠B＝∠E＝90°、斜辺 AC＝DF、AB＝DE が成り立ちます。",5]];
+   const i1=R(0,4); let i2=R(0,4); if(i2===i1)i2=(i2+1)%5;
+   return {group:true,skill:"",
+     intro:`三角形の合同条件は次の①〜⑤です。${opts}　次の問題に答えましょう。`,
+     subs:[
+       {q:`${cfgs[i1][0]} この2つの三角形が合同であることを証明するときに用いる合同条件は、①〜⑤のうち何番ですか。`,ans:cfgs[i1][1],unit:"番",ex:`あてはまるのは ${cfgs[i1][1]} 番の条件です。`},
+       {q:`${cfgs[i2][0]} この2つの三角形が合同であることを証明するときに用いる合同条件は、①〜⑤のうち何番ですか。`,ans:cfgs[i2][1],unit:"番",ex:`あてはまるのは ${cfgs[i2][1]} 番の条件です。`}
+     ]};
+ }},
+ {topic:"平均（応用）",gen(){
+   let n1,a1,n2,a2,all,tries=0;
+   do{
+     n1=pick([24,25,27,30,32,35]); n2=pick([25,28,30,33,36,40]);
+     a1=R(62,95); a2=R(58,92); all=(n1*a1+n2*a2)/(n1+n2); tries++;
+   }while(((n1*a1+n2*a2)*10)%(n1+n2)!==0&&tries<5000);
+   all=dec(all);
+   const N=pick([12,15,16,20]), A=pick([68,72,75,80,84,90,105]);
+   const d=pick([0.5,1,1.5,2]), A2=dec(A+d);
+   const removed=dec(N*A-(N-1)*A2);
+   return {group:true,skill:"整理技能",
+     intro:`次の問題に答えましょう。`,
+     subs:[
+       {q:`ある中学校の2年1組の生徒は ${n1} 人、2年2組の生徒は ${n2} 人です。2つのクラスで英語のテストを行い点数の平均を求めると、1組は ${a1} 点、2組は ${a2} 点でした。2つのクラス全体の点数の平均は何点ですか。`,ans:all,unit:"点",ex:`合計は ${a1} × ${n1} ＋ ${a2} × ${n2} ＝ ${n1*a1+n2*a2} 点。\n${n1*a1+n2*a2} ÷ ${n1+n2} ＝ ${fmt(all)} 点`},
+       {q:`あるチームの ${N} 人の選手の体重の平均は ${fmt(A)} kg です。1人の選手が一時退場して ${N-1} 人になったとき、残りの選手の体重の平均は ${fmt(A2)} kg になりました。一時退場した選手の体重は何 kg ですか。`,ans:removed,unit:"kg",ex:`${N} 人の合計は ${fmt(A)} × ${N} ＝ ${fmt(N*A)} kg、${N-1} 人の合計は ${fmt(A2)} × ${N-1} ＝ ${fmt((N-1)*A2)} kg。\n${fmt(N*A)} － ${fmt((N-1)*A2)} ＝ ${fmt(removed)} kg`}
+     ]};
+ }}
+);
+/* ===== 3級2次：写真で確定した本番の大問セット ===== */
+GEN["3"].push(
+ {topic:"式の値（大問）",gen(){
+   const a=R(2,9),b=R(3,12),c=R(2,9);
+   return {group:true,skill:"表現技能",
+     intro:`縦の長さが a cm、横の長さが b cm の長方形と、1辺の長さが c cm の正方形があります。a ＝ ${a}、b ＝ ${b}、c ＝ ${c} とするとき、次の問題に答えましょう。`,
+     subs:[
+       {q:`長方形の周の長さは何 cm ですか。`,ans:2*a+2*b,unit:"cm",ex:`周の長さは 2a ＋ 2b で表されます。\n2 × ${a} ＋ 2 × ${b} ＝ ${2*a+2*b} cm`},
+       {q:`長方形の面積の2倍と正方形の面積を合わせた面積は何 cm² ですか。`,ans:2*a*b+c*c,unit:"cm²",ex:`2ab ＋ c² で表されます。\n2 × ${a} × ${b} ＋ ${c} × ${c} ＝ ${2*a*b+c*c} cm²`}
+     ]};
+ }},
+ {topic:"八面体（大問）",gen(){
+   const V={A:[0,2,0],F:[0,-2,0],B:[1,0,1],C:[1,0,-1],D:[-1,0,-1],E:[-1,0,1]};
+   const edges=[["A","B"],["A","C"],["A","D"],["A","E"],["F","B"],["F","C"],["F","D"],["F","E"],["B","C"],["C","D"],["D","E"],["E","B"]];
+   function skew(e1,e2){
+     if(e1.some(v=>e2.includes(v)))return false;
+     const p=V[e1[0]],q=V[e1[1]],r=V[e2[0]],s2=V[e2[1]];
+     const d1=[q[0]-p[0],q[1]-p[1],q[2]-p[2]], d2=[s2[0]-r[0],s2[1]-r[1],s2[2]-r[2]];
+     const w=[r[0]-p[0],r[1]-p[1],r[2]-p[2]];
+     return w[0]*(d1[1]*d2[2]-d1[2]*d2[1])-w[1]*(d1[0]*d2[2]-d1[2]*d2[0])+w[2]*(d1[0]*d2[1]-d1[1]*d2[0])!==0;
+   }
+   const ti=edges.findIndex(e=>e.join("")==="CD");
+   let cnt=0; edges.forEach((e,i)=>{if(i!==ti&&skew(edges[ti],e))cnt++;});
+   const s=pick([6,8,10,12]); let h=pick([3,4,5,6,9]);
+   if((s*s*h)%3!==0)h=6;
+   const vol=2*s*s*h/3;
+   return {group:true,skill:"測定技能",
+     intro:`底面が1辺 ${s} cm の正方形で、高さが ${h} cm の2つの正四角錐があります。この2つの正四角錐の底面をぴったり合わせてできる八面体ABCDEFについて、次の問題に答えましょう。（頂点Aが上、頂点Fが下で、底面の正方形の頂点がB、C、D、Eです。）`,
+     subs:[
+       {q:`辺CDとねじれの位置にある辺は何本ありますか。`,ans:cnt,unit:"本",ex:`辺CDと交わらず、平行でもない辺を数えます。\n全部で ${cnt} 本です。`},
+       {q:`この八面体の体積は何 cm³ ですか。`,ans:vol,unit:"cm³",ex:`正四角錐1つの体積は (1/3) × ${s} × ${s} × ${h} ＝ ${s*s*h/3} cm³。\n八面体はその2つ分で ${vol} cm³ です。`}
+     ]};
+ }},
+ {topic:"関数の個数（大問）",gen(){
+   const tmpl=[
+     ()=>{const a=pick([2,3,4]);return{txt:`y ＝ ${a}x`,f:x=>a*x};},
+     ()=>{const a=pick([2,3,4]);return{txt:`y ＝ －${a}x`,f:x=>-a*x};},
+     ()=>{const a=pick([2,3,4]);return{txt:`y ＝ ${fracStr(1,a)}x`,f:x=>x/a};},
+     ()=>{const a=pick([2,3,4]);return{txt:`y ＝ －${fracStr(1,a)}x`,f:x=>-x/a};},
+     ()=>{const a=pick([2,3,4,6]);return{txt:`y ＝ ${a}/x`,f:x=>x===0?null:a/x};},
+     ()=>{const a=pick([2,3,4,6]);return{txt:`y ＝ －${a}/x`,f:x=>x===0?null:-a/x};}
+   ];
+   const fns=tmpl.map(t=>t());
+   const px=pick([-2,-1,1,2]), py=pick([-6,-3,-2,2,3,6]);
+   let through=0; fns.forEach(f=>{const v=f.f(px); if(v!==null&&Math.abs(v-py)<1e-9)through++;});
+   if(through===0)return GEN["3"].find(x=>x.topic==="関数の個数（大問）").gen();
+   const hyps=fns.filter(f=>f.txt.includes("/x")).length;
+   return {group:true,skill:"",
+     intro:`下の①〜⑥の式で表される関数のグラフについて、次の問題に答えましょう。　${fns.map((f,i)=>"①②③④⑤⑥"[i]+" "+f.txt).join("　")}`,
+     subs:[
+       {q:`グラフが点（${px}、${py}）を通る関数は、①〜⑥のうち何個ありますか。`,ans:through,unit:"個",ex:`それぞれの式に x ＝ ${px} を代入して、y ＝ ${py} になるものを数えます。\nあてはまるのは ${through} 個です。`},
+       {q:`グラフが双曲線である関数は、①〜⑥のうち何個ありますか。`,ans:hyps,unit:"個",ex:`y ＝ a/x の形（反比例）の関数のグラフが双曲線です。\nあてはまるのは ${hyps} 個です。`}
+     ]};
+ }},
+ {topic:"確率（大問）",gen(){
+   const r=pick([2,3,4]), w=pick([1,2,3]), b=pick([1,2]);
+   const N=r+w+b, C2=n=>n*(n-1)/2;
+   const diff=C2(N)-C2(r)-C2(w)-C2(b);
+   return {group:true,skill:"",
+     intro:`箱の中に、赤球が ${r} 個、白球が ${w} 個、黒球が ${b} 個入っています。この箱の中から球を取り出すとき、次の問題に答えましょう。（答えは分数で答えなさい。）`,
+     subs:[
+       {q:`球を1個取り出すとき、取り出した球が白球である確率を求めなさい。`,ans:fracStr(w,N),unit:"",ex:`白球は ${w} 個、全体は ${N} 個です。\n確率は ${fracStr(w,N)} です。`},
+       {q:`同時に2個の球を取り出すとき、取り出した球が2個とも赤球である確率を求めなさい。`,ans:fracStr(C2(r),C2(N)),unit:"",ex:`赤球2個の取り出し方は ${C2(r)} 通り、全体は ${C2(N)} 通りです。\n確率は ${fracStr(C2(r),C2(N))} です。`},
+       {q:`同時に2個の球を取り出すとき、取り出した球が異なる色である確率を求めなさい。`,ans:fracStr(diff,C2(N)),unit:"",ex:`異なる色の組み合わせは ${diff} 通り、全体は ${C2(N)} 通りです。\n確率は ${fracStr(diff,C2(N))} です。`}
+     ]};
+ }},
+ {topic:"平行四辺形（大問）",gen(){
+   const S=pick([8,10,12,15,18,24]);
+   const opts="① 3組の辺がそれぞれ等しい。　② 2組の辺とその間の角がそれぞれ等しい。　③ 1組の辺とその両端の角がそれぞれ等しい。　④ 直角三角形の斜辺と1つの鋭角がそれぞれ等しい。　⑤ 直角三角形の斜辺と他の1辺がそれぞれ等しい。";
+   return {group:true,skill:"",
+     intro:`右の図のように、平行四辺形ABCDの対角線AC上に AE＝EF＝FC となるように、点E、Fを点Aに近いほうからこの順にとり、点BとE、点DとFをそれぞれ線分で結びます。このとき、△ABE と △CDF において、仮定より AE＝CF、平行四辺形の向かい合う辺が等しいことから AB＝CD、平行線の錯角が等しいことから ∠BAE＝∠DCF が成り立ち、BE＝DF となることが証明できます。次の問題に答えましょう。`,
+     fig:svgParaProof(),
+     subs:[
+       {q:`上の証明で、△ABE≡△CDF をいうために用いる合同条件は、①〜⑤のうち何番ですか。${opts}`,ans:2,unit:"番",ex:`AE＝CF、AB＝CD と、その間の角 ∠BAE＝∠DCF が等しいので、②「2組の辺とその間の角がそれぞれ等しい」です。`},
+       {q:`△ABE の面積が ${S} cm² であるとき、△ACD の面積は何 cm² ですか。`,ans:3*S,unit:"cm²",ex:`△ABE は △ABC の 1/3 で、△ACD は平行四辺形の半分です。\n△ACD は △ABE の3倍で、${3*S} cm² です。`},
+       {q:`平行四辺形ABCD の面積は何 cm² ですか。`,ans:6*S,unit:"cm²",ex:`△ABE は平行四辺形の 1/6 です。\n${S} × 6 ＝ ${6*S} cm²`}
+     ]};
+ }},
+ {topic:"平方根（大問）",gen(){
+   const M=pick([48,54,72,96,108,120,150,180,200,288]);
+   let rest=M, nMin=1;
+   for(let pr=2;pr*pr<=rest;pr++){let c=0;while(rest%pr===0){rest/=pr;c++;}if(c%2===1)nMin*=pr;}
+   if(rest>1)nMin*=rest;
+   const a=pick([2,3,5,6]), k=pick([2,3]), B=a*k*k;
+   return {group:true,skill:"",
+     intro:`次の問題に答えましょう。`,
+     subs:[
+       {q:`n を正の整数とします。√${M}n が正の整数となるような n の最小値を求めなさい。`,ans:nMin,unit:"",ex:`${M} を素因数分解して、指数が奇数になっている素因数を1つずつかけたものが最小の n です。\nn ＝ ${nMin}`},
+       {q:`x ＝ √${a} ＋ √${B}、y ＝ √${a} － √${B} のとき、x² － y² の値を求めなさい。`,ans:4*a*k,unit:"",ex:`x² － y² ＝ (x＋y)(x－y) ＝ 2√${a} × 2√${B} ＝ ${4*a*k} です。`}
+     ]};
+ }},
+ {topic:"二次関数（大問）",gen(){
+   const c=pick([[1,2,4,3],[1,2,2,4],[1,4,4,4],[1,1,3,2],[3,4,4,2],[1,3,6,3],[3,2,2,3]]);
+   const p=c[0],q=c[1],px=c[2],qx=c[3];
+   const pyA=p*px*px/q, pyB=p*qx*qx/q, ymax=Math.max(pyA,pyB);
+   return {group:true,skill:"",
+     intro:`右の図のように、関数 y ＝ ax² のグラフ上に、2点A、Bをとります。点Aの座標は（${px}、${fmt(pyA)}）で、点Bの x 座標は ${-qx} です。次の問題に答えましょう。`,
+     fig:svgParabola2(p,q,px,qx),
+     subs:[
+       {q:`a の値を求めなさい。`,ans:fracStr(p,q),unit:"",ex:`点A（${px}、${fmt(pyA)}）を y ＝ ax² に代入します。\n${fmt(pyA)} ＝ a × ${px}² より、a ＝ ${fracStr(p,q)} です。`},
+       {q:`点Bの y 座標を求めなさい。`,ans:dec(pyB),unit:"",ex:`y ＝ ${fracStr(p,q)}x² に x ＝ ${-qx} を代入します。\ny ＝ ${fmt(dec(pyB))}`},
+       {q:`x の変域が ${-qx} ≦ x ≦ ${px} のときの y の最大値を求めなさい。`,ans:dec(ymax),unit:"",ex:`y は x ＝ ${ymax===pyA?px:-qx} のとき最大で、最大値は ${fmt(dec(ymax))} です。`}
+     ]};
+ }},
+ {topic:"相似（大問）",gen(){
+   const k=pick([3,4,5,6]);
+   const AB=3*k, AC=4*k, BC=5*k, BP=dec(9*k/5);
+   return {group:true,skill:"",
+     intro:`∠A ＝ 90° の直角三角形ABCについて、AB ＝ ${AB} cm、AC ＝ ${AC} cm、BC ＝ ${BC} cm です。辺BC上に、△ABC ∽ △PBA となる点Pをとるとき、次の問題に答えましょう。`,
+     fig:svgRightTri(AC,AB,BC+" cm","AB "+AB+" cm"),
+     subs:[
+       {q:`BP の長さは何 cm ですか。`,ans:BP,unit:"cm",ex:`△ABC ∽ △PBA より、BC : BA ＝ BA : BP です。\n${BC} : ${AB} ＝ ${AB} : BP なので、BP ＝ ${AB} × ${AB} ÷ ${BC} ＝ ${fmt(BP)} cm`}
+     ]};
+ }},
+ {topic:"平均（大問）",gen(){
+   let ns,as10,tot,N,avg,tries=0,as,totD;
+   do{
+     ns=[R(15,35),R(15,35),R(15,35)];
+     as10=[R(200,400),R(200,400),R(200,400)];
+     tot=ns[0]*as10[0]+ns[1]*as10[1]+ns[2]*as10[2]; N=ns[0]+ns[1]+ns[2]; tries++;
+   }while(tot%N!==0&&tries<5000);
+   as=as10.map(v=>v/10); avg=tot/N/10; totD=tot/10;
+   const c=pick([4,5,6]), M=pick([50,80,100,120,150,200,300,500,1000]);
+   const mx=c*M-(c-1);
+   return {group:true,skill:"整理技能",
+     intro:`次の問題に答えましょう。`,
+     subs:[
+       {q:`ある中学校の1年生の生徒数は ${ns[0]} 人、2年生は ${ns[1]} 人、3年生は ${ns[2]} 人です。それぞれの学年で通学時間を調べて平均を求めると、1年生は ${fmt(as[0])} 分、2年生は ${fmt(as[1])} 分、3年生は ${fmt(as[2])} 分でした。生徒全体の通学時間の平均は何分ですか。`,ans:avg,unit:"分",ex:`合計は ${fmt(as[0])} × ${ns[0]} ＋ ${fmt(as[1])} × ${ns[1]} ＋ ${fmt(as[2])} × ${ns[2]} ＝ ${fmt(totD)} 分。\n${fmt(totD)} ÷ ${N} ＝ ${fmt(avg)} 分`},
+       {q:`Aさんは ${c} つの正の整数を思い浮かべました。これらの数の平均値は ${M} です。このとき、Aさんが思い浮かべた可能性のある数の最大値を求めなさい。ただし、${c} つの数に同じ数があってもよいものとします。`,ans:mx,unit:"",ex:`他の ${c-1} つの数を最小の1にすると、残りの1つが最大になります。\n${M} × ${c} － 1 × ${c-1} ＝ ${mx}`}
+     ]};
+ }}
+);
 /* ===== 本番構成に必要な追加分野 ===== */
 GEN["8"].push(
  {topic:"□の数",gen(){
@@ -1080,26 +1714,26 @@ const BLUE={
  {t:"group",topic:"数の並び（大問）",n:2}],
 "7":[
  {t:"calc",n:12,pool:["小数×小数","分数×整数","割合（百分率）"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
- {t:"topic",topic:"□の数",n:3,intro:"次の □ にあてはまる数を求めましょう。",skill:"計算技能"},
- {t:"group",topic:"体積（大問）",n:2},
- {t:"topic",topic:"帯グラフと円グラフ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"三角形の面積",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"group",topic:"割引（割合）",n:2},
- {t:"topic",topic:"円周の長さ",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"topic",topic:"速さ",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"topic",topic:"単位換算",n:3,intro:"次の問題に答えましょう。",skill:"測定技能"}],
+ {t:"topic",topic:"単位換算（□）",n:3,intro:"次の □ にあてはまる数を求めましょう。",skill:""},
+ {t:"group",topic:"重さ（大問）",n:2},
+ {t:"group",topic:"切手（大問）",n:2},
+ {t:"group",topic:"四角形（大問）",n:2},
+ {t:"group",topic:"配る（大問）",n:2},
+ {t:"group",topic:"円グラフ（大問）",n:3},
+ {t:"group",topic:"水そう（大問）",n:2},
+ {t:"group",topic:"八角形（大問）",n:2}],
 "6":[
  {t:"calc",n:8,pool:["分数×分数","分数÷分数","分数を小数に"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
  {t:"mix",n:2,pool:["最大公約数","最小公倍数","公倍数の個数","速さ（分速）","割合（文章）"],intro:"次の問題に答えましょう。",skill:""},
  {t:"mix",n:2,pool:["比","比（小数）"],intro:"次の比をもっとも簡単な整数の比にしましょう。",skill:""},
- {t:"topic",topic:"□の数（10分の1）",n:3,intro:"次の問題に答えましょう。",skill:""},
- {t:"group",topic:"玉入れ（表の推理）",n:2},
+ {t:"topic",topic:"比例式",n:3,intro:"次の □ にあてはまる数を求めましょう。",skill:""},
+ {t:"mix",n:2,pool:["公倍数の個数","公約数の個数","最大公約数","最小公倍数"],intro:"次の問題に答えましょう。",skill:""},
+ {t:"group",topic:"平均（表と逆算）",n:2},
+ {t:"group",topic:"正多角形の角",n:2},
  {t:"group",topic:"単位量（鉄の棒）",n:3},
  {t:"group",topic:"組み合わせ（メニュー）",n:2},
- {t:"group",topic:"正多角形の角",n:2},
  {t:"group",topic:"複合図形の面積",n:2},
- {t:"topic",topic:"資料の整理",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"比例のグラフ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"}],
+ {t:"group",topic:"玉入れ（表の推理）",n:2}],
 "5-1":[
  {t:"calc",n:12,pool:["正負の数","文字式の値","一次方程式"],intro:"次の計算をしなさい。",skill:""},
  {t:"topic",topic:"最大公約数",n:2,intro:"次の（　）の中の数の最大公約数を求めなさい。",skill:""},
@@ -1109,15 +1743,15 @@ const BLUE={
  {t:"topic",topic:"一次方程式",n:2,intro:"次の方程式を解きなさい。",skill:""},
  {t:"mix",n:8,pool:["比例","円周・おうぎ形","空間図形（体積）","平均・資料"],intro:"次の問いに答えなさい。",skill:""}],
 "5-2":[
- {t:"group",topic:"資料の平均（大問）",n:2},
- {t:"topic",topic:"比例",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"円周・おうぎ形",n:3,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"group",topic:"比例の表（大問）",n:2},
- {t:"topic",topic:"空間図形（体積）",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"topic",topic:"平均・資料",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"円周・おうぎ形",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"topic",topic:"比例",n:3,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"空間図形（体積）",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"}],
+ {t:"group",topic:"配り分け（大問）",n:2},
+ {t:"group",topic:"三角柱（大問）",n:2},
+ {t:"group",topic:"ノートの値段（大問）",n:2},
+ {t:"group",topic:"ボール（大問）",n:2},
+ {t:"group",topic:"対称（大問）",n:3},
+ {t:"group",topic:"方程式（速さ）",n:2},
+ {t:"group",topic:"比例と反比例（大問）",n:3},
+ {t:"group",topic:"度数分布（大問）",n:2},
+ {t:"group",topic:"警備員（大問）",n:2}],
 "4-1":[
  {t:"calc",n:14,pool:["多項式の計算","単項式の計算"],intro:"次の計算をしなさい。",skill:""},
  {t:"topic",topic:"比",n:2,intro:"次の比をもっとも簡単な整数の比にしなさい。",skill:""},
@@ -1126,15 +1760,15 @@ const BLUE={
  {t:"topic",topic:"連立方程式",n:2,intro:"次の連立方程式を解きなさい。",skill:""},
  {t:"mix",n:8,pool:["一次関数","確率","平行線と角","変化の割合"],intro:"次の問いに答えなさい。",skill:""}],
 "4-2":[
- {t:"group",topic:"一次関数のグラフ（大問）",n:2},
- {t:"topic",topic:"確率",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"平行線と角",n:3,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"group",topic:"連立方程式の利用",n:2},
- {t:"topic",topic:"一次関数",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"変化の割合",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"確率",n:3,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"平行線と角",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"topic",topic:"一次関数",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"}],
+ {t:"group",topic:"数量の関係（大問）",n:2},
+ {t:"group",topic:"立体の体積（大問）",n:2},
+ {t:"group",topic:"組み合わせ（定食）",n:2},
+ {t:"group",topic:"気温（大問）",n:3},
+ {t:"group",topic:"一次関数（変域）",n:2},
+ {t:"group",topic:"連立方程式（買い物）",n:2},
+ {t:"group",topic:"水そう（一次関数）",n:3},
+ {t:"group",topic:"合同条件（大問）",n:2},
+ {t:"group",topic:"平均（応用）",n:2}],
 "3-1":[
  {t:"calc",n:12,pool:["平方根","平方根の計算","展開","因数分解"],intro:"次の計算をしなさい。",skill:""},
  {t:"topic",topic:"展開",n:2,intro:"次の式を展開して計算しなさい。",skill:""},
@@ -1143,15 +1777,15 @@ const BLUE={
  {t:"topic",topic:"連立方程式",n:2,intro:"次の連立方程式を解きなさい。",skill:""},
  {t:"mix",n:8,pool:["三平方の定理","二次関数","相似（面積比）"],intro:"次の問いに答えなさい。",skill:""}],
 "3-2":[
- {t:"group",topic:"二次関数のグラフ（大問）",n:2},
- {t:"topic",topic:"三平方の定理",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"topic",topic:"二次関数",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"相似（面積比）",n:3,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"group",topic:"三平方の定理（大問）",n:2},
- {t:"topic",topic:"二次関数",n:3,intro:"次の問題に答えましょう。",skill:"整理技能"},
- {t:"topic",topic:"三平方の定理",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"topic",topic:"相似（面積比）",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
- {t:"topic",topic:"二次関数",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"}]
+ {t:"group",topic:"式の値（大問）",n:2},
+ {t:"group",topic:"八面体（大問）",n:2},
+ {t:"group",topic:"関数の個数（大問）",n:2},
+ {t:"group",topic:"確率（大問）",n:3},
+ {t:"group",topic:"平行四辺形（大問）",n:3},
+ {t:"group",topic:"平方根（大問）",n:2},
+ {t:"group",topic:"二次関数（大問）",n:3},
+ {t:"group",topic:"相似（大問）",n:1},
+ {t:"group",topic:"平均（大問）",n:2}]
 };
 function buildExam(grade,kind){
   const key=kind?grade+(kind==="calc"?"-1":"-2"):grade;
@@ -1339,7 +1973,7 @@ function newProblem(){
 }
 function showExplain(ok){
   $("feedback").className="feedback "+(ok?"ok":"ng");
-  $("feedback").textContent=ok?"⭕ 正解です！":"❌ 不正解。正しい答えは "+fmt(cur.ans)+(cur.unit?" "+cur.unit:"")+" です。";
+  $("feedback").textContent=ok?"⭕ 正解です！":"❌ 不正解。正しい答えは "+fmtAns(cur.ans)+(cur.unit?" "+cur.unit:"")+" です。";
   $("explain").style.display="block";
   $("explain").innerHTML="【解説】<br>"+fracHTML(cur.ex).replace(/\n/g,"<br>");
 }
@@ -1503,7 +2137,7 @@ function makeExamPrint(){
       if(data.length>1)ans+='<div class="secHead">'+esc(d.sec.name)+'</div>';
       ans+='<div class="ansCols">';
       d.problems.forEach((p,i)=>{
-        ans+='<div class="pAnswer"><b>問'+(i+1)+'（'+esc(p.topic)+'）答え：'+esc(fmt(p.ans))+(p.unit?" "+esc(p.unit):"")+'</b>\n'+fracHTML(p.ex)+'</div>';
+        ans+='<div class="pAnswer"><b>問'+(i+1)+'（'+esc(p.topic)+'）答え：'+esc(fmtAns(p.ans))+(p.unit?" "+esc(p.unit):"")+'</b>\n'+fracHTML(p.ex)+'</div>';
       });
       ans+='</div>';
     });
