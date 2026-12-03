@@ -193,7 +193,8 @@ function parseAns(s){
   if(m)return parseFloat(m[1])/parseFloat(m[2]);
   return parseFloat(s);
 }
-function fmtAns(a){return typeof a==="string"?a:fmt(a);}
+function mixFrac(n,d){const g=gcd(n,d);n/=g;d/=g;if(n<d)return n+"/"+d;const w=Math.floor(n/d),r=n%d;if(r===0)return ""+w;return w+"と"+r+"/"+d;}
+function fmtAns(a){if(typeof a==="string"){const m=a.match(/^(\d+)\/(\d+)$/);if(m&&+m[1]>+m[2])return mixFrac(+m[1],+m[2]);return a;}return fmt(a);}
 function checkAns(input,ans){
   const v=parseAns(input);
   if(isNaN(v))return false;
@@ -737,14 +738,23 @@ function svgTwoCircles(d){
 function svgField(w,h,mode,road){
   const sc=Math.min(210/w,120/h); const W=Math.round(w*sc),H=Math.round(h*sc);
   const rw=Math.max(8,Math.round(road*sc));
-  let s='<svg width="'+(W+70)+'" height="'+(H+50)+'" viewBox="0 0 '+(W+70)+' '+(H+50)+'">';
-  s+='<rect x="30" y="22" width="'+W+'" height="'+H+'" fill="#dcdcdc" stroke="#333" stroke-width="2"/>';
-  if(mode>=1){const rx=30+Math.round(W/2-rw/2); s+='<rect x="'+rx+'" y="22" width="'+rw+'" height="'+H+'" fill="#fff" stroke="#333" stroke-width="1.4"/>';
-    s+='<text x="'+(rx+rw/2)+'" y="'+(22+H+26)+'" font-size="12" text-anchor="middle" fill="#333">'+road+' m</text>';}
-  if(mode>=2){const ry=22+Math.round(H/2-rw/2); s+='<rect x="30" y="'+ry+'" width="'+W+'" height="'+rw+'" fill="#fff" stroke="#333" stroke-width="1.4"/>';
-    s+='<text x="'+(30+W+8)+'" y="'+(ry+rw/2+4)+'" font-size="12" fill="#333">'+road+' m</text>';}
-  s+='<text x="'+(30+W/2)+'" y="14" font-size="12.5" text-anchor="middle" fill="#333">'+w+' m</text>';
-  s+='<text x="26" y="'+(22+H/2+4)+'" font-size="12.5" text-anchor="end" fill="#333">'+h+' m</text></svg>';
+  const x0=42,y0=22;
+  let s='<svg width="'+(W+82)+'" height="'+(H+50)+'" viewBox="0 0 '+(W+82)+' '+(H+50)+'">';
+  s+='<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="#dcdcdc"/>';
+  const rx=x0+Math.round(W/2-rw/2), ry=y0+Math.round(H/2-rw/2);
+  if(mode>=1)s+='<rect x="'+rx+'" y="'+y0+'" width="'+rw+'" height="'+H+'" fill="#fff"/>';
+  if(mode>=2)s+='<rect x="'+x0+'" y="'+ry+'" width="'+W+'" height="'+rw+'" fill="#fff"/>';
+  s+='<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="none" stroke="#333" stroke-width="2"/>';
+  const ln=(x1,y1,x2,y2)=>{s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#333" stroke-width="1.4"/>';};
+  if(mode===1){ln(rx,y0,rx,y0+H); ln(rx+rw,y0,rx+rw,y0+H);}
+  if(mode>=2){
+    ln(rx,y0,rx,ry); ln(rx,ry+rw,rx,y0+H); ln(rx+rw,y0,rx+rw,ry); ln(rx+rw,ry+rw,rx+rw,y0+H);
+    ln(x0,ry,rx,ry); ln(rx+rw,ry,x0+W,ry); ln(x0,ry+rw,rx,ry+rw); ln(rx+rw,ry+rw,x0+W,ry+rw);
+  }
+  if(mode>=1)s+='<text x="'+(rx+rw/2)+'" y="'+(y0+H+26)+'" font-size="12" text-anchor="middle" fill="#333">'+road+' m</text>';
+  if(mode>=2)s+='<text x="'+(x0+W+8)+'" y="'+(ry+rw/2+4)+'" font-size="12" fill="#333">'+road+' m</text>';
+  s+='<text x="'+(x0+W/2)+'" y="14" font-size="12.5" text-anchor="middle" fill="#333">'+w+' m</text>';
+  s+='<text x="'+(x0-6)+'" y="'+(y0+H/2+4)+'" font-size="12.5" text-anchor="end" fill="#333">'+h+' m</text></svg>';
   return s;
 }
 function svgBox3d(a,b,c){
@@ -1720,21 +1730,21 @@ GEN["8"].push(
  {topic:"わり算（3けた÷1けた）",kind:"calc",gen(){const b=R(3,9);const q0=R(34,99);return{q:`${b*q0} ÷ ${b}`,ans:q0,unit:"",ex:`${b} × ${q0} ＝ ${b*q0} なので、${b*q0} ÷ ${b} ＝ ${q0}`};}},
  {topic:"わり算（3けた÷2けた）",kind:"calc",gen(){const b=R(12,98),q0=R(3,9);const a=b*q0;if(a<100)return GEN["8"].find(t=>t.topic==="わり算（3けた÷2けた）").gen();return{q:`${a} ÷ ${b}`,ans:q0,unit:"",ex:`${b} × ${q0} ＝ ${a} なので、${a} ÷ ${b} ＝ ${q0}`};}},
  {topic:"小数の計算（第2位）",kind:"calc",gen(){let a=dec(R(150,980)/100),b=dec(R(120,960)/100);if(Math.random()<0.5){return{q:`${fmt(a)} ＋ ${fmt(b)}`,ans:dec(a+b),unit:"",ex:`小数点をそろえて計算します。\n${fmt(a)} ＋ ${fmt(b)} ＝ ${fmt(dec(a+b))}`};}if(b>a){const t=a;a=b;b=t;}return{q:`${fmt(a)} － ${fmt(b)}`,ans:dec(a-b),unit:"",ex:`小数点をそろえて計算します。\n${fmt(a)} － ${fmt(b)} ＝ ${fmt(dec(a-b))}`};}},
- {topic:"帯分数の計算",kind:"calc",gen(){const d=pick([8,9,10,11,12]);const a1=R(1,d-1),b=R(1,d-1);if(Math.random()<0.5){if(a1+b>=d)return GEN["8"].find(t=>t.topic==="帯分数の計算").gen();return{q:`1と${a1}/${d} ＋ ${b}/${d}`,ans:fracStr(d+a1+b,d),unit:"",ex:`整数の部分はそのまま、分数の部分を足します。\n答えは ${fracStr(d+a1+b,d)} です。`};}return{q:`1と${a1}/${d} － ${b}/${d}`,ans:fracStr(d+a1-b,d),unit:"",ex:`1を ${d}/${d} として計算します。\n(${d}＋${a1}－${b})/${d} ＝ ${fracStr(d+a1-b,d)}`};}}
+ {topic:"帯分数の計算",kind:"calc",gen(){const d=pick([8,9,10,11,12]);const a1=R(1,d-1),b=R(1,d-1);if(Math.random()<0.5){if(a1+b>=d)return GEN["8"].find(t=>t.topic==="帯分数の計算").gen();return{q:`1と${a1}/${d} ＋ ${b}/${d}`,ans:fracStr(d+a1+b,d),unit:"",ex:`整数の部分はそのまま、分数の部分を足します。\n答えは ${mixFrac(d+a1+b,d)} です。`};}return{q:`1と${a1}/${d} － ${b}/${d}`,ans:fracStr(d+a1-b,d),unit:"",ex:`1を ${d}/${d} として計算します。\n(${d}＋${a1}－${b})/${d} ＝ ${mixFrac(d+a1-b,d)}`};}}
 );
 GEN["7"].push(
  {topic:"小数の計算（第2位）",kind:"calc",gen(){let a=dec(R(150,980)/100),b=dec(R(120,960)/100);if(Math.random()<0.5){return{q:`${fmt(a)} ＋ ${fmt(b)}`,ans:dec(a+b),unit:"",ex:`小数点をそろえて計算します。\n${fmt(a)} ＋ ${fmt(b)} ＝ ${fmt(dec(a+b))}`};}if(b>a){const t=a;a=b;b=t;}return{q:`${fmt(a)} － ${fmt(b)}`,ans:dec(a-b),unit:"",ex:`小数点をそろえて計算します。\n${fmt(a)} － ${fmt(b)} ＝ ${fmt(dec(a-b))}`};}},
  {topic:"小数÷整数",kind:"calc",gen(){const b=R(2,9);const v=dec(R(12,98)/10);return{q:`${fmt(dec(v*b))} ÷ ${b}`,ans:v,unit:"",ex:`${fmt(dec(v*b))} ÷ ${b} ＝ ${fmt(v)}`};}},
- {topic:"分数のたし算（異分母）",kind:"calc",gen(){const ds=[2,3,4,5,6,8];const d1=pick(ds);let d2=pick(ds);if(d2===d1)d2=d1===8?6:d1+1;const a=R(1,d1-1),b=R(1,d2-1);return{q:`${a}/${d1} ＋ ${b}/${d2}`,ans:fracStr(a*d2+b*d1,d1*d2),unit:"",ex:`通分して計算します。\n${a}/${d1} ＋ ${b}/${d2} ＝ ${fracStr(a*d2+b*d1,d1*d2)}`};}},
+ {topic:"分数のたし算（異分母）",kind:"calc",gen(){const ds=[2,3,4,5,6,8];const d1=pick(ds);let d2=pick(ds);if(d2===d1)d2=d1===8?6:d1+1;const a=R(1,d1-1),b=R(1,d2-1);return{q:`${a}/${d1} ＋ ${b}/${d2}`,ans:fracStr(a*d2+b*d1,d1*d2),unit:"",ex:`通分して計算します。\n${a}/${d1} ＋ ${b}/${d2} ＝ ${mixFrac(a*d2+b*d1,d1*d2)}`};}},
  {topic:"分数のひき算（異分母）",kind:"calc",gen(){const ds=[2,3,4,5,6,8];const d1=pick(ds);let d2=pick(ds);if(d2===d1)d2=d1===8?6:d1+1;const a=R(1,d1-1),b=R(1,d2-1);if(a*d2<=b*d1)return GEN["7"].find(t=>t.topic==="分数のひき算（異分母）").gen();return{q:`${a}/${d1} － ${b}/${d2}`,ans:fracStr(a*d2-b*d1,d1*d2),unit:"",ex:`通分して計算します。\n${a}/${d1} － ${b}/${d2} ＝ ${fracStr(a*d2-b*d1,d1*d2)}`};}},
  {topic:"帯分数・仮分数",kind:"calc",gen(){const w=R(1,3),d=pick([3,4,5,6,7,8]),a=R(1,d-1);if(Math.random()<0.5){return{q:`${w}と${a}/${d} を仮分数に直したとき、分子はいくつですか。`,ans:w*d+a,unit:"",ex:`${w} ＝ ${w*d}/${d} なので、${w}と${a}/${d} ＝ ${w*d+a}/${d} です。分子は ${w*d+a} です。`};}return{q:`${w*d+a}/${d} を帯分数に直したとき、整数の部分はいくつですか。`,ans:w,unit:"",ex:`${w*d+a} ÷ ${d} ＝ ${w} あまり ${a} なので、整数の部分は ${w} です。`};}}
 );
 GEN["6"].push(
- {topic:"分数のたし算（異分母）",kind:"calc",gen(){const ds=[2,3,4,5,6,8,9,10,12];const d1=pick(ds);let d2=pick(ds);if(d2===d1)d2=d1===12?10:d1+1;const a=R(1,d1-1),b=R(1,d2-1);return{q:`${a}/${d1} ＋ ${b}/${d2}`,ans:fracStr(a*d2+b*d1,d1*d2),unit:"",ex:`通分して計算します。\n${a}/${d1} ＋ ${b}/${d2} ＝ ${fracStr(a*d2+b*d1,d1*d2)}`};}},
+ {topic:"分数のたし算（異分母）",kind:"calc",gen(){const ds=[2,3,4,5,6,8,9,10,12];const d1=pick(ds);let d2=pick(ds);if(d2===d1)d2=d1===12?10:d1+1;const a=R(1,d1-1),b=R(1,d2-1);return{q:`${a}/${d1} ＋ ${b}/${d2}`,ans:fracStr(a*d2+b*d1,d1*d2),unit:"",ex:`通分して計算します。\n${a}/${d1} ＋ ${b}/${d2} ＝ ${mixFrac(a*d2+b*d1,d1*d2)}`};}},
  {topic:"分数のひき算（異分母）",kind:"calc",gen(){const ds=[2,3,4,5,6,8,9,10,12];const d1=pick(ds);let d2=pick(ds);if(d2===d1)d2=d1===12?10:d1+1;const a=R(1,d1-1),b=R(1,d2-1);if(a*d2<=b*d1)return GEN["6"].find(t=>t.topic==="分数のひき算（異分母）").gen();return{q:`${a}/${d1} － ${b}/${d2}`,ans:fracStr(a*d2-b*d1,d1*d2),unit:"",ex:`通分して計算します。\n${a}/${d1} － ${b}/${d2} ＝ ${fracStr(a*d2-b*d1,d1*d2)}`};}},
  {topic:"小数÷小数",kind:"calc",gen(){const b=dec(R(12,48)/10);const v=Math.random()<0.5?R(2,9):dec(R(15,95)/10);return{q:`${fmt(dec(v*b))} ÷ ${fmt(b)}`,ans:v,unit:"",ex:`わる数とわられる数を10倍して計算します。\n${fmt(dec(v*b))} ÷ ${fmt(b)} ＝ ${fmt(v)}`};}},
- {topic:"分数の3つの計算",kind:"calc",gen(){const d=pick([3,4,5,6,8]);const a=R(1,d-1),c=R(2,9),e=R(2,9);return{q:`${a}/${d} × ${c} ÷ ${e}`,ans:fracStr(a*c,d*e),unit:"",ex:`左から順に計算します。\n${a}/${d} × ${c} ＝ ${fracStr(a*c,d)}、${fracStr(a*c,d)} ÷ ${e} ＝ ${fracStr(a*c,d*e)}`};}},
- {topic:"逆数",kind:"calc",gen(){if(Math.random()<0.5){const a=R(1,8),b=R(2,9);if(gcd(a,b)!==1||a>=b)return GEN["6"].find(t=>t.topic==="逆数").gen();return{q:`${a}/${b} の逆数を求めなさい。`,ans:fracStr(b,a),unit:"",ex:`分子と分母を入れかえます。\n${a}/${b} の逆数は ${fracStr(b,a)} です。`};}const n=R(2,12);return{q:`${n} の逆数を求めなさい。`,ans:"1/"+n,unit:"",ex:`${n} ＝ ${n}/1 なので、逆数は 1/${n} です。`};}}
+ {topic:"分数の3つの計算",kind:"calc",gen(){const d=pick([3,4,5,6,8]);const a=R(1,d-1),c=R(2,9),e=R(2,9);return{q:`${a}/${d} × ${c} ÷ ${e}`,ans:fracStr(a*c,d*e),unit:"",ex:`左から順に計算します。\n${a}/${d} × ${c} ＝ ${fracStr(a*c,d)}、${fracStr(a*c,d)} ÷ ${e} ＝ ${mixFrac(a*c,d*e)}`};}},
+ {topic:"逆数",kind:"calc",gen(){if(Math.random()<0.5){const a=R(1,8),b=R(2,9);if(gcd(a,b)!==1||a>=b)return GEN["6"].find(t=>t.topic==="逆数").gen();return{q:`${a}/${b} の逆数を求めなさい。`,ans:fracStr(b,a),ansDisp:fracStr(b,a),unit:"",ex:`分子と分母を入れかえます。\n${a}/${b} の逆数は ${fracStr(b,a)} です。`};}const n=R(2,12);return{q:`${n} の逆数を求めなさい。`,ans:"1/"+n,unit:"",ex:`${n} ＝ ${n}/1 なので、逆数は 1/${n} です。`};}}
 );
 GEN["5"].push(
  {topic:"累乗",kind:"calc",gen(){const m=R(0,2);if(m===0){const a=R(2,9);return{q:`(－${a})²`,ans:a*a,unit:"",ex:`(－${a})² ＝ (－${a}) × (－${a}) ＝ ${a*a}`};}if(m===1){const a=R(2,5);return{q:`(－${a})³`,ans:-a*a*a,unit:"",ex:`(－${a})³ ＝ (－${a}) × (－${a}) × (－${a}) ＝ －${a*a*a}`};}const a=R(2,6),b=R(2,5);return{q:`${a}² × (－${b})`,ans:-a*a*b,unit:"",ex:`${a}² ＝ ${a*a} なので、${a*a} × (－${b}) ＝ －${a*a*b}`};}},
@@ -2044,7 +2054,7 @@ function newProblem(){
 }
 function showExplain(ok){
   $("feedback").className="feedback "+(ok?"ok":"ng");
-  $("feedback").textContent=ok?"○ 正解です！":"× 不正解。正しい答えは "+fmtAns(cur.ans)+(cur.unit?" "+cur.unit:"")+" です。";
+  $("feedback").textContent=ok?"○ 正解です！":"× 不正解。正しい答えは "+(cur.ansDisp||fmtAns(cur.ans))+(cur.unit?" "+cur.unit:"")+" です。";
   $("explain").style.display="block";
   $("explain").innerHTML="【解説】<br>"+fracHTML(cur.ex).replace(/\n/g,"<br>");
 }
@@ -2208,7 +2218,7 @@ function makeExamPrint(){
       if(data.length>1)ans+='<div class="secHead">'+esc(d.sec.name)+'</div>';
       ans+='<div class="ansCols">';
       d.problems.forEach((p,i)=>{
-        ans+='<div class="pAnswer"><b>問'+(i+1)+'（'+esc(p.topic)+'）答え：'+esc(fmtAns(p.ans))+(p.unit?" "+esc(p.unit):"")+'</b>\n'+fracHTML(p.ex)+'</div>';
+        ans+='<div class="pAnswer"><b>問'+(i+1)+'（'+esc(p.topic)+'）答え：'+esc(p.ansDisp||fmtAns(p.ans))+(p.unit?" "+esc(p.unit):"")+'</b>\n'+fracHTML(p.ex)+'</div>';
       });
       ans+='</div>';
     });
