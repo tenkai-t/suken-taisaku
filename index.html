@@ -717,6 +717,117 @@ GEN["7"].push(
      ]};
  }}
 );
+/* ===== 5〜3級：2次（数理技能検定）の大問セット ===== */
+function svgLinFn(a,b,x0){
+  const S=15,ox=100,oy=100;
+  let s='<svg width="200" height="200" viewBox="0 0 200 200">';
+  for(let i=-6;i<=6;i++){s+='<line x1="'+(ox+i*S)+'" y1="6" x2="'+(ox+i*S)+'" y2="194" stroke="#e3e9f2" stroke-width="1"/><line x1="6" y1="'+(oy+i*S)+'" x2="194" y2="'+(oy+i*S)+'" stroke="#e3e9f2" stroke-width="1"/>';}
+  s+='<line x1="6" y1="'+oy+'" x2="194" y2="'+oy+'" stroke="#333" stroke-width="1.6"/><line x1="'+ox+'" y1="6" x2="'+ox+'" y2="194" stroke="#333" stroke-width="1.6"/>';
+  const y1=a*(-6)+b, y2=a*6+b;
+  s+='<line x1="'+(ox-6*S)+'" y1="'+(oy-y1*S)+'" x2="'+(ox+6*S)+'" y2="'+(oy-y2*S)+'" stroke="#2563eb" stroke-width="2.4"/>';
+  const px=ox+x0*S, py=oy-(a*x0+b)*S;
+  s+='<circle cx="'+px+'" cy="'+py+'" r="4.5" fill="#d2691e"/>';
+  s+='<text x="188" y="'+(oy-6)+'" font-size="12" fill="#333">x</text><text x="'+(ox+6)+'" y="16" font-size="12" fill="#333">y</text>';
+  s+='<text x="'+(px+8)+'" y="'+(py-8)+'" font-size="12" fill="#d2691e">●の点</text></svg>';
+  return s;
+}
+function svgParabola(){
+  const S=13,ox=100,oy=178;
+  let s='<svg width="200" height="196" viewBox="0 0 200 196">';
+  for(let i=-7;i<=7;i++){s+='<line x1="'+(ox+i*S)+'" y1="4" x2="'+(ox+i*S)+'" y2="192" stroke="#e3e9f2" stroke-width="1"/>';}
+  for(let i=0;i<=13;i++){s+='<line x1="6" y1="'+(oy-i*S)+'" x2="194" y2="'+(oy-i*S)+'" stroke="#e3e9f2" stroke-width="1"/>';}
+  s+='<line x1="6" y1="'+oy+'" x2="194" y2="'+oy+'" stroke="#333" stroke-width="1.6"/><line x1="'+ox+'" y1="4" x2="'+ox+'" y2="192" stroke="#333" stroke-width="1.6"/>';
+  let pts=[];for(let x=-3.6;x<=3.61;x+=0.2){pts.push((ox+x*S).toFixed(1)+","+(oy-x*x*S).toFixed(1));}
+  s+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="#2563eb" stroke-width="2.4"/>';
+  s+='<circle cx="'+(ox+2*S)+'" cy="'+(oy-4*S)+'" r="4.5" fill="#d2691e"/>';
+  s+='<text x="188" y="'+(oy-6)+'" font-size="12" fill="#333">x</text><text x="'+(ox+6)+'" y="16" font-size="12" fill="#333">y</text></svg>';
+  return s;
+}
+function svgRightTri(a,b,hypLabel,vLabel){
+  const sc=Math.min(150/a,110/b); const W=Math.round(a*sc),H=Math.round(b*sc);
+  let s='<svg width="'+(W+86)+'" height="'+(H+48)+'" viewBox="0 0 '+(W+86)+' '+(H+48)+'">';
+  s+='<polygon points="40,'+(10+H)+' '+(40+W)+','+(10+H)+' 40,10" fill="#eef4fb" stroke="#333" stroke-width="2"/>';
+  s+='<path d="M 40 '+(10+H-14)+' L 54 '+(10+H-14)+' L 54 '+(10+H)+'" fill="none" stroke="#333" stroke-width="1.4"/>';
+  s+='<text x="'+(40+W/2)+'" y="'+(10+H+26)+'" font-size="12.5" text-anchor="middle" fill="#333">'+a+' cm</text>';
+  s+='<text x="34" y="'+(10+H/2+4)+'" font-size="12.5" text-anchor="end" fill="#333">'+vLabel+'</text>';
+  s+='<text x="'+(40+W/2+20)+'" y="'+(10+H/2)+'" font-size="12.5" text-anchor="middle" fill="#333">'+hypLabel+'</text></svg>';
+  return s;
+}
+GEN["5"].push(
+ {topic:"資料の平均（大問）",gen(){
+   const names=["A","B","C","D","E"];
+   let vals,sum;
+   do{vals=[R(138,168),R(138,168),R(138,168),R(138,168),R(138,168)];sum=vals.reduce((x,y)=>x+y,0);}while(sum%5!==0);
+   const avg=sum/5;
+   const T=avg+pick([1,2,3]);
+   const need=6*T-sum;
+   if(need<130||need>180)return GEN["5"].find(x=>x.topic==="資料の平均（大問）").gen();
+   return {group:true,skill:"整理技能",
+     intro:"下の表は、5人の生徒の身長を調べたものです。これについて、次の問題に答えましょう。",
+     fig:tableFig(names,[["身長（cm）",...vals]]),
+     subs:[
+       {q:"5人の身長の平均は何 cm ですか。",ans:avg,unit:"cm",ex:`合計は ${vals.join("＋")} ＝ ${sum} cm。\\n${sum} ÷ 5 ＝ ${avg} cm です。`},
+       {q:`もう1人生徒Fが加わると、6人の平均が ${T} cm になりました。Fの身長は何 cm ですか。`,ans:need,unit:"cm",ex:`6人の合計は ${T} × 6 ＝ ${6*T} cm。\\nFの身長は ${6*T} － ${sum} ＝ ${need} cm です。`}
+     ]};
+ }},
+ {topic:"比例の表（大問）",gen(){
+   const k=pick([2,3,4,5,6]); const xq=pick([6,7,8,9]); const yq=k*pick([7,9,11,12]);
+   return {group:true,skill:"整理技能",
+     intro:"yがxに比例し、xとyの関係は下の表のようになります。これについて、次の問題に答えましょう。",
+     fig:tableFig(["1","2","3","4"],[["y",k,k*2,k*3,k*4]]),
+     subs:[
+       {q:`x ＝ ${xq} のとき、yの値はいくつですか。`,ans:k*xq,unit:"",ex:`表から、y ＝ ${k}x の関係です。\\nx ＝ ${xq} のとき y ＝ ${k} × ${xq} ＝ ${k*xq} です。`},
+       {q:`y ＝ ${yq} のとき、xの値はいくつですか。`,ans:yq/k,unit:"",ex:`y ＝ ${k}x に y ＝ ${yq} をあてはめると、x ＝ ${yq} ÷ ${k} ＝ ${yq/k} です。`}
+     ]};
+ }}
+);
+GEN["4"].push(
+ {topic:"一次関数のグラフ（大問）",gen(){
+   const a=pick([1,2,3,-1,-2]); const b=pick([-3,-2,-1,1,2,3]);
+   const x0=a>0?pick([1,2,3]):pick([-3,-2,-1,1,2]);
+   const y0=a*x0+b; if(Math.abs(y0)>6)return GEN["4"].find(x=>x.topic==="一次関数のグラフ（大問）").gen();
+   const dx=pick([2,3,4]);
+   return {group:true,skill:"整理技能",
+     intro:`下の図は、一次関数 y ＝ ${a===1?"":a===-1?"－":(a<0?"－"+Math.abs(a):a)}x${b>=0?"＋"+b:"－"+Math.abs(b)} のグラフです。これについて、次の問題に答えましょう。`,
+     fig:svgLinFn(a,b,x0),
+     subs:[
+       {q:`グラフ上の●の点の y 座標はいくつですか。（●の点の x 座標は ${x0} です）`,ans:y0,unit:"",ex:`x ＝ ${x0} を式にあてはめると、y ＝ ${a} × ${x0} ${b>=0?"＋":"－"} ${Math.abs(b)} ＝ ${y0} です。`},
+       {q:`x が ${dx} 増加すると、y はいくつ増加しますか。（減少する場合は負の数で答えなさい）`,ans:a*dx,unit:"",ex:`y の増加量 ＝ 変化の割合 × x の増加量 ＝ ${a} × ${dx} ＝ ${a*dx} です。`}
+     ]};
+ }},
+ {topic:"連立方程式の利用",gen(){
+   const pa=pick([120,150,180,200]); const pb=pick([80,100,110,130]); if(pa===pb)return GEN["4"].find(x=>x.topic==="連立方程式の利用").gen();
+   const na=R(2,8), nb=R(2,8); const tot=na+nb, money=pa*na+pb*nb;
+   return {group:true,skill:"整理技能",
+     intro:`りんご1個 ${pa} 円、みかん1個 ${pb} 円です。りんごとみかんを合わせて ${tot} 個買うと、代金は ${money} 円でした。これについて、次の問題に答えましょう。`,
+     subs:[
+       {q:"りんごは何個買いましたか。",ans:na,unit:"個",ex:`りんごを x 個、みかんを y 個とすると、x ＋ y ＝ ${tot}、${pa}x ＋ ${pb}y ＝ ${money}。\\nこれを解くと x ＝ ${na}、y ＝ ${nb} です。`},
+       {q:"みかんは何個買いましたか。",ans:nb,unit:"個",ex:`合わせて ${tot} 個で、りんごが ${na} 個なので、みかんは ${tot} － ${na} ＝ ${nb} 個です。`}
+     ]};
+ }}
+);
+GEN["3"].push(
+ {topic:"二次関数のグラフ（大問）",gen(){
+   const p=pick([-3,-2]), q=pick([2,3,4]); const rate=p+q;
+   return {group:true,skill:"整理技能",
+     intro:"下の図は、関数 y ＝ x² のグラフです。これについて、次の問題に答えましょう。",
+     fig:svgParabola(),
+     subs:[
+       {q:"グラフ上の●の点の y 座標はいくつですか。（●の点の x 座標は 2 です）",ans:4,unit:"",ex:"x ＝ 2 のとき、y ＝ 2² ＝ 4 です。"},
+       {q:`x が ${p} から ${q} まで増加するときの変化の割合はいくつですか。`,ans:rate,unit:"",ex:`変化の割合 ＝（${q}² － ${p<0?"（"+p+"）":p}²）÷（${q} － ${p}）＝ ${rate} です。\\n（y ＝ x² では、変化の割合は2つの x の値の和になります）`}
+     ]};
+ }},
+ {topic:"三平方の定理（大問）",gen(){
+   const triples=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]];
+   const t1=pick(triples); let t2=pick(triples); if(t2===t1)t2=triples[(triples.indexOf(t1)+1)%triples.length];
+   return {group:true,skill:"測定技能",
+     intro:"下の図の直角三角形について、次の問題に答えましょう。",
+     subs:[
+       {q:"斜辺の長さは何 cm ですか。",ans:t1[2],unit:"cm",fig:svgRightTri(t1[0],t1[1],"x cm",t1[1]+" cm"),ex:`斜辺² ＝ ${t1[0]}² ＋ ${t1[1]}² ＝ ${t1[0]*t1[0]+t1[1]*t1[1]} なので、斜辺 ＝ ${t1[2]} cm です。`},
+       {q:`斜辺が ${t2[2]} cm、1辺が ${t2[0]} cm の直角三角形の、もう1辺の長さは何 cm ですか。`,ans:t2[1],unit:"cm",fig:svgRightTri(t2[0],t2[1],t2[2]+" cm","x cm"),ex:`もう1辺² ＝ ${t2[2]}² － ${t2[0]}² ＝ ${t2[2]*t2[2]-t2[0]*t2[0]} なので、もう1辺 ＝ ${t2[1]} cm です。`}
+     ]};
+ }}
+);
 /* ========= UI ========= */
 const GRADES=[
  {id:"11",label:"11級",sub:"小学1年程度・算数"},
