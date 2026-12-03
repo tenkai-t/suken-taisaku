@@ -63,6 +63,18 @@ button.gold{background:var(--accent2);color:#fff;border:none;border-radius:12px;
 #printSheet .sheetMeta{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:8px}
 #printSheet .blank{display:inline-block;border-bottom:1px solid #000;min-width:150px}
 #printSheet .blankS{display:inline-block;border-bottom:1px solid #000;min-width:70px}
+.rectoStart{break-before:recto;page-break-before:right}
+.pDaimon{margin-top:22px}
+.pDaiHead{display:flex;gap:12px;align-items:flex-start;page-break-inside:avoid}
+.secHead,.sheetHead{page-break-inside:avoid}
+.pDaiNum{border:2px solid #000;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
+.pDaiIntro{font-size:15.5px;line-height:1.85;flex:1;white-space:pre-wrap}
+.pSkill{float:right;font-size:13.5px;margin-left:10px}
+.pSub{margin:14px 0 0 48px;page-break-inside:avoid}
+.pSubNum{font-weight:700;font-size:15.5px;margin-right:8px}
+.pSubQ{font-size:15.5px;line-height:1.85;white-space:pre-wrap}
+.pSub .pWork{height:42px;border:1px dashed #bbb;margin-top:8px}
+.pSub .qFig{margin-top:6px}
 .pProblem{border-bottom:1px solid #bbb;padding:10px 2px 12px;page-break-inside:avoid}
 .pProblem .pNum{font-weight:800;font-size:16px}
 .pProblem .pTopic{color:#555;font-size:12px;margin-left:6px}
@@ -1090,12 +1102,21 @@ function measurePages(htmlStr){
   let m=document.getElementById("measureSheet");
   if(!m){ m=document.createElement("div"); m.id="measureSheet"; m.style.cssText="position:absolute;left:-10000px;top:0;width:182mm;visibility:hidden;background:#fff;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif"; document.body.appendChild(m); }
   m.innerHTML=htmlStr;
-  const usable=1012; /* A4縦の印字領域 269mm ≒ 1017px から余裕を引いた値 */
-  let pages=1, cur=0;
+  const usable=1015; /* A4縦の印字領域 269mm ≒ 1017px から余裕を引いた値 */
+  const units=[];
   for(const el of m.children){
+    if(el.classList.contains("pDaimon")){
+      const dmt=parseFloat(getComputedStyle(el).marginTop||0);
+      let first=true;
+      for(const c of el.children){ if(first){c.dataset.extraMt=dmt; first=false;} units.push(c); }
+    }
+    else units.push(el);
+  }
+  let pages=1, cur=0;
+  for(const el of units){
     if(el.classList.contains("pageBreak")){ pages++; cur=0; continue; }
     const cs=getComputedStyle(el);
-    const mt=parseFloat(cs.marginTop||0), mb=parseFloat(cs.marginBottom||0);
+    const mt=parseFloat(cs.marginTop||0)+parseFloat(el.dataset.extraMt||0), mb=parseFloat(cs.marginBottom||0);
     const hgt=el.offsetHeight+mb+(cur>0?mt:0);
     if(cur>0&&cur+hgt>usable){ pages++; cur=el.offsetHeight+mb; }
     else cur+=hgt;
@@ -1115,14 +1136,26 @@ function makeExamPrint(){
   data.forEach((d,si)=>{
     if(si>0)prob+='<div class="pageBreak"></div>';
     prob+='<div class="secHead">'+esc(gradeLabel)+' '+esc(d.sec.name)+'<small>問題数 '+d.sec.count+'問 ／ 検定時間 '+d.sec.time+'分 ／ 合格基準 全問題の'+d.sec.pass+'%程度</small></div>';
+    /* 本番の冊子風：大問（四角囲みの番号＋導入文＋技能ラベル）の中に小問（全体の連番） */
+    let daiNo=0, openGid="closed", openBundle=false;
+    const closeBox=()=>{ if(openGid!=="closed"||openBundle){prob+='</div>';openGid="closed";openBundle=false;} };
     d.problems.forEach((p,i)=>{
-      if(p.groupFirst&&p.intro){
-        prob+='<div class="pIntro">'+fracHTML(p.intro)+(p.skill?'<span class="skillTag">'+esc(p.skill)+'</span>':"")+(p.introFig?'<div class="qFig">'+p.introFig+'</div>':"")+'</div>';
+      if(p.gid){
+        if(p.groupFirst){
+          closeBox(); daiNo++;
+          prob+='<div class="pDaimon"><div class="pDaiHead"><span class="pDaiNum">'+daiNo+'</span><div class="pDaiIntro">'+fracHTML(p.intro)+(p.skill?'<span class="pSkill">（'+esc(p.skill)+'）</span>':"")+(p.introFig?'<div class="qFig">'+p.introFig+'</div>':"")+'</div></div>';
+          openGid=p.gid;
+        }
+      }else{
+        if(openGid!=="closed"||!openBundle){
+          closeBox(); daiNo++;
+          prob+='<div class="pDaimon"><div class="pDaiHead"><span class="pDaiNum">'+daiNo+'</span><div class="pDaiIntro">次の問題に答えましょう。'+(d.sec.kind==="calc"?'<span class="pSkill">（計算技能）</span>':"")+'</div></div>';
+          openBundle=true;
+        }
       }
-      prob+='<div class="pProblem"><span class="pNum">問'+(i+1)+'</span><span class="pTopic">'+esc(p.topic)+'</span>';
-      prob+='<div class="pQ">'+(p.subLabel?esc(p.subLabel)+"　":"")+fracHTML(p.q)+(p.fig?'<div class="qFig">'+p.fig+'</div>':"")+'</div>';
-      prob+='<div class="pWork"></div></div>';
+      prob+='<div class="pSub"><span class="pSubNum">（'+(i+1)+'）</span><span class="pSubQ">'+fracHTML(p.q)+'</span>'+(p.fig?'<div class="qFig">'+p.fig+'</div>':"")+'<div class="pWork"></div></div>';
     });
+    closeBox();
   });
   /* 解答用紙 */
   let sheet='';
