@@ -212,41 +212,41 @@ const GEN={
  {topic:"いくつといくつ",gen(){const a=R(5,10),b=R(1,a-1);return{q:`${a} は ${b} と いくつで できていますか。`,ans:a-b,unit:"",ex:`${b} ＋ □ ＝ ${a} なので、□ ＝ ${a} － ${b} ＝ ${a-b} です。`};}},
 ],
 "10":[
- {topic:"たし算（2けた）",gen(){const a=R(12,89),b=R(11,89);return{q:`${a} ＋ ${b} を 計算しなさい。`,ans:a+b,unit:"",ex:`一の位：${a%10}＋${b%10}、十の位：${Math.floor(a/10)}＋${Math.floor(b/10)} を合わせます。\n${a} ＋ ${b} ＝ ${a+b}`};}},
- {topic:"ひき算（2けた）",gen(){const a=R(25,98),b=R(11,a-5);return{q:`${a} － ${b} を 計算しなさい。`,ans:a-b,unit:"",ex:`位ごとに計算します（たりない時は十の位から借ります）。\n${a} － ${b} ＝ ${a-b}`};}},
- {topic:"かけ算（九九）",gen(){const a=R(2,9),b=R(2,9);return{q:`${a} × ${b} を 計算しなさい。`,ans:a*b,unit:"",ex:`${a}の段の九九です。${a} × ${b} ＝ ${a*b}`};}},
+ {topic:"たし算（2けた）",gen(){const a=R(12,89),b=R(11,89);return{q:`${a} ＋ ${b} `,ans:a+b,unit:"",ex:`一の位：${a%10}＋${b%10}、十の位：${Math.floor(a/10)}＋${Math.floor(b/10)} を合わせます。\n${a} ＋ ${b} ＝ ${a+b}`};}},
+ {topic:"ひき算（2けた）",gen(){const a=R(25,98),b=R(11,a-5);return{q:`${a} － ${b} `,ans:a-b,unit:"",ex:`位ごとに計算します（たりない時は十の位から借ります）。\n${a} － ${b} ＝ ${a-b}`};}},
+ {topic:"かけ算（九九）",gen(){const a=R(2,9),b=R(2,9);return{q:`${a} × ${b} `,ans:a*b,unit:"",ex:`${a}の段の九九です。${a} × ${b} ＝ ${a*b}`};}},
  {topic:"長さの単位",gen(){const a=R(2,15);return{q:`${a} cm は 何 mm ですか。`,ans:a*10,unit:"mm",ex:`1 cm ＝ 10 mm なので、${a} × 10 ＝ ${a*10} mm です。`};}},
  {topic:"たし算（文章）",gen(){const a=R(21,68),b=R(15,59);return{q:`本が ${a}さつ あります。${b}さつ 買いました。全部で 何さつに なりますか。`,ans:a+b,unit:"さつ",ex:`全部の数は たし算です。\n${a} ＋ ${b} ＝ ${a+b}`};}},
  {topic:"時刻",gen(){const h=R(1,11),m=pick([0,10,20,30,40,50]);const add=pick([10,20,30]);let nh=h,nm=m+add;if(nm>=60){nm-=60;nh+=1;}return{q:`いま ${h}時${m===0?"":m+"分"} です。${add}分後は何時何分ですか。答えは「時」の数字だけを書きなさい。`,ans:nh,unit:"時",ex:`${m}分 ＋ ${add}分 ＝ ${m+add}分。60分をこえると1時間進みます。答えの時は ${nh}時 です。`};}},
 ],
 "9":[
- {topic:"かけ算（2けた×1けた）",gen(){const a=R(12,49),b=R(3,9);return{q:`${a} × ${b} を計算しなさい。`,ans:a*b,unit:"",ex:`${a} × ${b} ＝ ${Math.floor(a/10)*10} × ${b} ＋ ${a%10} × ${b} ＝ ${Math.floor(a/10)*10*b} ＋ ${a%10*b} ＝ ${a*b}`};}},
- {topic:"わり算",gen(){const b=R(3,9),c=R(3,9);const a=b*c;return{q:`${a} ÷ ${b} を計算しなさい。`,ans:c,unit:"",ex:`${b} × □ ＝ ${a} になる □ を探します。${b} × ${c} ＝ ${a} なので ${c} です。`};}},
- {topic:"小数のたし算",gen(){const a=dec(R(11,89)/10),b=dec(R(11,59)/10);return{q:`${fmt(a)} ＋ ${fmt(b)} を計算しなさい。`,ans:dec(a+b),unit:"",ex:`小数点の位置をそろえて計算します。\n${fmt(a)} ＋ ${fmt(b)} ＝ ${fmt(a+b)}`};}},
+ {topic:"かけ算（2けた×1けた）",gen(){const a=R(12,49),b=R(3,9);return{q:`${a} × ${b} `,ans:a*b,unit:"",ex:`${a} × ${b} ＝ ${Math.floor(a/10)*10} × ${b} ＋ ${a%10} × ${b} ＝ ${Math.floor(a/10)*10*b} ＋ ${a%10*b} ＝ ${a*b}`};}},
+ {topic:"わり算",gen(){const b=R(3,9),c=R(3,9);const a=b*c;return{q:`${a} ÷ ${b} `,ans:c,unit:"",ex:`${b} × □ ＝ ${a} になる □ を探します。${b} × ${c} ＝ ${a} なので ${c} です。`};}},
+ {topic:"小数のたし算",gen(){const a=dec(R(11,89)/10),b=dec(R(11,59)/10);return{q:`${fmt(a)} ＋ ${fmt(b)} `,ans:dec(a+b),unit:"",ex:`小数点の位置をそろえて計算します。\n${fmt(a)} ＋ ${fmt(b)} ＝ ${fmt(a+b)}`};}},
  {topic:"面積（長方形）",gen(){const a=R(3,12),b=R(3,9);return{q:`たて ${a} cm、横 ${b} cm の長方形の面積を求めなさい。`,ans:a*b,unit:"cm²",ex:`長方形の面積 ＝ たて × 横\n${a} × ${b} ＝ ${a*b} cm²`};}},
  {topic:"わり算（文章）",gen(){const b=R(3,8),c=R(4,9);const a=b*c;return{q:`クッキーが ${a}まい あります。${b}人に同じ数ずつ分けると、1人何まいになりますか。`,ans:c,unit:"まい",ex:`1人分は わり算です。\n${a} ÷ ${b} ＝ ${c}`};}},
  {topic:"大きな数",gen(){const a=R(2,9);return{q:`${a}万 は、1000 を何個集めた数ですか。`,ans:a*10,unit:"個",ex:`1万 ＝ 10000 で、1000が10個分です。\n${a}万 はその ${a}倍なので、1000が 10 × ${a} ＝ ${a*10} 個分です。`};}},
 ],
 "8":[
- {topic:"わり算（2けた÷1けた）",gen(){const b=R(3,9),c=R(11,29);const a=b*c;return{q:`${a} ÷ ${b} を計算しなさい。`,ans:c,unit:"",ex:`${b} × ${c} ＝ ${a} なので、${a} ÷ ${b} ＝ ${c} です。`};}},
- {topic:"小数×整数",gen(){const a=dec(R(12,89)/10),b=R(3,9);return{q:`${fmt(a)} × ${b} を計算しなさい。`,ans:dec(a*b),unit:"",ex:`小数点を考えずに ${Math.round(a*10)} × ${b} ＝ ${Math.round(a*10)*b}、小数点をもどして ${fmt(a*b)} です。`};}},
- {topic:"分数のたし算",gen(){const d=pick([5,6,7,8,9,10,12]);const a=R(1,Math.floor(d/2)),b=R(1,d-a-1);if(gcd(a,d)!==1||gcd(b,d)!==1)return GEN["8"][2].gen();return{q:`${a}/${d} ＋ ${b}/${d} を計算しなさい（答えは分数でも小数でもよい）。`,ans:dec((a+b)/d),unit:"",ex:`分母はそのまま、分子を足します。\n(${a}＋${b})/${d} ＝ ${fracStr(a+b,d)}`};}},
+ {topic:"わり算（2けた÷1けた）",gen(){const b=R(3,9),c=R(11,29);const a=b*c;return{q:`${a} ÷ ${b} `,ans:c,unit:"",ex:`${b} × ${c} ＝ ${a} なので、${a} ÷ ${b} ＝ ${c} です。`};}},
+ {topic:"小数×整数",gen(){const a=dec(R(12,89)/10),b=R(3,9);return{q:`${fmt(a)} × ${b} `,ans:dec(a*b),unit:"",ex:`小数点を考えずに ${Math.round(a*10)} × ${b} ＝ ${Math.round(a*10)*b}、小数点をもどして ${fmt(a*b)} です。`};}},
+ {topic:"分数のたし算",gen(){const d=pick([5,6,7,8,9,10,12]);const a=R(1,Math.floor(d/2)),b=R(1,d-a-1);if(gcd(a,d)!==1||gcd(b,d)!==1)return GEN["8"][2].gen();return{q:`${a}/${d} ＋ ${b}/${d} `,ans:dec((a+b)/d),unit:"",ex:`分母はそのまま、分子を足します。\n(${a}＋${b})/${d} ＝ ${fracStr(a+b,d)}`};}},
  {topic:"角度",gen(){const a=R(25,75),b=R(30,70);const ans=180-a-b;return{q:`三角形の2つの角が ${a}° と ${b}° のとき、残りの角は何度ですか。`,ans:ans,unit:"°",ex:`三角形の3つの角の合計は180°です。\n180 － ${a} － ${b} ＝ ${ans}°`};}},
  {topic:"がい数（四捨五入）",gen(){const a=R(1234,9876);const ans=Math.round(a/100)*100;return{q:`${a} を百の位までの がい数にしなさい。`,ans:ans,unit:"",ex:`十の位の数字を見て四捨五入します。\n${a} → ${ans}`};}},
  {topic:"面積（正方形・長方形）",gen(){const a=R(4,15);return{q:`1辺が ${a} cm の正方形の面積を求めなさい。`,ans:a*a,unit:"cm²",ex:`正方形の面積 ＝ 1辺 × 1辺\n${a} × ${a} ＝ ${a*a} cm²`};}},
 ],
 "7":[
- {topic:"小数×小数",gen(){const a=dec(R(12,49)/10),b=dec(R(2,9)/10);return{q:`${fmt(a)} × ${fmt(b)} を計算しなさい。`,ans:dec(a*b),unit:"",ex:`小数点を考えずに計算し、あとで小数点以下のけた数（合計${(String(a).split(".")[1]||"").length+(String(b).split(".")[1]||"").length}けた）だけ左へ動かします。\n答えは ${fmt(a*b)} です。`};}},
+ {topic:"小数×小数",gen(){const a=dec(R(12,49)/10),b=dec(R(2,9)/10);return{q:`${fmt(a)} × ${fmt(b)} `,ans:dec(a*b),unit:"",ex:`小数点を考えずに計算し、あとで小数点以下のけた数（合計${(String(a).split(".")[1]||"").length+(String(b).split(".")[1]||"").length}けた）だけ左へ動かします。\n答えは ${fmt(a*b)} です。`};}},
  {topic:"平均",gen(){const n=pick([4,5]);const vals=[];let s=0;const avg=R(12,48);for(let i=0;i<n-1;i++){const v=R(5,60);vals.push(v);s+=v;}const last=avg*n-s;if(last<=0||last>90)return GEN["7"][1].gen();vals.push(last);return{q:`テストの点数が ${vals.join("点、")}点 のとき、平均は何点ですか。`,ans:avg,unit:"点",ex:`平均 ＝ 合計 ÷ 個数\n合計は ${vals.join("＋")} ＝ ${avg*n}点、${avg*n} ÷ ${n} ＝ ${avg}点 です。`};}},
  {topic:"割合（百分率）",gen(){const base=pick([40,50,80,100,200,400]);const p=pick([10,20,25,30,40,50,60,75]);const ans=base*p/100;return{q:`${base} の ${p}% はいくつですか。`,ans:ans,unit:"",ex:`${p}% は ${p/100}倍です。\n${base} × ${p/100} ＝ ${ans}`};}},
- {topic:"分数×整数",gen(){const d=pick([3,4,5,6,8]);const a=R(1,d-1);const b=R(2,6);if(gcd(a,d)!==1)return GEN["7"][3].gen();return{q:`${a}/${d} × ${b} を計算しなさい（答えは分数でも小数でもよい）。`,ans:dec(a*b/d),unit:"",ex:`分子に整数をかけます。\n${a}×${b}/${d} ＝ ${fracStr(a*b,d)}`};}},
+ {topic:"分数×整数",gen(){const d=pick([3,4,5,6,8]);const a=R(1,d-1);const b=R(2,6);if(gcd(a,d)!==1)return GEN["7"][3].gen();return{q:`${a}/${d} × ${b} `,ans:dec(a*b/d),unit:"",ex:`分子に整数をかけます。\n${a}×${b}/${d} ＝ ${fracStr(a*b,d)}`};}},
  {topic:"体積（直方体）",gen(){const a=R(3,9),b=R(3,8),c=R(2,6);return{q:`たて ${a} cm、横 ${b} cm、高さ ${c} cm の直方体の体積を求めなさい。`,ans:a*b*c,unit:"cm³",ex:`直方体の体積 ＝ たて × 横 × 高さ\n${a} × ${b} × ${c} ＝ ${a*b*c} cm³`};}},
  {topic:"速さ",gen(){const t=R(2,5),v=R(30,70);const d=v*t;return{q:`時速 ${v} km の自動車が ${t} 時間進むと、何 km 進みますか。`,ans:d,unit:"km",ex:`道のり ＝ 速さ × 時間\n${v} × ${t} ＝ ${d} km`};}},
  {topic:"単位換算",gen(){const a=pick([2,3,4,5,6,8]);return{q:`${a} L は何 mL ですか。`,ans:a*1000,unit:"mL",ex:`1 L ＝ 1000 mL なので、${a} × 1000 ＝ ${a*1000} mL です。`};}},
 ],
 "6":[
- {topic:"分数×分数",gen(){const a=R(1,5),b=pick([3,4,5,6,7,8]),c=R(1,5),d=pick([3,4,5,6,7,8,9]);if(gcd(a,b)!==1||gcd(c,d)!==1)return GEN["6"][0].gen();return{q:`${a}/${b} × ${c}/${d} を計算しなさい（答えは分数でも小数でもよい）。`,ans:dec(a*c/(b*d)),unit:"",ex:`分子どうし、分母どうしをかけます。\n${a}×${c} / ${b}×${d} ＝ ${fracStr(a*c,b*d)}`};}},
- {topic:"分数÷分数",gen(){const a=R(1,5),b=pick([3,4,5,6]),c=R(1,5),d=pick([2,3,4,5,6]);if(gcd(a,b)!==1||gcd(c,d)!==1)return GEN["6"][1].gen();return{q:`${a}/${b} ÷ ${c}/${d} を計算しなさい（答えは分数でも小数でもよい）。`,ans:dec(a*d/(b*c)),unit:"",ex:`わる数の分母と分子を入れかえてかけます。\n${a}/${b} × ${d}/${c} ＝ ${fracStr(a*d,b*c)}`};}},
+ {topic:"分数×分数",gen(){const a=R(1,5),b=pick([3,4,5,6,7,8]),c=R(1,5),d=pick([3,4,5,6,7,8,9]);if(gcd(a,b)!==1||gcd(c,d)!==1)return GEN["6"][0].gen();return{q:`${a}/${b} × ${c}/${d} `,ans:dec(a*c/(b*d)),unit:"",ex:`分子どうし、分母どうしをかけます。\n${a}×${c} / ${b}×${d} ＝ ${fracStr(a*c,b*d)}`};}},
+ {topic:"分数÷分数",gen(){const a=R(1,5),b=pick([3,4,5,6]),c=R(1,5),d=pick([2,3,4,5,6]);if(gcd(a,b)!==1||gcd(c,d)!==1)return GEN["6"][1].gen();return{q:`${a}/${b} ÷ ${c}/${d} `,ans:dec(a*d/(b*c)),unit:"",ex:`わる数の分母と分子を入れかえてかけます。\n${a}/${b} × ${d}/${c} ＝ ${fracStr(a*d,b*c)}`};}},
  {topic:"比",gen(){const k=R(2,6);let a=R(2,7),b=R(2,7);if(gcd(a,b)!==1)return GEN["6"][2].gen();return{q:`比 ${a*k} : ${b*k} を、最も簡単な整数の比に直したとき、前の項（左の数）はいくつですか。`,ans:a,unit:"",ex:`両方を ${k} でわります。\n${a*k} : ${b*k} ＝ ${a} : ${b} なので、前の項は ${a} です。`};}},
  {topic:"比例（xを求める）",gen(){const a=R(2,8),b=R(2,9),k=R(2,6);const ans=a*k;return{q:`${a} : ${b} ＝ x : ${b*k} のとき、x の値を求めなさい。`,ans:ans,unit:"",ex:`右の比の後項（${b*k}）は、左の後項（${b}）の ${k}倍です。\n前項も ${k}倍になるので、x ＝ ${a} × ${k} ＝ ${ans} です。`};}},
  {topic:"円の面積",gen(){const r=pick([2,3,4,5,6,7,8,10]);const ans=dec(r*r*3.14);return{q:`半径 ${r} cm の円の面積を求めなさい（円周率は3.14）。`,ans:ans,unit:"cm²",ex:`円の面積 ＝ 半径 × 半径 × 3.14\n${r} × ${r} × 3.14 ＝ ${fmt(ans)} cm²`};}},
@@ -254,7 +254,7 @@ const GEN={
  {topic:"速さ（分速）",gen(){const t=R(3,9),v=pick([60,70,80,90,100,120]);return{q:`分速 ${v} m で ${t} 分歩くと、何 m 進みますか。`,ans:v*t,unit:"m",ex:`道のり ＝ 速さ × 時間\n${v} × ${t} ＝ ${v*t} m`};}},
 ],
 "5":[
- {topic:"正負の数",kind:"calc",gen(){const a=R(3,15),b=R(4,18);const mode=R(0,2);if(mode===0)return{q:`(－${a}) ＋ (＋${b}) を計算しなさい。`,ans:b-a,unit:"",ex:`符号の違う数の和は、絶対値の大きい方から小さい方を引いて、大きい方の符号をつけます。\n答えは ${b-a} です。`};if(mode===1){const c=R(2,9);return{q:`(－${a}) × (＋${c}) を計算しなさい。`,ans:-a*c,unit:"",ex:`符号が違うかけ算の答えはマイナスになります。\n${a} × ${c} ＝ ${a*c} なので、答えは －${a*c} です。`};}return{q:`${a} － (－${b}) を計算しなさい。`,ans:a+b,unit:"",ex:`マイナスを引くことは、プラスを足すことと同じです。\n${a} ＋ ${b} ＝ ${a+b}`};}},
+ {topic:"正負の数",kind:"calc",gen(){const a=R(3,15),b=R(4,18);const mode=R(0,2);if(mode===0)return{q:`(－${a}) ＋ (＋${b}) `,ans:b-a,unit:"",ex:`符号の違う数の和は、絶対値の大きい方から小さい方を引いて、大きい方の符号をつけます。\n答えは ${b-a} です。`};if(mode===1){const c=R(2,9);return{q:`(－${a}) × (＋${c}) `,ans:-a*c,unit:"",ex:`符号が違うかけ算の答えはマイナスになります。\n${a} × ${c} ＝ ${a*c} なので、答えは －${a*c} です。`};}return{q:`${a} － (－${b}) `,ans:a+b,unit:"",ex:`マイナスを引くことは、プラスを足すことと同じです。\n${a} ＋ ${b} ＝ ${a+b}`};}},
  {topic:"文字式の値",kind:"calc",gen(){const a=R(2,6),x=R(2,9),b=R(1,12);return{q:`x ＝ ${x} のとき、${a}x ＋ ${b} の値を求めなさい。`,ans:a*x+b,unit:"",ex:`x に ${x} を代入します。\n${a} × ${x} ＋ ${b} ＝ ${a*x} ＋ ${b} ＝ ${a*x+b}`};}},
  {topic:"一次方程式",kind:"calc",gen(){const x=R(2,12),a=R(2,9),b=R(1,20);const c=a*x+b;return{q:`方程式 ${a}x ＋ ${b} ＝ ${c} の解を求めなさい。`,ans:x,unit:"",ex:`${b} を移項して ${a}x ＝ ${c} － ${b} ＝ ${a*x}\n両辺を ${a} でわって x ＝ ${x}`};}},
  {topic:"比例",kind:"applied",gen(){const a=R(2,9),x=R(2,12);return{q:`y は x に比例し、y ＝ ${a}x と表されます。x ＝ ${x} のときの y の値を求めなさい。`,ans:a*x,unit:"",ex:`x ＝ ${x} を代入します。\ny ＝ ${a} × ${x} ＝ ${a*x}`};}},
@@ -1687,30 +1687,94 @@ let examQueue=null;
    数学検定1次： 大問1＝計算＋テーマ別2問＋「次の問いに答えなさい」8問
    数学検定2次： テーマ大問9つ */
 const NEXT_GRADE={"11":"10","10":"9","9":"8","8":"7","7":"6","6":"5"};
+
+/* ===== 四角1（計算）のバリエーション追加：式だけの出題形式 ===== */
+GEN["11"].push(
+ {topic:"たし算（くり上がり）",kind:"calc",gen(){const x=R(6,9),y=R(2,9);const s=x+y;if(s<=10)return GEN["11"].find(t=>t.topic==="たし算（くり上がり）").gen();return{q:`${x} ＋ ${y} は いくつですか。`,ans:s,unit:"",ex:`${x} と ${y} を合わせます。\n${x} ＋ ${y} ＝ ${s}`};}},
+ {topic:"ひき算（くり下がり）",kind:"calc",gen(){const a=R(11,17);const u=a%10;if(u===0)return GEN["11"].find(t=>t.topic==="ひき算（くり下がり）").gen();const b=u+R(1,9-u);return{q:`${a} － ${b} は いくつですか。`,ans:a-b,unit:"",ex:`${a} から ${b} をひきます。\n${a} － ${b} ＝ ${a-b}`};}},
+ {topic:"3つの数のたし算",kind:"calc",gen(){const a=R(2,8),b=R(2,8);let c=R(1,20-a-b);if(c<1)return GEN["11"].find(t=>t.topic==="3つの数のたし算").gen();return{q:`${a} ＋ ${b} ＋ ${c} は いくつですか。`,ans:a+b+c,unit:"",ex:`左から順に計算します。\n${a} ＋ ${b} ＝ ${a+b}、${a+b} ＋ ${c} ＝ ${a+b+c}`};}}
+);
+GEN["10"].push(
+ {topic:"たし算（3けた）",kind:"calc",gen(){const a=R(120,899),b=R(23,99);return{q:`${a} ＋ ${b}`,ans:a+b,unit:"",ex:`${a} ＋ ${b} ＝ ${a+b}`};}},
+ {topic:"ひき算（3けた）",kind:"calc",gen(){const a=R(210,980),b=R(110,a-60);return{q:`${a} － ${b}`,ans:a-b,unit:"",ex:`${a} － ${b} ＝ ${a-b}`};}},
+ {topic:"かけ算（何十）",kind:"calc",gen(){const a=R(2,9)*10,b=R(2,9);return{q:`${a} × ${b}`,ans:a*b,unit:"",ex:`${a} × ${b} ＝ ${a*b}`};}},
+ {topic:"3つの数の計算",kind:"calc",gen(){const a=R(35,95),b=R(12,45),c=R(11,45);const m=Math.random()<0.5;const v=m?a+b-c:a-b+c;if(v<5)return GEN["10"].find(t=>t.topic==="3つの数の計算").gen();return{q:m?`${a} ＋ ${b} － ${c}`:`${a} － ${b} ＋ ${c}`,ans:v,unit:"",ex:`左から順に計算します。答えは ${v} です。`};}}
+);
+GEN["9"].push(
+ {topic:"たし算（2けた）",kind:"calc",gen(){const u1=R(2,9);const a=R(2,9)*10+u1;const u2=R(10-u1,9);const b=R(1,8)*10+u2;return{q:`${a} ＋ ${b}`,ans:a+b,unit:"",ex:`${a} ＋ ${b} ＝ ${a+b}`};}},
+ {topic:"たし算（3けた）",kind:"calc",gen(){const a=R(120,980),b=R(21,98);return{q:`${a} ＋ ${b}`,ans:a+b,unit:"",ex:`${a} ＋ ${b} ＝ ${a+b}`};}},
+ {topic:"ひき算（3けた）",kind:"calc",gen(){const a=R(150,980),b=R(55,Math.min(145,a-30));return{q:`${a} － ${b}`,ans:a-b,unit:"",ex:`${a} － ${b} ＝ ${a-b}`};}},
+ {topic:"3つの数の計算",kind:"calc",gen(){const a=R(210,890),b=R(25,95),c=R(25,95);const m=Math.random()<0.5;const v=m?a-b+c:a+b-c;return{q:m?`${a} － ${b} ＋ ${c}`:`${a} ＋ ${b} － ${c}`,ans:v,unit:"",ex:`左から順に計算します。答えは ${v} です。`};}},
+ {topic:"かけ算（九九）",kind:"calc",gen(){const a=R(2,9),b=R(2,9);return{q:`${a} × ${b}`,ans:a*b,unit:"",ex:`${a} × ${b} ＝ ${a*b}`};}},
+ {topic:"かけ算（3けた×2けた）",kind:"calc",gen(){const a=R(105,909),b=R(12,98);return{q:`${a} × ${b}`,ans:a*b,unit:"",ex:`${a} × ${b} ＝ ${a*b}`};}},
+ {topic:"わり算（2けた÷1けた）",kind:"calc",gen(){const b=R(3,9);const q0=R(11,Math.max(11,Math.floor(99/b)));return{q:`${b*q0} ÷ ${b}`,ans:q0,unit:"",ex:`${b} × ${q0} ＝ ${b*q0} なので、${b*q0} ÷ ${b} ＝ ${q0}`};}},
+ {topic:"小数のひき算",kind:"calc",gen(){const a=dec(R(26,98)/10);const b=dec(R(11,Math.round(a*10)-6)/10);return{q:`${fmt(a)} － ${fmt(b)}`,ans:dec(a-b),unit:"",ex:`小数点をそろえて計算します。\n${fmt(a)} － ${fmt(b)} ＝ ${fmt(dec(a-b))}`};}},
+ {topic:"分数のたし算（同分母）",kind:"calc",gen(){const d=pick([6,7,8,9,10,12]);const a=R(1,d-2),b=R(1,d-1-a);return{q:`${a}/${d} ＋ ${b}/${d}`,ans:fracStr(a+b,d),unit:"",ex:`分母はそのまま、分子を足します。\n(${a}＋${b})/${d} ＝ ${fracStr(a+b,d)}`};}},
+ {topic:"分数のひき算（同分母）",kind:"calc",gen(){const d=pick([6,7,8,9,10,12]);const a=R(3,d-1),b=R(1,a-1);return{q:`${a}/${d} － ${b}/${d}`,ans:fracStr(a-b,d),unit:"",ex:`分母はそのまま、分子を引きます。\n(${a}－${b})/${d} ＝ ${fracStr(a-b,d)}`};}}
+);
+GEN["8"].push(
+ {topic:"たし算（大きな数）",kind:"calc",gen(){const a=R(250,980),b=R(260,990);return{q:`${a} ＋ ${b}`,ans:a+b,unit:"",ex:`${a} ＋ ${b} ＝ ${a+b}`};}},
+ {topic:"ひき算（大きな数）",kind:"calc",gen(){const a=R(4002,9000),b=R(1500,a-800);return{q:`${a} － ${b}`,ans:a-b,unit:"",ex:`${a} － ${b} ＝ ${a-b}`};}},
+ {topic:"かけ算（3けた×1けた）",kind:"calc",gen(){const a=R(120,980),b=R(3,9);return{q:`${a} × ${b}`,ans:a*b,unit:"",ex:`${a} × ${b} ＝ ${a*b}`};}},
+ {topic:"かけ算（3けた×2けた）",kind:"calc",gen(){const a=R(120,980),b=R(12,98);return{q:`${a} × ${b}`,ans:a*b,unit:"",ex:`${a} × ${b} ＝ ${a*b}`};}},
+ {topic:"わり算（3けた÷1けた）",kind:"calc",gen(){const b=R(3,9);const q0=R(34,99);return{q:`${b*q0} ÷ ${b}`,ans:q0,unit:"",ex:`${b} × ${q0} ＝ ${b*q0} なので、${b*q0} ÷ ${b} ＝ ${q0}`};}},
+ {topic:"わり算（3けた÷2けた）",kind:"calc",gen(){const b=R(12,98),q0=R(3,9);const a=b*q0;if(a<100)return GEN["8"].find(t=>t.topic==="わり算（3けた÷2けた）").gen();return{q:`${a} ÷ ${b}`,ans:q0,unit:"",ex:`${b} × ${q0} ＝ ${a} なので、${a} ÷ ${b} ＝ ${q0}`};}},
+ {topic:"小数の計算（第2位）",kind:"calc",gen(){let a=dec(R(150,980)/100),b=dec(R(120,960)/100);if(Math.random()<0.5){return{q:`${fmt(a)} ＋ ${fmt(b)}`,ans:dec(a+b),unit:"",ex:`小数点をそろえて計算します。\n${fmt(a)} ＋ ${fmt(b)} ＝ ${fmt(dec(a+b))}`};}if(b>a){const t=a;a=b;b=t;}return{q:`${fmt(a)} － ${fmt(b)}`,ans:dec(a-b),unit:"",ex:`小数点をそろえて計算します。\n${fmt(a)} － ${fmt(b)} ＝ ${fmt(dec(a-b))}`};}},
+ {topic:"帯分数の計算",kind:"calc",gen(){const d=pick([8,9,10,11,12]);const a1=R(1,d-1),b=R(1,d-1);if(Math.random()<0.5){if(a1+b>=d)return GEN["8"].find(t=>t.topic==="帯分数の計算").gen();return{q:`1と${a1}/${d} ＋ ${b}/${d}`,ans:fracStr(d+a1+b,d),unit:"",ex:`整数の部分はそのまま、分数の部分を足します。\n答えは ${fracStr(d+a1+b,d)} です。`};}return{q:`1と${a1}/${d} － ${b}/${d}`,ans:fracStr(d+a1-b,d),unit:"",ex:`1を ${d}/${d} として計算します。\n(${d}＋${a1}－${b})/${d} ＝ ${fracStr(d+a1-b,d)}`};}}
+);
+GEN["7"].push(
+ {topic:"小数の計算（第2位）",kind:"calc",gen(){let a=dec(R(150,980)/100),b=dec(R(120,960)/100);if(Math.random()<0.5){return{q:`${fmt(a)} ＋ ${fmt(b)}`,ans:dec(a+b),unit:"",ex:`小数点をそろえて計算します。\n${fmt(a)} ＋ ${fmt(b)} ＝ ${fmt(dec(a+b))}`};}if(b>a){const t=a;a=b;b=t;}return{q:`${fmt(a)} － ${fmt(b)}`,ans:dec(a-b),unit:"",ex:`小数点をそろえて計算します。\n${fmt(a)} － ${fmt(b)} ＝ ${fmt(dec(a-b))}`};}},
+ {topic:"小数÷整数",kind:"calc",gen(){const b=R(2,9);const v=dec(R(12,98)/10);return{q:`${fmt(dec(v*b))} ÷ ${b}`,ans:v,unit:"",ex:`${fmt(dec(v*b))} ÷ ${b} ＝ ${fmt(v)}`};}},
+ {topic:"分数のたし算（異分母）",kind:"calc",gen(){const ds=[2,3,4,5,6,8];const d1=pick(ds);let d2=pick(ds);if(d2===d1)d2=d1===8?6:d1+1;const a=R(1,d1-1),b=R(1,d2-1);return{q:`${a}/${d1} ＋ ${b}/${d2}`,ans:fracStr(a*d2+b*d1,d1*d2),unit:"",ex:`通分して計算します。\n${a}/${d1} ＋ ${b}/${d2} ＝ ${fracStr(a*d2+b*d1,d1*d2)}`};}},
+ {topic:"分数のひき算（異分母）",kind:"calc",gen(){const ds=[2,3,4,5,6,8];const d1=pick(ds);let d2=pick(ds);if(d2===d1)d2=d1===8?6:d1+1;const a=R(1,d1-1),b=R(1,d2-1);if(a*d2<=b*d1)return GEN["7"].find(t=>t.topic==="分数のひき算（異分母）").gen();return{q:`${a}/${d1} － ${b}/${d2}`,ans:fracStr(a*d2-b*d1,d1*d2),unit:"",ex:`通分して計算します。\n${a}/${d1} － ${b}/${d2} ＝ ${fracStr(a*d2-b*d1,d1*d2)}`};}},
+ {topic:"帯分数・仮分数",kind:"calc",gen(){const w=R(1,3),d=pick([3,4,5,6,7,8]),a=R(1,d-1);if(Math.random()<0.5){return{q:`${w}と${a}/${d} を仮分数に直したとき、分子はいくつですか。`,ans:w*d+a,unit:"",ex:`${w} ＝ ${w*d}/${d} なので、${w}と${a}/${d} ＝ ${w*d+a}/${d} です。分子は ${w*d+a} です。`};}return{q:`${w*d+a}/${d} を帯分数に直したとき、整数の部分はいくつですか。`,ans:w,unit:"",ex:`${w*d+a} ÷ ${d} ＝ ${w} あまり ${a} なので、整数の部分は ${w} です。`};}}
+);
+GEN["6"].push(
+ {topic:"分数のたし算（異分母）",kind:"calc",gen(){const ds=[2,3,4,5,6,8,9,10,12];const d1=pick(ds);let d2=pick(ds);if(d2===d1)d2=d1===12?10:d1+1;const a=R(1,d1-1),b=R(1,d2-1);return{q:`${a}/${d1} ＋ ${b}/${d2}`,ans:fracStr(a*d2+b*d1,d1*d2),unit:"",ex:`通分して計算します。\n${a}/${d1} ＋ ${b}/${d2} ＝ ${fracStr(a*d2+b*d1,d1*d2)}`};}},
+ {topic:"分数のひき算（異分母）",kind:"calc",gen(){const ds=[2,3,4,5,6,8,9,10,12];const d1=pick(ds);let d2=pick(ds);if(d2===d1)d2=d1===12?10:d1+1;const a=R(1,d1-1),b=R(1,d2-1);if(a*d2<=b*d1)return GEN["6"].find(t=>t.topic==="分数のひき算（異分母）").gen();return{q:`${a}/${d1} － ${b}/${d2}`,ans:fracStr(a*d2-b*d1,d1*d2),unit:"",ex:`通分して計算します。\n${a}/${d1} － ${b}/${d2} ＝ ${fracStr(a*d2-b*d1,d1*d2)}`};}},
+ {topic:"小数÷小数",kind:"calc",gen(){const b=dec(R(12,48)/10);const v=Math.random()<0.5?R(2,9):dec(R(15,95)/10);return{q:`${fmt(dec(v*b))} ÷ ${fmt(b)}`,ans:v,unit:"",ex:`わる数とわられる数を10倍して計算します。\n${fmt(dec(v*b))} ÷ ${fmt(b)} ＝ ${fmt(v)}`};}},
+ {topic:"分数の3つの計算",kind:"calc",gen(){const d=pick([3,4,5,6,8]);const a=R(1,d-1),c=R(2,9),e=R(2,9);return{q:`${a}/${d} × ${c} ÷ ${e}`,ans:fracStr(a*c,d*e),unit:"",ex:`左から順に計算します。\n${a}/${d} × ${c} ＝ ${fracStr(a*c,d)}、${fracStr(a*c,d)} ÷ ${e} ＝ ${fracStr(a*c,d*e)}`};}},
+ {topic:"逆数",kind:"calc",gen(){if(Math.random()<0.5){const a=R(1,8),b=R(2,9);if(gcd(a,b)!==1||a>=b)return GEN["6"].find(t=>t.topic==="逆数").gen();return{q:`${a}/${b} の逆数を求めなさい。`,ans:fracStr(b,a),unit:"",ex:`分子と分母を入れかえます。\n${a}/${b} の逆数は ${fracStr(b,a)} です。`};}const n=R(2,12);return{q:`${n} の逆数を求めなさい。`,ans:"1/"+n,unit:"",ex:`${n} ＝ ${n}/1 なので、逆数は 1/${n} です。`};}}
+);
+GEN["5"].push(
+ {topic:"累乗",kind:"calc",gen(){const m=R(0,2);if(m===0){const a=R(2,9);return{q:`(－${a})²`,ans:a*a,unit:"",ex:`(－${a})² ＝ (－${a}) × (－${a}) ＝ ${a*a}`};}if(m===1){const a=R(2,5);return{q:`(－${a})³`,ans:-a*a*a,unit:"",ex:`(－${a})³ ＝ (－${a}) × (－${a}) × (－${a}) ＝ －${a*a*a}`};}const a=R(2,6),b=R(2,5);return{q:`${a}² × (－${b})`,ans:-a*a*b,unit:"",ex:`${a}² ＝ ${a*a} なので、${a*a} × (－${b}) ＝ －${a*a*b}`};}},
+ {topic:"正負の数（乗除）",kind:"calc",gen(){const m=R(0,2);if(m===0){const a=R(2,9),b=R(2,9);return{q:`(－${a}) × (－${b})`,ans:a*b,unit:"",ex:`符号が同じかけ算の答えはプラスになります。\n答えは ${a*b} です。`};}if(m===1){const b=R(2,9),v=R(2,9);return{q:`(－${b*v}) ÷ (－${b})`,ans:v,unit:"",ex:`符号が同じわり算の答えはプラスになります。\n答えは ${v} です。`};}const a=R(2,9),b=R(2,9);return{q:`(＋${a}) × (－${b})`,ans:-a*b,unit:"",ex:`符号が違うかけ算の答えはマイナスになります。\n答えは －${a*b} です。`};}},
+ {topic:"一次方程式（ひき算型）",kind:"calc",gen(){const x=R(2,12),a=R(2,9),b=R(1,20);const c=a*x-b;return{q:`方程式 ${a}x － ${b} ＝ ${c} の解を求めなさい。`,ans:x,unit:"",ex:`${b} を移項して ${a}x ＝ ${c} ＋ ${b} ＝ ${a*x}。両辺を ${a} でわって x ＝ ${x} です。`};}}
+);
+GEN["4"].push(
+ {topic:"式の値",kind:"calc",gen(){const x=R(2,7),b=R(2,9);return{q:`x ＝ ${x} のとき、x² ＋ ${b}x の値を求めなさい。`,ans:x*x+b*x,unit:"",ex:`x に ${x} を代入します。\n${x}² ＋ ${b} × ${x} ＝ ${x*x} ＋ ${b*x} ＝ ${x*x+b*x}`};}},
+ {topic:"単項式の乗除",kind:"calc",gen(){if(Math.random()<0.5){const a=R(2,6);return{q:`(${a}x)² を計算したとき、x² の係数はいくつですか。`,ans:a*a,unit:"",ex:`(${a}x)² ＝ ${a*a}x² なので、係数は ${a*a} です。`};}const b=R(2,6),v=R(2,8);return{q:`${b*v}x²y ÷ ${b}xy を計算したとき、x の係数はいくつですか。`,ans:v,unit:"",ex:`${b*v}x²y ÷ ${b}xy ＝ ${v}x なので、係数は ${v} です。`};}}
+);
+GEN["3"].push(
+ {topic:"平方根の加減",kind:"calc",gen(){const c=pick([2,3,5,6,7]);const p=R(2,7),q2=R(1,6);if(Math.random()<0.4&&p>q2){return{q:`${p}√${c} － ${q2}√${c} を計算すると、n√${c} となります。n の値を求めなさい。`,ans:p-q2,unit:"",ex:`同じ √${c} どうしは係数を計算できます。\n${p} － ${q2} ＝ ${p-q2} なので n ＝ ${p-q2} です。`};}return{q:`${p}√${c} ＋ ${q2}√${c} を計算すると、n√${c} となります。n の値を求めなさい。`,ans:p+q2,unit:"",ex:`同じ √${c} どうしは係数を計算できます。\n${p} ＋ ${q2} ＝ ${p+q2} なので n ＝ ${p+q2} です。`};}},
+ {topic:"有理化",kind:"calc",gen(){const c=pick([2,3,5,6]);const k=R(2,6);return{q:`${k*c}/√${c} を有理化すると、n√${c} となります。n の値を求めなさい。`,ans:k,unit:"",ex:`分母と分子に √${c} をかけます。\n${k*c}√${c} ÷ ${c} ＝ ${k}√${c} なので n ＝ ${k} です。`};}},
+ {topic:"二次方程式（平方）",kind:"calc",gen(){const a=R(3,15);return{q:`方程式 x² ＝ ${a*a} の解のうち、正の数を求めなさい。`,ans:a,unit:"",ex:`x² ＝ ${a*a} の解は x ＝ ±${a} です。正の数は ${a} です。`};}}
+);
+
 const BLUE={
 "11":[
- {t:"calc",n:10,pool:["たし算","ひき算","たし算（文章）","ひき算（文章）","数の順番","いくつといくつ"],intro:"つぎの けいさんを しましょう。",skill:"計算技能",next:true},
+ {t:"calc",n:10,pool:["たし算","ひき算","たし算（くり上がり）","ひき算（くり下がり）","3つの数のたし算","たし算（文章）","ひき算（文章）","数の順番","いくつといくつ"],intro:"つぎの けいさんを しましょう。",skill:"計算技能",next:true},
  {t:"group",topic:"かずをかぞえよう",n:2},
  {t:"topic",topic:"形の数",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
  {t:"group",topic:"くだもの屋さん",n:2},
  {t:"topic",topic:"時計（何時）",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
  {t:"topic",topic:"数の大小",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"}],
 "10":[
- {t:"calc",n:10,pool:["たし算（2けた）","ひき算（2けた）","かけ算（九九）","たし算（文章）"],intro:"つぎの 計算を しましょう。",skill:"計算技能",next:true},
+ {t:"calc",n:10,pool:["たし算（2けた）","ひき算（2けた）","たし算（3けた）","ひき算（3けた）","かけ算（九九）","かけ算（何十）","3つの数の計算"],intro:"つぎの 計算を しましょう。",skill:"計算技能",next:true},
  {t:"topic",topic:"表とグラフ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
  {t:"group",topic:"ものさし",n:2},
  {t:"topic",topic:"時計（何分）",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
  {t:"group",topic:"お店で買い物",n:2},
  {t:"topic",topic:"かさの単位",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"}],
 "9":[
- {t:"calc",n:10,pool:["かけ算（2けた×1けた）","わり算","小数のたし算","わり算（文章）","大きな数"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
+ {t:"calc",n:10,pool:["たし算（2けた）","たし算（3けた）","ひき算（3けた）","3つの数の計算","かけ算（九九）","かけ算（2けた×1けた）","かけ算（3けた×2けた）","わり算","わり算（2けた÷1けた）","小数のたし算","小数のひき算","分数のたし算（同分母）","分数のひき算（同分母）"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
  {t:"topic",topic:"棒グラフ",n:2,intro:"次の問題に答えましょう。",skill:"整理技能"},
  {t:"group",topic:"はかり",n:2},
  {t:"topic",topic:"円と球",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"},
  {t:"group",topic:"まわりの長さ",n:2},
  {t:"topic",topic:"重さの単位",n:2,intro:"次の問題に答えましょう。",skill:"測定技能"}],
 "8":[
- {t:"calc",n:12,pool:["わり算（2けた÷1けた）","小数×整数","分数のたし算","がい数（四捨五入）"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
+ {t:"calc",n:12,pool:["たし算（大きな数）","ひき算（大きな数）","かけ算（3けた×1けた）","かけ算（3けた×2けた）","わり算（2けた÷1けた）","わり算（3けた÷1けた）","わり算（3けた÷2けた）","小数×整数","小数の計算（第2位）","分数のたし算","帯分数の計算"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
  {t:"topic",topic:"□の数",n:3,intro:"次の □ にあてはまる数を求めましょう。",skill:"計算技能"},
  {t:"group",topic:"かさ（大問）",n:2},
  {t:"group",topic:"時刻（大問）",n:2},
@@ -1720,7 +1784,7 @@ const BLUE={
  {t:"group",topic:"畑と道（大問）",n:3},
  {t:"group",topic:"数の並び（大問）",n:2}],
 "7":[
- {t:"calc",n:12,pool:["小数×小数","分数×整数","割合（百分率）"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
+ {t:"calc",n:12,pool:["小数×小数","小数の計算（第2位）","小数÷整数","分数×整数","分数のたし算（異分母）","分数のひき算（異分母）","帯分数・仮分数"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
  {t:"topic",topic:"単位換算（□）",n:3,intro:"次の □ にあてはまる数を求めましょう。",skill:""},
  {t:"group",topic:"重さ（大問）",n:2},
  {t:"group",topic:"切手（大問）",n:2},
@@ -1730,7 +1794,7 @@ const BLUE={
  {t:"group",topic:"水そう（大問）",n:2},
  {t:"group",topic:"八角形（大問）",n:2}],
 "6":[
- {t:"calc",n:8,pool:["分数×分数","分数÷分数","分数を小数に"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
+ {t:"calc",n:8,pool:["分数×分数","分数÷分数","分数のたし算（異分母）","分数のひき算（異分母）","小数÷小数","分数の3つの計算","逆数"],intro:"次の計算をしましょう。",skill:"計算技能",next:true},
  {t:"mix",n:2,pool:["最大公約数","最小公倍数","公倍数の個数","速さ（分速）","割合（文章）"],intro:"次の問題に答えましょう。",skill:""},
  {t:"mix",n:2,pool:["比","比（小数）"],intro:"次の比をもっとも簡単な整数の比にしましょう。",skill:""},
  {t:"topic",topic:"比例式",n:3,intro:"次の □ にあてはまる数を求めましょう。",skill:""},
@@ -1742,7 +1806,7 @@ const BLUE={
  {t:"group",topic:"複合図形の面積",n:2},
  {t:"group",topic:"玉入れ（表の推理）",n:2}],
 "5-1":[
- {t:"calc",n:12,pool:["正負の数","文字式の値","一次方程式"],intro:"次の計算をしなさい。",skill:""},
+ {t:"calc",n:12,pool:["正負の数","正負の数（乗除）","累乗","文字式の値","一次方程式","一次方程式（ひき算型）"],intro:"次の計算をしなさい。",skill:""},
  {t:"topic",topic:"最大公約数",n:2,intro:"次の（　）の中の数の最大公約数を求めなさい。",skill:""},
  {t:"topic",topic:"最小公倍数",n:2,intro:"次の（　）の中の数の最小公倍数を求めなさい。",skill:""},
  {t:"topic",topic:"比",n:2,intro:"次の比をもっとも簡単な整数の比にしなさい。",skill:""},
@@ -1760,9 +1824,9 @@ const BLUE={
  {t:"group",topic:"度数分布（大問）",n:2},
  {t:"group",topic:"警備員（大問）",n:2}],
 "4-1":[
- {t:"calc",n:14,pool:["多項式の計算","単項式の計算"],intro:"次の計算をしなさい。",skill:""},
+ {t:"calc",n:14,pool:["多項式の計算","単項式の計算","単項式の乗除","式の値"],intro:"次の計算をしなさい。",skill:""},
  {t:"topic",topic:"比",n:2,intro:"次の比をもっとも簡単な整数の比にしなさい。",skill:""},
- {t:"topic",topic:"多項式の計算",n:2,intro:"次の式を計算しなさい。",skill:""},
+ {t:"topic",topic:"多項式の計算",n:2,intro:"次の式",skill:""},
  {t:"topic",topic:"一次方程式",n:2,intro:"次の方程式を解きなさい。",skill:""},
  {t:"topic",topic:"連立方程式",n:2,intro:"次の連立方程式を解きなさい。",skill:""},
  {t:"mix",n:8,pool:["一次関数","確率","平行線と角","変化の割合"],intro:"次の問いに答えなさい。",skill:""}],
@@ -1777,7 +1841,7 @@ const BLUE={
  {t:"group",topic:"合同条件（大問）",n:2},
  {t:"group",topic:"平均（応用）",n:2}],
 "3-1":[
- {t:"calc",n:12,pool:["平方根","平方根の計算","展開","因数分解"],intro:"次の計算をしなさい。",skill:""},
+ {t:"calc",n:12,pool:["平方根","平方根の計算","平方根の加減","有理化","展開","因数分解","二次方程式（平方）"],intro:"次の計算をしなさい。",skill:""},
  {t:"topic",topic:"展開",n:2,intro:"次の式を展開して計算しなさい。",skill:""},
  {t:"topic",topic:"因数分解",n:2,intro:"次の式を因数分解しなさい。",skill:""},
  {t:"topic",topic:"二次方程式",n:4,intro:"次の方程式を解きなさい。",skill:""},
