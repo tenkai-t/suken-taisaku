@@ -23,6 +23,14 @@ h1{font-size:30px;margin:0;letter-spacing:.02em}
 .pill.sel{border-color:var(--accent2);background:#fef3d8}
 .qMeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:8px}
 .qText{font-size:22px;line-height:1.7;font-weight:700;white-space:pre-wrap;word-break:break-word}
+.qIntro{background:#f4f7fb;border:1.5px solid #c9d6ea;border-radius:12px;padding:12px 14px;font-size:16.5px;line-height:1.75;margin-bottom:12px;white-space:pre-wrap}
+.qIntro .skillTag{display:inline-block;background:#33506e;color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.qIntro .qFig{margin-top:8px}
+.qTable{border-collapse:collapse;margin:8px auto;font-size:15px;background:#fff}
+.qTable th,.qTable td{border:1.5px solid #333;padding:5px 12px;text-align:center}
+.qTable th{background:#eef2f8}
+.pIntro{background:#f7f7f7;border:1.5px solid #333;border-radius:4px;padding:10px 12px;font-size:14.5px;line-height:1.7;margin:14px 0 4px;page-break-inside:avoid}
+.pIntro .skillTag{display:inline-block;border:1.5px solid #333;border-radius:999px;font-size:11px;font-weight:700;padding:1px 9px;margin-left:8px}
 .qFig{text-align:center;margin-top:10px}
 .qFig svg{max-width:100%;height:auto;background:#fff}
 .pQ .qFig{margin-top:6px}
@@ -109,6 +117,7 @@ body.printing #printSheet{display:block!important;border:none!important;box-shad
 <div class="card hidden" id="qCard">
 <div class="qMeta"><span id="qLabel">問題</span><span id="timer" style="font-weight:800;color:var(--ng)"></span><span id="qCount"></span></div>
 <div class="progress hidden" id="testProgWrap"><div id="testProg"></div></div>
+<div class="qIntro hidden" id="qIntro"></div>
 <div class="qText" id="qText"></div>
 <div class="ansRow">
 <input id="ansInput" type="text" inputmode="decimal" placeholder="答えを入力（分数は 3/4 の形でもOK）" autocomplete="off">
@@ -391,6 +400,144 @@ GEN["6"].push(
  {topic:"資料の整理",gen(){const cls=["0〜10","10〜20","20〜30","30〜40","40〜50"];const ds=cls.map(()=>R(1,9));const mx=Math.max(...ds);const idx=ds.indexOf(mx);return{q:`テストの点数を度数分布表にまとめました。0点以上10点未満：${ds[0]}人、10点以上20点未満：${ds[1]}人、20点以上30点未満：${ds[2]}人、30点以上40点未満：${ds[3]}人、40点以上50点未満：${ds[4]}人。最も人数が多い階級の人数は何人ですか。`,ans:mx,unit:"人",ex:`各階級の人数を比べると、${cls[idx]}点の階級が最も多く、${mx}人 です。`};}},
  {topic:"縮図",gen(){const cm=pick([2,3,4,5,6,8]);const ans=cm*25000/100;return{q:`縮尺25000分の1の地図で、ある道のりが ${cm} cm でした。実際の道のりは何 m ですか。`,ans:ans,unit:"m",ex:`実際の長さは地図の長さの25000倍です。\n${cm} × 25000 ＝ ${cm*25000} cm ＝ ${ans} m`};}}
 );
+/* ===== 6級：過去問の大問形式（単問の追加＋大問セット） ===== */
+function lcm2(a,b){return a*b/gcd(a,b);}
+function tableFig(cols,rows){
+  let s='<table class="qTable"><tr><th></th>'+cols.map(c=>'<th>'+c+'</th>').join("")+'</tr>';
+  rows.forEach(r=>{s+='<tr><th>'+r[0]+'</th>'+r.slice(1).map(v=>'<td>'+v+'</td>').join("")+'</tr>';});
+  return s+'</table>';
+}
+function mixStr(v){
+  const w=Math.floor(v), rem=v-w;
+  if(rem<1e-9)return String(w);
+  const den=[2,3,4,5,6,8,10,12,15,20].find(d=>Math.abs(rem*d-Math.round(rem*d))<1e-9);
+  if(!den)return fmt(v);
+  const n=Math.round(rem*den);
+  return (w>0? w+"と":"")+fracStr(n,den);
+}
+GEN["6"].push(
+ {topic:"最大公約数",gen(){const pairs=[[40,48],[36,54],[24,60],[45,75],[28,42],[18,48],[56,84],[30,75]];const pr=pick(pairs);const g=gcd(pr[0],pr[1]);return{q:`${pr[0]} と ${pr[1]} の最大公約数を求めなさい。`,ans:g,unit:"",ex:`両方の約数で最も大きいのは ${g} です。`};}},
+ {topic:"最小公倍数",gen(){const triples=[[10,15,24],[6,8,12],[4,6,9],[5,10,15],[8,12,18],[3,6,8]];const t=pick(triples);const l=lcm2(lcm2(t[0],t[1]),t[2]);return{q:`${t[0]}、${t[1]}、${t[2]} の最小公倍数を求めなさい。`,ans:l,unit:"",ex:`3つの数の公倍数で最も小さいのは ${l} です。`};}},
+ {topic:"公倍数の個数",gen(){const pr=pick([[8,12],[6,8],[9,12],[10,15],[8,20],[12,18]]);const N=pick([100,100,120,150,200]);const l=lcm2(pr[0],pr[1]);const cnt=Math.floor(N/l);return{q:`1から ${N} までの整数のうち、${pr[0]} と ${pr[1]} の公倍数は何個ありますか。`,ans:cnt,unit:"個",ex:`${pr[0]} と ${pr[1]} の最小公倍数は ${l} です。\\n${N} ÷ ${l} ＝ ${cnt} あまりが出るので、公倍数は ${cnt} 個です。`};}},
+ {topic:"比（小数）",gen(){let a=R(2,9),b=R(2,9);if(gcd(a,b)!==1||a===b)return GEN["6"].find(x=>x.topic==="比（小数）").gen();const k=pick([0.4,0.6,0.8,1.2,1.5,2.5]);const A=dec(a*k),B=dec(b*k);const front=Math.random()<0.5;return{q:`比 ${fmt(A)} : ${fmt(B)} を、最も簡単な整数の比に直したとき、${front?"前":"後"}の項はいくつですか。`,ans:front?a:b,unit:"",ex:`両方を ${fmt(k)} でわると ${a} : ${b} になります。${front?"前":"後"}の項は ${front?a:b} です。`};}},
+ {topic:"□の数（10分の1）",gen(){const v=dec(R(1234,98765)/100);return{q:`${fmt(v)} を 1/10 にした数を求めなさい。`,ans:dec(v/10),unit:"",ex:`1/10 にすると小数点が左へ1つ動きます。\\n${fmt(v)} → ${fmt(dec(v/10))}`};}},
+ {topic:"分数を小数に",gen(){const d=pick([2,4,5,8,10,20,25,40,50]);const n=R(1,d*2-1);if(gcd(n,d)!==1)return GEN["6"].find(x=>x.topic==="分数を小数に").gen();return{q:`${fracStr(n,d)} を小数で表しなさい。`,ans:dec(n/d),unit:"",ex:`分子を分母でわります。\\n${fracStr(n,d)} ＝ ${n} ÷ ${d} ＝ ${fmt(dec(n/d))}`};}}
+);
+function svgCircleShade(r){
+  let s='<svg width="150" height="140" viewBox="0 0 150 140">';
+  s+='<circle cx="70" cy="66" r="54" fill="#cfd8e3" stroke="#333" stroke-width="2"/>';
+  s+='<line x1="70" y1="66" x2="124" y2="66" stroke="#333" stroke-width="1.6" stroke-dasharray="4 3"/>';
+  s+='<circle cx="70" cy="66" r="2.6" fill="#333"/>';
+  s+='<text x="97" y="58" font-size="12.5" text-anchor="middle" fill="#333">'+r+' cm</text></svg>';
+  return s;
+}
+function svgSemiShade(R){
+  let s='<svg width="230" height="140" viewBox="0 0 230 140">';
+  s+='<path d="M 15 118 A 100 100 0 0 1 215 118 Z" fill="#cfd8e3" stroke="#333" stroke-width="2"/>';
+  s+='<circle cx="115" cy="68" r="50" fill="#ffffff" stroke="#333" stroke-width="2"/>';
+  s+='<line x1="115" y1="18" x2="115" y2="118" stroke="#333" stroke-width="1.4" stroke-dasharray="4 3"/>';
+  s+='<text x="124" y="72" font-size="12.5" fill="#333">'+R+' cm</text></svg>';
+  return s;
+}
+function svgPolygon(n){
+  const cx=75,cy=75,r=58;let pts=[];
+  for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}
+  let s='<svg width="150" height="150" viewBox="0 0 150 150">';
+  s+='<circle cx="75" cy="75" r="58" fill="none" stroke="#999" stroke-width="1.2"/>';
+  pts.forEach(p=>{s+='<line x1="75" y1="75" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#bbb" stroke-width="1.2"/>';});
+  s+='<polygon points="'+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")+'" fill="#eef4fb" stroke="#333" stroke-width="2"/>';
+  s+='<line x1="75" y1="75" x2="'+pts[0][0].toFixed(1)+'" y2="'+pts[0][1].toFixed(1)+'" stroke="#d2691e" stroke-width="2.4"/>';
+  s+='<line x1="75" y1="75" x2="'+pts[1][0].toFixed(1)+'" y2="'+pts[1][1].toFixed(1)+'" stroke="#d2691e" stroke-width="2.4"/>';
+  s+='<circle cx="75" cy="75" r="3" fill="#333"/></svg>';
+  return s;
+}
+GEN["6"].push(
+ {topic:"玉入れ（表の推理）",gen(){
+   const names=shuffle(["たける","ゆうた","ひなた","あおい","いつき","こはる","そうた","みお"]).slice(0,5);
+   function solutions(N,S){const out=[];for(let r=0;r<=N;r++)for(let w=0;w<=N-r;w++){const b=N-r-w;if(10*r+5*w+b===S)out.push([r,w,b]);}return out;}
+   let people=null,asked=null;
+   for(let t=0;t<200&&!people;t++){
+     const cand=[];
+     for(let i=0;i<5;i++){const r=R(0,2),w=R(0,3),b=R(0,4);cand.push({name:names[i],r,w,b,N:r+w+b,S:10*r+5*w+b});}
+     const uniq=cand.filter(p=>solutions(p.N,p.S).length===1&&p.N>=2);
+     const blues=cand.map(p=>p.b); const maxB=Math.max(...blues);
+     if(cand.every(p=>solutions(p.N,p.S).length===1)&&uniq.length&&blues.filter(x=>x===maxB).length===1){people=cand;asked=pick(uniq);}
+   }
+   if(!people)return GEN["6"].find(x=>x.topic==="玉入れ（表の推理）").gen();
+   const maxB=Math.max(...people.map(p=>p.b));
+   const topPerson=people.find(p=>p.b===maxB);
+   return {group:true,skill:"整理技能",
+     intro:`${names.join("さん、")}さんの5人は玉入れゲームをしました。玉は赤、白、青の3色あり、赤は10点、白は5点、青は1点です。下の表は、5人が入れた玉の個数と点数です。このとき、次の問題に答えましょう。`,
+     fig:tableFig(names.map(n=>n),[["入れた玉の数（個）",...people.map(p=>p.N)],["点数（点）",...people.map(p=>p.S)]]),
+     subs:[
+       {q:`${asked.name}さんが入れた赤い玉は何個ですか。`,ans:asked.r,unit:"個",ex:`${asked.name}さんは全部で ${asked.N} 個入れて ${asked.S} 点でした。赤を r 個、白を w 個、青を b 個とすると、r＋w＋b＝${asked.N}、10r＋5w＋b＝${asked.S}。これを満たす組み合わせは赤 ${asked.r} 個、白 ${asked.w} 個、青 ${asked.b} 個だけです。`},
+       {q:`5人のうちで、青の玉をいちばん多く入れた人は、青の玉を何個入れましたか。`,ans:maxB,unit:"個",ex:`5人全員の赤・白・青の個数を表から求めると、青が最も多いのは ${topPerson.name}さんで ${maxB} 個です。`}
+     ]};
+ }},
+ {topic:"組み合わせ（メニュー）",gen(){
+   const a=pick([3,4,5]),b=pick([2,3,4]),c=pick([2,3]);
+   const curries=["チキン","豆","野菜","キーマ","シーフード"].slice(0,a);
+   const nans=["プレーン","チーズ","ガーリック","バター"].slice(0,b);
+   const drinks=["ラッシー","チャイ","ジュース"].slice(0,c);
+   const fixed=pick(curries);
+   return {group:true,skill:"整理技能",
+     intro:`下の表は、ある店のカレーセットのメニューです。カレーは ${a} 種類、ナンは ${b} 種類、飲み物は ${c} 種類あり、それぞれから1種類選びます。これについて、次の問題に答えましょう。`,
+     fig:(()=>{let t='<table class="qTable"><tr><th>カレー</th><th>ナン</th><th>飲み物</th></tr>';const mx=Math.max(curries.length,nans.length,drinks.length);for(let i=0;i<mx;i++){t+='<tr><td>'+(curries[i]||"")+'</td><td>'+(nans[i]||"")+'</td><td>'+(drinks[i]||"")+'</td></tr>';}return t+'</table>';})(),
+     subs:[
+       {q:`カレーは${fixed}を選んだとき、ナンと飲み物の組み合わせは何通りありますか。`,ans:b*c,unit:"通り",ex:`ナン ${b} 種類 × 飲み物 ${c} 種類 ＝ ${b*c} 通りです。`},
+       {q:`カレーとナンと飲み物の組み合わせは、全部で何通りありますか。`,ans:a*b*c,unit:"通り",ex:`カレー ${a} 種類 × ナン ${b} 種類 × 飲み物 ${c} 種類 ＝ ${a*b*c} 通りです。`}
+     ]};
+ }},
+ {topic:"平均（表と逆算）",gen(){
+   const name=pick(["まさき","はると","さくら","れん","ゆい"]);
+   let s1,s2,s3,sum;
+   do{s1=R(55,98);s2=R(55,98);s3=R(55,98);sum=s1+s2+s3;}while(sum%3!==0);
+   const avg=sum/3;
+   const T=pick([75,80,85]);
+   const need=4*T-sum;
+   if(need<20||need>100)return GEN["6"].find(x=>x.topic==="平均（表と逆算）").gen();
+   return {group:true,skill:"整理技能",
+     intro:`${name}さんは国語、理科、社会の3教科のテストを受けました。下の表は、${name}さんが受けたテストの点数をまとめたものです。これについて、次の問題に答えましょう。`,
+     fig:tableFig(["国語","理科","社会"],[["点数（点）",s1,s2,s3]]),
+     subs:[
+       {q:`3教科の点数の平均は何点ですか。`,ans:avg,unit:"点",ex:`合計は ${s1}＋${s2}＋${s3} ＝ ${sum} 点。\\n${sum} ÷ 3 ＝ ${avg} 点です。`},
+       {q:`${name}さんは算数のテストを受けます。4教科の点数の平均を ${T} 点にするためには、算数のテストで何点とればよいですか。`,ans:need,unit:"点",ex:`4教科の合計は ${T} × 4 ＝ ${4*T} 点必要です。\\n${4*T} － ${sum} ＝ ${need} 点とればよいことになります。`}
+     ]};
+ }},
+ {topic:"単位量（鉄の棒）",gen(){
+   const pats=[[2,1,2],[1,3,4],[3,1,5],[2,2,5],[1,1,2],[4,1,4],[2,3,10]];
+   const pt=pick(pats); const v=pt[0]+pt[1]/pt[2];
+   const d1=pick([3,6,7,8,9]); const w1=dec(v*d1/10);
+   const M=R(2,5); const fr=pick([[1,2],[1,4],[2,5],[3,10],[3,4]]); const L2=M+fr[0]/fr[1]; const w2=dec(v*L2);
+   const L3=pick([[3,4],[5,4],[7,10],[9,10],[7,5],[8,5]]); const w3=dec(v*(L3[0]/L3[1]));
+   return {group:true,skill:"測定技能",
+     intro:`1 m の重さが ${mixStr(v)} kg の鉄の棒があります。このとき、次の問題に答えましょう。`,
+     subs:[
+       {q:`鉄の棒 ${fracStr(d1,10)} m の重さは何 kg ですか。`,ans:w1,unit:"kg",ex:`1 m で ${fmt(v)} kg なので、${fracStr(d1,10)} m では ${fmt(v)} × ${fracStr(d1,10)} ＝ ${fmt(w1)} kg です。`},
+       {q:`鉄の棒 ${mixStr(L2)} m の重さは何 kg ですか。`,ans:w2,unit:"kg",ex:`${fmt(v)} × ${mixStr(L2)} ＝ ${fmt(w2)} kg です。`},
+       {q:`鉄の棒 ${mixStr(w3)} kg の長さは何 m ですか。`,ans:dec(L3[0]/L3[1]),unit:"m",ex:`重さ ÷ 1 m の重さ で長さが出ます。\\n${fmt(w3)} ÷ ${fmt(v)} ＝ ${fmt(dec(L3[0]/L3[1]))} m です。`}
+     ]};
+ }},
+ {topic:"複合図形の面積",gen(){
+   const r=pick([3,4,5,6,8,10]); const Rr=pick([4,6,8,10,12]);
+   return {group:true,skill:"測定技能",
+     intro:`下の図の色をぬった部分の面積は、それぞれ何 cm² ですか。円周率は3.14とします。`,
+     subs:[
+       {q:`円の面積を求めなさい。`,ans:dec(r*r*3.14),unit:"cm²",fig:svgCircleShade(r),ex:`円の面積 ＝ 半径 × 半径 × 3.14\\n${r} × ${r} × 3.14 ＝ ${fmt(dec(r*r*3.14))} cm²`},
+       {q:`半円（円を半分にしたもの）の中に円をかいた形の、色をぬった部分の面積を求めなさい。`,ans:dec(3.14*Rr*Rr/4),unit:"cm²",fig:svgSemiShade(Rr),ex:`半円の半径は ${Rr} cm で、面積は ${Rr} × ${Rr} × 3.14 ÷ 2 ＝ ${fmt(dec(Rr*Rr*3.14/2))} cm²。中の円の直径は ${Rr} cm（半径 ${Rr/2} cm）で、面積は ${fmt(dec((Rr/2)*(Rr/2)*3.14))} cm²。\\n色をぬった部分は ${fmt(dec(Rr*Rr*3.14/2))} － ${fmt(dec((Rr/2)*(Rr/2)*3.14))} ＝ ${fmt(dec(3.14*Rr*Rr/4))} cm² です。`}
+     ]};
+ }},
+ {topic:"正多角形の角",gen(){
+   const n=pick([5,6,8,9,10,12]);
+   return {group:true,skill:"測定技能",
+     intro:`右の図のように、円の中心のまわりを ${n} 等分して、正${["","","","","","五","六","","八","九","十","","十二"][n]}角形をかきました。これについて、次の問題に答えましょう。`,
+     fig:svgPolygon(n),
+     subs:[
+       {q:`中心のまわりの角を ${n} 等分した1つの角（オレンジの2辺がつくる角）の大きさは何度ですか。`,ans:360/n,unit:"°",ex:`中心のまわりは360°です。\\n360 ÷ ${n} ＝ ${360/n}°`},
+       {q:`正${["","","","","","五","六","","八","九","十","","十二"][n]}角形の1つの内角の大きさは何度ですか。`,ans:(n-2)*180/n,unit:"°",ex:`内角の和は 180 × (${n} － 2) ＝ ${(n-2)*180}°。\\n${(n-2)*180} ÷ ${n} ＝ ${(n-2)*180/n}° です。`}
+     ]};
+ }}
+);
 /* ========= UI ========= */
 const GRADES=[
  {id:"11",label:"11級",sub:"小学1年程度・算数"},
@@ -439,29 +586,73 @@ let examQueue=null;
 function buildQueue(grade,kind,count){
   let list=GEN[grade];
   if(kind){const f=list.filter(g=>(g.kind||"applied")===kind); if(f.length)list=f;}
-  const topics=shuffle(list);
-  const base=Math.floor(count/topics.length), rem=count%topics.length;
   const seen=new Set(); const out=[];
-  topics.forEach((g,ti)=>{
-    const quota=base+(ti<rem?1:0);
-    let made=0,guard=0;
-    while(made<quota&&guard<quota*150){guard++;const p=g.gen();const key=p.q+"|"+(p.fig||"");if(seen.has(key))continue;seen.add(key);p.topic=g.topic;out.push(p);made++;}
-    while(made<quota){const p=g.gen();p.topic=g.topic;out.push(p);made++;}
-  });
+  let gidSeq=0;
+  function expand(g,res){
+    if(!res)return null;
+    if(res.group){
+      const gid="grp"+(++gidSeq);
+      return res.subs.map((s,i)=>Object.assign({},s,{topic:g.topic,intro:res.intro,skill:res.skill||"",introFig:res.fig||"",subLabel:"（"+(i+1)+"）",gid:gid,groupFirst:i===0}));
+    }
+    const p=Object.assign({},res); p.topic=g.topic; return [p];
+  }
+  const usedGroups=new Set();
+  function tryAdd(g,force){
+    const res=g.gen();
+    if(res&&res.group&&usedGroups.has(g.topic))return false;
+    const items=expand(g,res);
+    if(!items||out.length+items.length>count)return false;
+    if(res&&res.group)usedGroups.add(g.topic);
+    const key=items.map(p=>(p.intro||"")+(p.introFig||"")+p.q+"|"+(p.fig||"")).join("§");
+    if(!force&&seen.has(key))return false;
+    seen.add(key);
+    items.forEach(p=>out.push(p));
+    return true;
+  }
+  /* 分野を順番に回して1単位ずつ追加（大問は小問のまとまりで1単位）。合計が count に一致するまで。
+     毎回いくつかの分野をお休みにして、試験ごとの顔ぶれが変わるようにする */
+  const dropN=Math.max(0,Math.min(list.length-8,R(2,5)));
+  const active=shuffle(list.slice()).slice(dropN);
+  let rounds=0;
+  while(out.length<count&&rounds<80){
+    rounds++;
+    const order=shuffle(active.slice());
+    for(const g of order){
+      if(out.length>=count)break;
+      let ok=false;
+      for(let t=0;t<40&&!ok;t++)ok=tryAdd(g,false);
+    }
+  }
+  let guard=0;
+  while(out.length<count&&guard++<800){
+    const g=pick(list);
+    if(tryAdd(g,true))continue;
+    const res=g.gen();
+    if(res&&!res.group){const p=Object.assign({},res);p.topic=g.topic;out.push(p);}
+  }
   return orderBalanced(out);
 }
 function orderBalanced(items){
+  /* 大問グループは小問をまとめたまま並べ替える */
+  const blocks=[]; let curBlock=null;
+  items.forEach(p=>{
+    if(p.gid&&curBlock&&curBlock.gid===p.gid){curBlock.items.push(p);}
+    else{curBlock={gid:p.gid||null,topic:p.topic,items:[p]};blocks.push(curBlock);}
+  });
   const byTopic={};
-  items.forEach(p=>{(byTopic[p.topic]=byTopic[p.topic]||[]).push(p);});
-  Object.values(byTopic).forEach(a=>shuffle(a));
-  const res=[]; let prev=null;
-  while(res.length<items.length){
+  blocks.forEach(b=>{(byTopic[b.topic]=byTopic[b.topic]||[]).push(b);});
+  Object.values(byTopic).forEach(a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}});
+  const res=[]; let prev=null,total=0;
+  while(total<items.length){
     let cands=Object.keys(byTopic).filter(t=>byTopic[t].length&&t!==prev);
     if(!cands.length)cands=Object.keys(byTopic).filter(t=>byTopic[t].length);
-    const maxLen=Math.max(...cands.map(t=>byTopic[t].length));
-    const ties=cands.filter(t=>byTopic[t].length===maxLen);
+    if(!cands.length)break;
+    const score=t=>byTopic[t].reduce((s,b)=>s+b.items.length,0);
+    const maxLen=Math.max(...cands.map(score));
+    const ties=cands.filter(t=>score(t)===maxLen);
     const t=pick(ties);
-    res.push(byTopic[t].pop()); prev=t;
+    const b=byTopic[t].pop();
+    b.items.forEach(p=>res.push(p)); total+=b.items.length; prev=t;
   }
   return res;
 }
@@ -503,7 +694,11 @@ function newProblem(){
   $("qCount").textContent=inTest?((examSecs?"本番形式 ":"テスト ")+(testIdx+1)+" / "+testTotal+"問"):"れんしゅう";
   $("testProgWrap").classList.toggle("hidden",!inTest);
   if(inTest)$("testProg").style.width=(testIdx/testTotal*100)+"%";
-  $("qText").innerHTML=fracHTML(cur.q)+(cur.fig?'<div class="qFig">'+cur.fig+'</div>':"");
+  if(cur.intro){
+    $("qIntro").classList.remove("hidden");
+    $("qIntro").innerHTML=fracHTML(cur.intro)+(cur.skill?'<span class="skillTag">'+esc(cur.skill)+'</span>':"")+(cur.introFig?'<div class="qFig">'+cur.introFig+'</div>':"");
+  } else { $("qIntro").classList.add("hidden"); $("qIntro").innerHTML=""; }
+  $("qText").innerHTML=(cur.subLabel?cur.subLabel+"　":"")+fracHTML(cur.q)+(cur.fig?'<div class="qFig">'+cur.fig+'</div>':"");
   $("ansUnit").textContent=cur.unit||"";
   $("ansInput").value="";$("ansInput").disabled=false;
   $("feedback").className="feedback";$("feedback").textContent="";
@@ -631,8 +826,11 @@ function makeExamPrint(){
     if(si>0)prob+='<div class="pageBreak"></div>';
     prob+='<div class="secHead">'+esc(gradeLabel)+' '+esc(d.sec.name)+'<small>問題数 '+d.sec.count+'問 ／ 検定時間 '+d.sec.time+'分 ／ 合格基準 全問題の'+d.sec.pass+'%程度</small></div>';
     d.problems.forEach((p,i)=>{
+      if(p.groupFirst&&p.intro){
+        prob+='<div class="pIntro">'+fracHTML(p.intro)+(p.skill?'<span class="skillTag">'+esc(p.skill)+'</span>':"")+(p.introFig?'<div class="qFig">'+p.introFig+'</div>':"")+'</div>';
+      }
       prob+='<div class="pProblem"><span class="pNum">問'+(i+1)+'</span><span class="pTopic">'+esc(p.topic)+'</span>';
-      prob+='<div class="pQ">'+fracHTML(p.q)+(p.fig?'<div class="qFig">'+p.fig+'</div>':"")+'</div>';
+      prob+='<div class="pQ">'+(p.subLabel?esc(p.subLabel)+"　":"")+fracHTML(p.q)+(p.fig?'<div class="qFig">'+p.fig+'</div>':"")+'</div>';
       prob+='<div class="pWork"></div></div>';
     });
   });
