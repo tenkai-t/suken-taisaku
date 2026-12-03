@@ -538,6 +538,185 @@ GEN["6"].push(
      ]};
  }}
 );
+/* ===== 11〜7級：大問セット ===== */
+function svgCount(kind,n,color){
+  let s='<svg width="'+(n*36+16)+'" height="52" viewBox="0 0 '+(n*36+16)+' 52">';
+  for(let i=0;i<n;i++){const x=26+i*36,y=26;
+    if(kind==="circle")s+='<circle cx="'+x+'" cy="'+y+'" r="15" fill="'+color+'" stroke="#333" stroke-width="1.8"/>';
+    else if(kind==="tri")s+='<polygon points="'+x+','+(y-16)+' '+(x-15)+','+(y+13)+' '+(x+15)+','+(y+13)+'" fill="'+color+'" stroke="#333" stroke-width="1.8"/>';
+    else s+='<rect x="'+(x-14)+'" y="'+(y-14)+'" width="28" height="28" fill="'+color+'" stroke="#333" stroke-width="1.8"/>';
+  }
+  return s+'</svg>';
+}
+function svgRuler(L){
+  let s='<svg width="320" height="86" viewBox="0 0 320 86">';
+  s+='<rect x="20" y="14" width="'+(L*20-16)+'" height="13" rx="6" fill="#f4a259" stroke="#333" stroke-width="1.6"/>';
+  s+='<polygon points="'+(20+L*20-16)+',14 '+(20+L*20)+',20.5 '+(20+L*20-16)+',27" fill="#ffe3a3" stroke="#333" stroke-width="1.6"/>';
+  s+='<rect x="20" y="44" width="280" height="30" fill="#eef4fb" stroke="#333" stroke-width="1.8"/>';
+  for(let i=0;i<=14;i++){const x=20+i*20;s+='<line x1="'+x+'" y1="44" x2="'+x+'" y2="'+(i%1===0?56:52)+'" stroke="#333" stroke-width="1.4"/><text x="'+x+'" y="70" font-size="10.5" text-anchor="middle" fill="#333">'+i+'</text>';}
+  return s+'</svg>';
+}
+function svgScale(v){
+  let s='<svg width="170" height="150" viewBox="0 0 170 150">';
+  s+='<circle cx="85" cy="82" r="58" fill="#ffffff" stroke="#333" stroke-width="2"/>';
+  for(let g=0;g<=1000;g+=100){
+    const a=(-210+g/1000*240)*Math.PI/180;
+    const x1=85+Math.sin(a)*48,y1=82-Math.cos(a)*48,x2=85+Math.sin(a)*56,y2=82-Math.cos(a)*56;
+    s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#333" stroke-width="'+(g%200===0?2:1.2)+'"/>';
+    if(g%200===0){const tx=85+Math.sin(a)*38,ty=82-Math.cos(a)*38;s+='<text x="'+tx.toFixed(1)+'" y="'+(ty+4).toFixed(1)+'" font-size="10.5" text-anchor="middle" fill="#333">'+g+'</text>';}
+  }
+  const a=(-210+v/1000*240)*Math.PI/180;
+  s+='<line x1="85" y1="82" x2="'+(85+Math.sin(a)*46).toFixed(1)+'" y2="'+(82-Math.cos(a)*46).toFixed(1)+'" stroke="#d2691e" stroke-width="3"/>';
+  s+='<circle cx="85" cy="82" r="4" fill="#333"/><text x="85" y="146" font-size="11.5" text-anchor="middle" fill="#333">（g）</text></svg>';
+  return s;
+}
+function svgRectDim(w,h,unit){
+  const sc=Math.min(200/w,120/h); const W=Math.round(w*sc),H=Math.round(h*sc);
+  let s='<svg width="'+(W+56)+'" height="'+(H+44)+'" viewBox="0 0 '+(W+56)+' '+(H+44)+'">';
+  s+='<rect x="8" y="8" width="'+W+'" height="'+H+'" fill="#eef4fb" stroke="#333" stroke-width="2"/>';
+  s+='<text x="'+(8+W/2)+'" y="'+(H+30)+'" font-size="12.5" text-anchor="middle" fill="#333">'+w+' '+unit+'</text>';
+  s+='<text x="'+(W+16)+'" y="'+(8+H/2+4)+'" font-size="12.5" fill="#333">'+h+' '+unit+'</text></svg>';
+  return s;
+}
+function svgLShape(W,H,w2,h2){
+  const sc=Math.min(190/W,120/H); const wpx=W*sc,hpx=H*sc,nw=w2*sc,nh=h2*sc;
+  const x0=10,y0=8;
+  const pts=[[x0,y0],[x0+wpx-nw,y0],[x0+wpx-nw,y0+nh],[x0+wpx,y0+nh],[x0+wpx,y0+hpx],[x0,y0+hpx]];
+  let s='<svg width="'+(wpx+70)+'" height="'+(hpx+46)+'" viewBox="0 0 '+(wpx+70)+' '+(hpx+46)+'">';
+  s+='<polygon points="'+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")+'" fill="#eef4fb" stroke="#333" stroke-width="2"/>';
+  s+='<text x="'+(x0+wpx/2)+'" y="'+(y0+hpx+28)+'" font-size="12.5" text-anchor="middle" fill="#333">'+W+' cm</text>';
+  s+='<text x="'+(x0+wpx+8)+'" y="'+(y0+hpx/2)+'" font-size="12.5" fill="#333">'+H+' cm</text>';
+  s+='<text x="'+(x0+wpx-nw/2)+'" y="'+(y0+nh+15)+'" font-size="11.5" text-anchor="middle" fill="#333">'+w2+' cm</text>';
+  s+='<text x="'+(x0+wpx-nw-5)+'" y="'+(y0+nh/2+4)+'" font-size="11.5" text-anchor="end" fill="#333">'+h2+' cm</text></svg>';
+  return s;
+}
+function svgBox3d(a,b,c){
+  let s='<svg width="220" height="150" viewBox="0 0 220 150">';
+  s+='<polygon points="40,52 150,52 178,26 68,26" fill="#dcebfb" stroke="#333" stroke-width="1.8"/>';
+  s+='<polygon points="150,52 178,26 178,96 150,122" fill="#c9dcf2" stroke="#333" stroke-width="1.8"/>';
+  s+='<rect x="40" y="52" width="110" height="70" fill="#eef4fb" stroke="#333" stroke-width="2"/>';
+  s+='<text x="95" y="140" font-size="12.5" text-anchor="middle" fill="#333">横 '+a+' cm</text>';
+  s+='<text x="186" y="76" font-size="12.5" fill="#333">'+b+' cm</text>';
+  s+='<text x="14" y="92" font-size="12.5" fill="#333">'+c+'</text>';
+  s+='<text x="14" y="106" font-size="11" fill="#333">cm</text></svg>';
+  return s;
+}
+GEN["11"].push(
+ {topic:"かずをかぞえよう",gen(){
+   const a=R(3,9); let b=R(3,9); if(b===a)b=a+1;
+   return {group:true,skill:"整理技能",
+     intro:"下の絵を見て、次の問題に答えましょう。",
+     fig:svgCount("circle",a,"#cfe8cf")+svgCount("tri",b,"#ffe3a3"),
+     subs:[
+       {q:"まる（●）の形は何個ありますか。",ans:a,unit:"個",ex:`まるの形を1つずつ数えると ${a} 個あります。`},
+       {q:"さんかく（▲）の形は何個ありますか。",ans:b,unit:"個",ex:`さんかくの形を1つずつ数えると ${b} 個あります。`},
+       {q:"まる（●）とさんかく（▲）は、合わせて何個ありますか。",ans:a+b,unit:"個",ex:`${a} ＋ ${b} ＝ ${a+b} 個です。`}
+     ]};
+ }},
+ {topic:"くだもの屋さん",gen(){
+   const A=R(6,15),B=R(5,14),C=R(2,A-2);
+   const more=A>B?["りんご",A-B]:["みかん",B-A];
+   return {group:true,skill:"計算技能",
+     intro:`くだもの屋さんに、りんごが ${A} 個、みかんが ${B} 個あります。このとき、次の問題に答えましょう。`,
+     subs:[
+       {q:"りんごとみかんは、合わせて何個ありますか。",ans:A+B,unit:"個",ex:`${A} ＋ ${B} ＝ ${A+B} 個です。`},
+       {q:`りんごを ${C} 個買いました。りんごは残り何個になりましたか。`,ans:A-C,unit:"個",ex:`${A} － ${C} ＝ ${A-C} 個です。`},
+       {q:`${more[0]}は、もう一方より何個多いですか。`,ans:more[1],unit:"個",ex:`数の大きい方から小さい方をひくと ${more[1]} 個です。`}
+     ]};
+ }}
+);
+GEN["10"].push(
+ {topic:"ものさし",gen(){
+   const L1=pick([6,7,8,9,10,11,12]); let L2=pick([3,4,5,6,7,8]); if(L2>=L1)L2=L1-2;
+   return {group:true,skill:"測定技能",
+     intro:"下の図のえんぴつの長さについて、次の問題に答えましょう。",
+     fig:svgRuler(L1),
+     subs:[
+       {q:"えんぴつの長さは何 cm ですか。",ans:L1,unit:"cm",ex:`0の目もりから先まで数えると ${L1} cm です。`},
+       {q:`もう1本のえんぴつは ${L2} cm でした。2本の長さのちがいは何 cm ですか。`,ans:L1-L2,unit:"cm",ex:`${L1} － ${L2} ＝ ${L1-L2} cm です。`}
+     ]};
+ }},
+ {topic:"お店で買い物",gen(){
+   const items=[["クッキー",pick([120,150,180,240])],["ジュース",pick([110,130,160,190])],["プリン",pick([140,170,210,260])]];
+   const n1=pick([2,3,4,5]), n2=pick([2,3]);
+   const cost2=items[1][1]*n2; if(cost2>=1000)return GEN["10"].find(x=>x.topic==="お店で買い物").gen();
+   return {group:true,skill:"計算技能",
+     intro:"下の表は、お店の品物と値段です。これについて、次の問題に答えましょう。",
+     fig:tableFig(items.map(x=>x[0]),[["値段（円）",...items.map(x=>x[1])]]),
+     subs:[
+       {q:`${items[0][0]}を ${n1} 個買うと、代金は何円ですか。`,ans:items[0][1]*n1,unit:"円",ex:`${items[0][1]} × ${n1} ＝ ${items[0][1]*n1} 円です。`},
+       {q:`${items[1][0]}を ${n2} 本買って1000円を出すと、おつりは何円ですか。`,ans:1000-cost2,unit:"円",ex:`代金は ${items[1][1]} × ${n2} ＝ ${cost2} 円。\\n1000 － ${cost2} ＝ ${1000-cost2} 円です。`}
+     ]};
+ }}
+);
+GEN["9"].push(
+ {topic:"はかり",gen(){
+   const v=pick([150,250,350,450,550,650,750,850]); const add=pick([100,150,200,300]);
+   return {group:true,skill:"測定技能",
+     intro:"下の図は、ある品物をはかりにのせたところです。これについて、次の問題に答えましょう。",
+     fig:svgScale(v),
+     subs:[
+       {q:"品物の重さは何 g ですか。",ans:v,unit:"g",ex:`はりの指す目もりを読むと ${v} g です。`},
+       {q:`この品物に ${add} g の品物をのせると、全部で何 g になりますか。`,ans:v+add,unit:"g",ex:`${v} ＋ ${add} ＝ ${v+add} g です。`}
+     ]};
+ }},
+ {topic:"まわりの長さ",gen(){
+   const w=R(6,15),h=R(4,10); const t=R(3,9),y=R(4,12); const M=2*(t+y);
+   return {group:true,skill:"測定技能",
+     intro:"下の図の長方形について、次の問題に答えましょう。",
+     fig:svgRectDim(w,h,"cm"),
+     subs:[
+       {q:"この長方形のまわりの長さは何 cm ですか。",ans:2*(w+h),unit:"cm",ex:`まわりの長さ ＝（横＋たて）× 2\\n（${w} ＋ ${h}）× 2 ＝ ${2*(w+h)} cm です。`},
+       {q:`まわりの長さが ${M} cm の長方形で、たてが ${t} cm のとき、横は何 cm ですか。`,ans:y,unit:"cm",ex:`横＋たて ＝ ${M} ÷ 2 ＝ ${M/2} cm。\\n横 ＝ ${M/2} － ${t} ＝ ${y} cm です。`}
+     ]};
+ }}
+);
+GEN["8"].push(
+ {topic:"面積（大問）",gen(){
+   const w=R(5,12),h=R(3,9);
+   const W=pick([10,12,14]),H=pick([6,8]),w2=pick([3,4,5]),h2=pick([2,3]);
+   const area=W*H-w2*h2;
+   return {group:true,skill:"測定技能",
+     intro:"下の図の面積について、次の問題に答えましょう。",
+     subs:[
+       {q:"長方形の面積は何 cm² ですか。",ans:w*h,unit:"cm²",fig:svgRectDim(w,h,"cm"),ex:`長方形の面積 ＝ 横 × たて\\n${w} × ${h} ＝ ${w*h} cm² です。`},
+       {q:"色をぬった形（L字の形）の面積は何 cm² ですか。",ans:area,unit:"cm²",fig:svgLShape(W,H,w2,h2),ex:`全体（${W} × ${H} ＝ ${W*H}）から、へこんだ部分（${w2} × ${h2} ＝ ${w2*h2}）をひきます。\\n${W*H} － ${w2*h2} ＝ ${area} cm² です。`}
+     ]};
+ }},
+ {topic:"ともなって変わる量",gen(){
+   const a=pick([3,4,5,6]); const x2=pick([8,9,10,12]);
+   return {group:true,skill:"整理技能",
+     intro:"ある箱にボールを入れると、ボールの数と全体の重さが下の表のように変わります。これについて、次の問題に答えましょう。",
+     fig:tableFig(["1個","2個","3個","4個"],[["重さ（g）",a*10,a*20,a*30,a*40]]),
+     subs:[
+       {q:"ボール5個のときの重さは何 g ですか。",ans:a*50,unit:"g",ex:`ボール1個で ${a*10} g ずつ増えます。\\n${a*10} × 5 ＝ ${a*50} g です。`},
+       {q:`ボール ${x2} 個のときの重さは何 g ですか。`,ans:a*10*x2,unit:"g",ex:`${a*10} × ${x2} ＝ ${a*10*x2} g です。`}
+     ]};
+ }}
+);
+GEN["7"].push(
+ {topic:"割引（割合）",gen(){
+   const P=pick([800,1000,1200,1500,2000,2400,3000]); const Wd=pick([1,2,3,4]);
+   const disc=P*Wd/10;
+   return {group:true,skill:"整理技能",
+     intro:`定価 ${P} 円の品物が、${Wd} 割引で売られています。これについて、次の問題に答えましょう。`,
+     subs:[
+       {q:"値引きされる金額は何円ですか。",ans:disc,unit:"円",ex:`${Wd} 割は全体の ${Wd}/10 です。\\n${P} × ${Wd}/10 ＝ ${disc} 円です。`},
+       {q:"買うときに払う金額は何円ですか。",ans:P-disc,unit:"円",ex:`${P} － ${disc} ＝ ${P-disc} 円です。`}
+     ]};
+ }},
+ {topic:"体積（大問）",gen(){
+   const a=R(4,12),b=R(3,9),c=R(3,8);
+   const dims=pick([[20,25,40],[30,20,50],[25,20,40],[40,25,20],[50,20,30]]);
+   const vol2=dims[0]*dims[1]*dims[2]/1000;
+   return {group:true,skill:"測定技能",
+     intro:"下の図の直方体について、次の問題に答えましょう。",
+     subs:[
+       {q:"この直方体の体積は何 cm³ ですか。",ans:a*b*c,unit:"cm³",fig:svgBox3d(a,b,c),ex:`直方体の体積 ＝ 横 × 奥行き × 高さ\\n${a} × ${b} × ${c} ＝ ${a*b*c} cm³ です。`},
+       {q:`横 ${dims[0]} cm、奥行き ${dims[1]} cm、高さ ${dims[2]} cm の容器の体積は何 L ですか。（1000 cm³ ＝ 1 L）`,ans:vol2,unit:"L",ex:`体積は ${dims[0]} × ${dims[1]} × ${dims[2]} ＝ ${dims[0]*dims[1]*dims[2]} cm³。\\n1000 cm³ ＝ 1 L なので ${vol2} L です。`}
+     ]};
+ }}
+);
 /* ========= UI ========= */
 const GRADES=[
  {id:"11",label:"11級",sub:"小学1年程度・算数"},
