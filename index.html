@@ -65,55 +65,9 @@ button.gold{background:var(--accent);color:#fff;border:none;border-bottom:4px so
 .resultBig{font-size:26px;font-weight:800;text-align:center;line-height:1.6}
 .note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
 .hidden{display:none!important}
-/* ===== 印刷用プリント ===== */
-#printSheet{background:#fff;color:#000;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px;box-shadow:0 2px 10px rgba(30,50,90,.05)}
-#printSheet .sheetHead{border-bottom:3px double #000;padding-bottom:8px;margin-bottom:6px}
-#printSheet .sheetTitle{font-size:22px;font-weight:800}
-#printSheet .sheetMeta{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:8px}
-#printSheet .blank{display:inline-block;border-bottom:1px solid #000;min-width:150px}
-#printSheet .blankS{display:inline-block;border-bottom:1px solid #000;min-width:70px}
-.rectoStart{break-before:recto;page-break-before:right}
-.pDaimon{margin-top:22px}
-.pDaiHead{display:flex;gap:12px;align-items:flex-start;page-break-inside:avoid}
-.secHead,.sheetHead{page-break-inside:avoid}
-.pDaiNum{border:2px solid #000;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
-.pDaiIntro{font-size:15.5px;line-height:1.85;flex:1;white-space:pre-wrap}
-.pSkill{float:right;font-size:13.5px;margin-left:10px}
-.pSub{margin:14px 0 0 48px;page-break-inside:avoid}
-.pSubNum{font-weight:700;font-size:15.5px;margin-right:8px}
-.pSubQ{font-size:15.5px;line-height:1.85;white-space:pre-wrap}
-.pSub .pWork{height:42px;border:1px dashed #bbb;margin-top:8px}
-.pSub .qFig{margin-top:6px}
-.pProblem{border-bottom:1px solid #bbb;padding:10px 2px 12px;page-break-inside:avoid}
-.pProblem .pNum{font-weight:800;font-size:16px}
-.pProblem .pTopic{color:#555;font-size:12px;margin-left:6px}
-.pProblem .pQ{font-size:16px;line-height:1.8;margin-top:4px;white-space:pre-wrap}
-.pProblem .pWork{height:34px;border:1px dashed #ccc;margin-top:6px}
-.pProblem .pAns{margin-top:6px;font-size:15px;text-align:right}
-.pProblem .pAnsLine{display:inline-block;border-bottom:1.5px solid #000;min-width:130px;margin:0 4px}
-.pAnswer{font-size:14px;line-height:1.8;padding:7px 2px;border-bottom:1px solid #ccc;page-break-inside:avoid;white-space:pre-wrap}
-.pageBreak{page-break-before:always}
-.secHead{font-size:18px;font-weight:800;border:2px solid #000;padding:8px 10px;margin:14px 0 4px}
-.secHead small{display:block;font-size:13px;font-weight:400;margin-top:2px}
-.ansSheet{width:100%;border-collapse:collapse;margin-top:8px}
-.ansSheet td{border:1.5px solid #000;padding:6px;font-size:13.5px;width:50%;height:32px}
-/* ===== 解答・解説の compact 配置と空白ページ ===== */
-.blankPage{break-before:page;break-after:page;height:1px}
-.ansCols{column-count:2;column-gap:18px}
-.ansCols .pAnswer{font-size:11.5px;line-height:1.5;padding:4px 2px}
-.ansSheet .aNum{font-weight:800;margin-right:8px}
-.ansSheet .aLine{display:inline-block;border-bottom:1.5px solid #000;min-width:62%}
-body.printing{background:#fff}
-body.printing .wrap{max-width:none;padding:0}
-body.printing header,body.printing .card{display:none!important}
-body.printing #printSheet{display:block!important;border:none!important;box-shadow:none!important;margin:0!important;padding:0!important}
-@media print{
-  body{background:#fff}
-  .wrap{max-width:none;padding:0}
-  header,.card{display:none!important}
-  #printSheet{display:block!important;border:none!important;box-shadow:none!important;margin:0!important;padding:0!important}
-  @page{margin:14mm}
-}
+.print-link{display:inline-block;margin-top:7px;padding:12px 16px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800;text-decoration:none}
+.print-link:hover{background:#103570}
+.print-link:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -155,16 +109,9 @@ body.printing #printSheet{display:block!important;border:none!important;box-shad
 </div>
 
 <div class="card">
-<h2><span class="secNo">§3</span>印刷用プリント（紙で解く）</h2>
-<div class="sub" style="text-align:left;margin:0 0 10px">選んだ級の本番形式で、紙のプリントも作れます。解答・解説は問題のあとの別ページに入ります。</div>
-<div class="modeRow">
-<button class="pill sel" id="pAnsToggle">解答・解説つき（別ページ）</button>
-</div>
-<div class="ansRow">
-<button class="main" id="btnMakeExamPrint">本番形式プリントを作る</button>
-<button class="gold hidden" id="btnDoPrint">印刷する</button>
-</div>
-<div class="note" id="examPrintInfo"></div>
+<h2><span class="secNo">§3</span>模擬試験プリント</h2>
+<p class="note">算数・数学の全13級に対応。問題用紙、解答用紙、解答・解説を別々にA4で印刷できます。</p>
+<a class="print-link" id="mockLink" href="mock/?grade=6">模擬試験ジェネレーターを開く</a>
 </div>
 
 <div class="card hidden" id="resultCard">
@@ -176,7 +123,6 @@ body.printing #printSheet{display:block!important;border:none!important;box-shad
 </div>
 </div>
 
-<div id="printSheet" class="hidden"></div>
 </div>
 
 <script>
@@ -1680,7 +1626,7 @@ function renderGrades(){
     $("gradeGrid").appendChild(b);
   });
   const ei=$("examInfo"); if(ei)ei.textContent=examInfoText(curGrade);
-  const ep=$("examPrintInfo"); if(ep)ep.textContent="本番形式プリント："+examInfoText(curGrade)+"。答えは別ページの解答用紙に書く形式です。";
+  $("mockLink").href="mock/?grade="+encodeURIComponent(curGrade);
 }
 function genProblem(gId,kind){
   const grade=gId||curGrade;
@@ -2127,8 +2073,6 @@ $("btnStartExam").onclick=startExam;
 $("btnRetry").onclick=()=>{if(examPendingNext){examPendingNext=false;examSecIdx++;startExamSection();}else{startExam();}};
 $("btnBackPractice").onclick=()=>{examSecs=null;examPendingNext=false;stopTimer();inTest=false;$("resultCard").classList.add("hidden");$("qCard").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});};
 $("ansInput").addEventListener("keydown",e=>{if(e.key==="Enter"){if(inTest&&answered)$("btnNext").click();else check();}});
-/* ========= 印刷用プリント ========= */
-let printCount=10, printWithAns=true, printProblems=[];
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function fracHTML(s){
   let h=esc(s);
@@ -2139,110 +2083,6 @@ function fracHTML(s){
   h=h.replace(/(\d+)\s*\/\s*(\d+)/g,(m,t,b)=>F(t,b));
   return h;
 }
-$("pAnsToggle").onclick=()=>{printWithAns=!printWithAns;$("pAnsToggle").classList.toggle("sel",printWithAns);$("pAnsToggle").textContent=printWithAns?"解答・解説つき（別ページ）":"解答・解説なし";};
-function genUnique(count,kind){
-  const seen=new Set(); const out=[]; let guard=0;
-  while(out.length<count&&guard<count*80){guard++; const p=genProblem(curGrade,kind); if(seen.has(p.q))continue; seen.add(p.q); out.push(p);}
-  return out;
-}
-function measurePages(htmlStr){
-  let m=document.getElementById("measureSheet");
-  if(!m){ m=document.createElement("div"); m.id="measureSheet"; m.style.cssText="position:absolute;left:-10000px;top:0;width:182mm;visibility:hidden;background:#fff;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif"; document.body.appendChild(m); }
-  m.innerHTML=htmlStr;
-  const usable=1015; /* A4縦の印字領域 269mm ≒ 1017px から余裕を引いた値 */
-  const units=[];
-  for(const el of m.children){
-    if(el.classList.contains("pDaimon")){
-      const dmt=parseFloat(getComputedStyle(el).marginTop||0);
-      let first=true;
-      for(const c of el.children){ if(first){c.dataset.extraMt=dmt; first=false;} units.push(c); }
-    }
-    else units.push(el);
-  }
-  let pages=1, cur=0;
-  for(const el of units){
-    if(el.classList.contains("pageBreak")){ pages++; cur=0; continue; }
-    const cs=getComputedStyle(el);
-    const mt=parseFloat(cs.marginTop||0)+parseFloat(el.dataset.extraMt||0), mb=parseFloat(cs.marginBottom||0);
-    const hgt=el.offsetHeight+mb+(cur>0?mt:0);
-    if(cur>0&&cur+hgt>usable){ pages++; cur=el.offsetHeight+mb; }
-    else cur+=hgt;
-  }
-  return pages;
-}
-function makeExamPrint(){
-  const secs=examSections(curGrade);
-  const gradeLabel=(GRADES.find(g=>g.id===curGrade)||{}).label||curGrade+"級";
-  const data=secs.map(sec=>({sec:sec,problems:buildExam(curGrade,sec.kind)}));
-  /* 問題（これまで通りのレイアウト） */
-  let prob='';
-  prob+='<div class="sheetHead"><div class="sheetTitle">数検対策 '+esc(gradeLabel)+' 本番形式プリント</div>';
-  prob+='<div class="sheetMeta"><span>名前：<span class="blank"></span></span><span>日付：<span class="blankS"></span></span></div>';
-  prob+='<div style="font-size:13px;margin-top:4px">答えは最後の「解答用紙」に書きなさい。計算は問題用紙の余白を使ってかまいません。</div>';
-  prob+='<div style="font-size:11px;color:#555;margin-top:2px">※ 問題数・検定時間・合格基準は実際の検定の形式に合わせています。問題は出題範囲と形式を参考に自動生成したオリジナル問題です。</div></div>';
-  data.forEach((d,si)=>{
-    if(si>0)prob+='<div class="pageBreak"></div>';
-    prob+='<div class="secHead">'+esc(gradeLabel)+' '+esc(d.sec.name)+'<small>問題数 '+d.sec.count+'問 ／ 検定時間 '+d.sec.time+'分 ／ 合格基準 全問題の'+d.sec.pass+'%程度</small></div>';
-    /* 本番の冊子風：大問（四角囲みの番号＋導入文＋技能ラベル）の中に小問（全体の連番） */
-    let boxOpen=false;
-    const closeBox=()=>{ if(boxOpen){prob+='</div>';boxOpen=false;} };
-    d.problems.forEach((p,i)=>{
-      if(p.daiFirst){
-        closeBox();
-        prob+='<div class="pDaimon"><div class="pDaiHead"><span class="pDaiNum">'+p.daiNo+'</span><div class="pDaiIntro">'+fracHTML(p.intro||"次の問題に答えましょう。")+(p.skill?'<span class="pSkill">（'+esc(p.skill)+'）</span>':"")+(p.introFig?'<div class="qFig">'+p.introFig+'</div>':"")+'</div></div>';
-        boxOpen=true;
-      }
-      prob+='<div class="pSub"><span class="pSubNum">（'+(i+1)+'）</span><span class="pSubQ">'+fracHTML(p.q)+'</span>'+(p.fig?'<div class="qFig">'+p.fig+'</div>':"")+'<div class="pWork"></div></div>';
-    });
-    closeBox();
-  });
-  /* 解答用紙 */
-  let sheet='';
-  sheet+='<div class="sheetHead"><div class="sheetTitle">解答用紙（'+esc(gradeLabel)+'）</div>';
-  sheet+='<div class="sheetMeta"><span>名前：<span class="blank"></span></span><span>得点：<span class="blankS"></span></span></div></div>';
-  data.forEach(d=>{
-    if(data.length>1)sheet+='<div class="secHead">'+esc(d.sec.name)+'</div>';
-    sheet+='<table class="ansSheet">';
-    for(let i=0;i<d.problems.length;i+=2){
-      sheet+='<tr>';
-      for(let j=i;j<Math.min(i+2,d.problems.length);j++){
-        const p=d.problems[j];
-        sheet+='<td><span class="aNum">'+(j+1)+'</span><span class="aLine"></span> '+esc(p.unit||"")+'</td>';
-      }
-      for(let j=d.problems.length;j<i+2;j++)sheet+='<td></td>';
-      sheet+='</tr>';
-    }
-    sheet+='</table>';
-  });
-  /* 解答・解説 */
-  let ans='';
-  if(printWithAns){
-    ans+='<div class="sheetHead"><div class="sheetTitle">解答・解説（'+esc(gradeLabel)+'／先生・保護者用）</div></div>';
-    data.forEach(d=>{
-      if(data.length>1)ans+='<div class="secHead">'+esc(d.sec.name)+'</div>';
-      ans+='<div class="ansCols">';
-      d.problems.forEach((p,i)=>{
-        ans+='<div class="pAnswer"><b>問'+(i+1)+'（'+esc(p.topic)+'）答え：'+esc(p.ansDisp||fmtAns(p.ans))+(p.unit?" "+esc(p.unit):"")+'</b>\n'+fracHTML(p.ex)+'</div>';
-      });
-      ans+='</div>';
-    });
-  }
-  /* 両面印刷で各パートが新しい用紙から始まるよう、問題ページ数の偶奇で空白ページを差し込む */
-  const nProb=measurePages(prob);
-  const odd=nProb%2===1;
-  const BLANK='<div class="blankPage"></div>';
-  const BR='<div class="pageBreak"></div>';
-  let h=prob;
-  if(odd)h+=BLANK+sheet; else h+=BR+sheet;
-  if(printWithAns){ if(odd)h+=BR+ans; else h+=BLANK+ans; }
-  $("printSheet").innerHTML=h;
-  $("printSheet").classList.remove("hidden");
-  $("btnDoPrint").classList.remove("hidden");
-  $("printSheet").scrollIntoView({behavior:"smooth",block:"start"});
-}
-$("btnMakeExamPrint").onclick=makeExamPrint;
-$("btnDoPrint").onclick=()=>{document.body.classList.add("printing");setTimeout(()=>window.print(),30);};
-window.addEventListener("afterprint",()=>document.body.classList.remove("printing"));
 
 renderGrades();
 </script>

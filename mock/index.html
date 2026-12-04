@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="級を選ぶだけで算数検定・数学検定のオリジナル模擬試験を作成。問題用紙、解答用紙と解説をA4で印刷できます。">
+<title>数検 模擬試験ジェネレーター</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="./engine.js" defer></script>
+<script src="./sources.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="shell mast">
+    <a class="wordmark" href="../"><span class="mark" aria-hidden="true">∑</span><span>数検対策ホーム</span></a>
+    <button type="button" class="subtle" id="source-open">出題の根拠</button>
+  </div>
+</header>
+<main class="shell app-shell">
+  <section class="heading" aria-labelledby="app-title">
+    <h1 id="app-title">模擬試験ジェネレーター</h1>
+    <p>算数検定・数学検定の練習問題をつくり、A4で印刷できます。</p>
+  </section>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="試験の設定">
+      <section class="settings card">
+        <h2>試験をつくる</h2>
+        <div class="switch" aria-label="検定の種類">
+          <button type="button" id="arithmetic" aria-pressed="true">算数検定</button>
+          <button type="button" id="mathematics" aria-pressed="false">数学検定</button>
+        </div>
+        <label for="grade">受検する級</label>
+        <select id="grade"></select>
+        <div id="stage-block">
+          <label for="stage">試験区分</label>
+          <select id="stage"><option value="1">1次　計算技能検定</option><option value="2">2次　数理技能検定</option></select>
+        </div>
+        <div class="metrics">
+          <div><span class="metric-label">試験時間</span><strong id="minutes"></strong></div>
+          <div><span class="metric-label">出題数</span><strong id="count"></strong></div>
+        </div>
+        <p id="selection" hidden></p>
+        <button type="button" id="generate" class="primary">新しい問題をつくる</button>
+        <p class="notice" id="status" role="status" aria-live="polite"></p>
+      </section>
+      <details class="card recall">
+        <summary>再現コードで開く</summary>
+        <form id="restore-form">
+          <label for="code-input">再現コード</label>
+          <input id="code-input" placeholder="SK2-9-0-…" autocomplete="off" spellcheck="false" required maxlength="22">
+          <button class="outline" type="submit">試験を再表示</button>
+          <p class="notice" id="restore-status" role="status"></p>
+        </form>
+      </details>
+      <details class="card recall">
+        <summary>生成履歴 <span id="history-count"></span></summary>
+        <ul id="history"></ul>
+      </details>
+    </aside>
+    <section id="exam" class="exam" aria-labelledby="exam-title">
+      <div class="exam-head">
+        <div><p class="exam-type" id="exam-type"></p><h2 id="exam-title"></h2></div>
+        <button class="outline print" type="button" id="print">A4で印刷・PDF保存</button>
+      </div>
+      <div class="exam-tools">
+        <div class="tabs" aria-label="表示する用紙">
+          <button type="button" data-tab="questions" aria-pressed="true">問題用紙</button>
+          <button type="button" data-tab="answers" aria-pressed="false">解答用紙</button>
+          <button type="button" data-tab="solutions" aria-pressed="false">解答・解説</button>
+        </div>
+        <div class="code-row"><span>再現コード</span><code id="code"></code><button type="button" class="small" id="copy">コピー</button></div>
+      </div>
+      <div class="preview-bar">
+        <button type="button" class="small" id="prev">前のページ</button>
+        <label for="page">ページ</label><select id="page"></select>
+        <button type="button" class="small" id="next">次のページ</button>
+      </div>
+      <div id="preview"></div>
+    </section>
+  </div>
+</main>
+<dialog id="source-dialog" aria-labelledby="source-title">
+  <div class="modal-head"><h2 id="source-title">出題の根拠</h2><form method="dialog"><button class="small" aria-label="出題の根拠を閉じる">閉じる</button></form></div>
+  <div id="source-info"></div>
+</dialog>
+<div id="print-document" aria-hidden="true"></div>
+<noscript>問題の生成にはJavaScriptを有効にしてください。</noscript>
+</body>
+</html>
