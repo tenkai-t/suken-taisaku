@@ -66,7 +66,22 @@ button.gold{background:var(--accent);color:#fff;border:none;border-bottom:4px so
 .note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
 .hidden{display:none!important}
 /* ===== 印刷用プリント ===== */
-#printSheet{background:#fff;color:#000;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px;box-shadow:0 2px 10px rgba(30,50,90,.05)}
+#printSheet{background:#fff;color:#000;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px;box-shadow:0 2px 10px rgba(30,50,90,.05);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.cover{padding:36px 10px 0}
+.coverTop{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.coverGrade{display:flex;align-items:flex-end;gap:8px}
+.coverGradeNum{font-size:110px;font-weight:800;line-height:1}
+.coverGradeKyuu{font-size:44px;font-weight:800;line-height:1.25}
+.coverTitleBox{border:2.5px solid #000;padding:16px 22px;text-align:center;min-width:46%}
+.coverTitle{font-size:40px;font-weight:800;letter-spacing:.14em}
+.coverSub{border-top:1.5px solid #000;margin-top:10px;padding-top:9px;font-size:16px}
+.coverBar{height:22px;background:#14418c;border-bottom:4px solid #c9a227;margin:36px 0 32px}
+.coverMeta{display:flex;gap:52px;font-size:17px;margin:6px 0 32px}
+.coverMeta .blank{min-width:230px}
+.coverInfo{width:100%;border-collapse:collapse;font-size:15.5px;margin-bottom:36px}
+.coverInfo th,.coverInfo td{border:1.5px solid #000;padding:9px 12px;text-align:center}
+.coverInfo th{background:#eef2f8}
+.coverNotes{font-size:14px;line-height:2.1}
 #printSheet .sheetHead{border-bottom:3px double #000;padding-bottom:8px;margin-bottom:6px}
 #printSheet .sheetTitle{font-size:22px;font-weight:800}
 #printSheet .sheetMeta{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:8px}
@@ -82,7 +97,7 @@ button.gold{background:var(--accent);color:#fff;border:none;border-bottom:4px so
 .pSub{margin:14px 0 0 48px;page-break-inside:avoid}
 .pSubNum{font-weight:700;font-size:15.5px;margin-right:8px}
 .pSubQ{font-size:15.5px;line-height:1.85;white-space:pre-wrap}
-.pSub .pWork{height:42px;border:1px dashed #bbb;margin-top:8px}
+.pSub .pWork{height:42px;margin-top:8px}
 .pSub .qFig{margin-top:6px}
 .pProblem{border-bottom:1px solid #bbb;padding:10px 2px 12px;page-break-inside:avoid}
 .pProblem .pNum{font-weight:800;font-size:16px}
@@ -2155,7 +2170,7 @@ function genUnique(count,kind){
 }
 function measurePages(htmlStr){
   let m=document.getElementById("measureSheet");
-  if(!m){ m=document.createElement("div"); m.id="measureSheet"; m.style.cssText="position:absolute;left:-10000px;top:0;width:182mm;visibility:hidden;background:#fff;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif"; document.body.appendChild(m); }
+  if(!m){ m=document.createElement("div"); m.id="measureSheet"; m.style.cssText="position:absolute;left:-10000px;top:0;width:182mm;visibility:hidden;background:#fff;font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif"; document.body.appendChild(m); }
   m.innerHTML=htmlStr;
   const usable=1015; /* A4縦の印字領域 269mm ≒ 1017px から余裕を引いた値 */
   const units=[];
@@ -2180,7 +2195,7 @@ function measurePages(htmlStr){
 }
 function measureSheetPages(htmlStr){
   let m=document.getElementById("measureSheet");
-  if(!m){ m=document.createElement("div"); m.id="measureSheet"; m.style.cssText="position:absolute;left:-10000px;top:0;width:182mm;visibility:hidden;background:#fff;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif"; document.body.appendChild(m); }
+  if(!m){ m=document.createElement("div"); m.id="measureSheet"; m.style.cssText="position:absolute;left:-10000px;top:0;width:182mm;visibility:hidden;background:#fff;font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif"; document.body.appendChild(m); }
   m.innerHTML=htmlStr;
   const usable=1015;
   let pages=1, cur=0;
@@ -2203,15 +2218,22 @@ function makeExamPrint(){
   const secs=examSections(curGrade);
   const gradeLabel=(GRADES.find(g=>g.id===curGrade)||{}).label||curGrade+"級";
   const data=secs.map(sec=>({sec:sec,problems:buildExam(curGrade,sec.kind)}));
-  /* 問題（これまで通りのレイアウト） */
+  /* 表紙（本番の冊子風） */
+  const examName=(+curGrade>=6?"算数検定":"数学検定");
   let prob='';
-  prob+='<div class="sheetHead"><div class="sheetTitle">数検対策 '+esc(gradeLabel)+' 本番形式プリント</div>';
-  prob+='<div class="sheetMeta"><span>名前：<span class="blank"></span></span><span>日付：<span class="blankS"></span></span></div>';
-  prob+='<div style="font-size:13px;margin-top:4px">答えは最後の「解答用紙」に書きなさい。計算は問題用紙の余白を使ってかまいません。</div>';
-  prob+='<div style="font-size:11px;color:#555;margin-top:2px">※ 問題数・検定時間・合格基準は実際の検定の形式に合わせています。問題は出題範囲と形式を参考に自動生成したオリジナル問題です。</div></div>';
+  prob+='<div class="cover"><div class="coverTop">';
+  prob+='<div class="coverGrade"><span class="coverGradeNum">'+esc(curGrade)+'</span><span class="coverGradeKyuu">級</span></div>';
+  prob+='<div class="coverTitleBox"><div class="coverTitle">数検対策</div><div class="coverSub">'+examName+' 対策問題</div></div></div>';
+  prob+='<div class="coverBar"></div>';
+  prob+='<div class="coverMeta"><span>名前：<span class="blank"></span></span><span>日付：<span class="blankS"></span></span></div>';
+  prob+='<table class="coverInfo"><tr><th>区分</th><th>問題数</th><th>検定時間</th><th>合格基準</th></tr>';
+  data.forEach(d=>{ prob+='<tr><td>'+esc(data.length>1?d.sec.name:examName)+'</td><td>'+d.sec.count+'問</td><td>'+d.sec.time+'分</td><td>全問題の'+d.sec.pass+'%程度</td></tr>'; });
+  prob+='</table>';
+  prob+='<div class="coverNotes">・答えは最後の「解答用紙」に書きなさい。計算は問題用紙の余白を使ってかまいません。<br>・問題数・検定時間・合格基準は実際の検定の形式に合わせています。問題は出題範囲と形式を参考に自動生成したオリジナル問題です。</div></div>';
+  prob+='<div class="pageBreak"></div>';
   data.forEach((d,si)=>{
     if(si>0)prob+='<div class="pageBreak"></div>';
-    prob+='<div class="secHead">'+esc(gradeLabel)+' '+esc(d.sec.name)+'<small>問題数 '+d.sec.count+'問 ／ 検定時間 '+d.sec.time+'分 ／ 合格基準 全問題の'+d.sec.pass+'%程度</small></div>';
+    if(data.length>1)prob+='<div class="secHead">'+esc(d.sec.name)+'</div>';
     /* 本番の冊子風：大問（四角囲みの番号＋導入文＋技能ラベル）の中に小問（全体の連番） */
     let boxOpen=false;
     const closeBox=()=>{ if(boxOpen){prob+='</div>';boxOpen=false;} };
