@@ -93,16 +93,19 @@ button.gold{background:var(--accent);color:#fff;border:none;border-bottom:4px so
 .pProblem .pAnsLine{display:inline-block;border-bottom:1.5px solid #000;min-width:130px;margin:0 4px}
 .pAnswer{font-size:14px;line-height:1.8;padding:7px 2px;border-bottom:1px solid #ccc;page-break-inside:avoid;white-space:pre-wrap}
 .pageBreak{page-break-before:always}
-.secHead{font-size:18px;font-weight:800;border:2px solid #000;padding:8px 10px;margin:14px 0 4px}
+.secHead{font-size:18px;font-weight:800;border:2px solid #000;padding:8px 10px;margin:14px 0 4px;page-break-after:avoid}
+.ansSheet tr{page-break-inside:avoid}
 .secHead small{display:block;font-size:13px;font-weight:400;margin-top:2px}
 .ansSheet{width:100%;border-collapse:collapse;margin-top:8px}
-.ansSheet td{border:1.5px solid #000;padding:6px;font-size:13.5px;width:50%;height:32px}
+.ansSheet td{border:1.5px solid #000;padding:6px 8px;font-size:14px;width:50%}
+.ansSheet .aCell{display:flex;align-items:flex-end;height:100%}
+.ansSheet .aUnit{margin-left:2px}
 /* ===== 解答・解説の compact 配置と空白ページ ===== */
 .blankPage{break-before:page;break-after:page;height:1px}
 .ansCols{column-count:2;column-gap:18px}
 .ansCols .pAnswer{font-size:11px;line-height:1.45;padding:3px 2px}
 .ansSheet .aNum{font-weight:800;margin-right:8px}
-.ansSheet .aLine{display:inline-block;border-bottom:1.5px solid #000;min-width:62%}
+.ansSheet .aLine{flex:1;border-bottom:1.5px solid #000;margin:0 2px 3px;min-height:1.2em}
 body.printing{background:#fff}
 body.printing .wrap{max-width:none;padding:0}
 body.printing header,body.printing .card{display:none!important}
@@ -2175,6 +2178,27 @@ function measurePages(htmlStr){
   }
   return pages;
 }
+function measureSheetPages(htmlStr){
+  let m=document.getElementById("measureSheet");
+  if(!m){ m=document.createElement("div"); m.id="measureSheet"; m.style.cssText="position:absolute;left:-10000px;top:0;width:182mm;visibility:hidden;background:#fff;font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif"; document.body.appendChild(m); }
+  m.innerHTML=htmlStr;
+  const usable=1015;
+  let pages=1, cur=0;
+  const add=hgt=>{ if(cur>0&&cur+hgt>usable){ pages++; cur=hgt; } else cur+=hgt; };
+  for(const el of m.children){
+    if(el.classList.contains("pageBreak")){ pages++; cur=0; continue; }
+    const cs=getComputedStyle(el);
+    const mt=parseFloat(cs.marginTop||0), mb=parseFloat(cs.marginBottom||0);
+    if(el.tagName==="TABLE"){
+      if(cur>0)add(mt);
+      for(const tr of el.rows)add(tr.offsetHeight);
+      if(mb)add(mb);
+    }else{
+      add((cur>0?mt:0)+el.offsetHeight+mb);
+    }
+  }
+  return pages;
+}
 function makeExamPrint(){
   const secs=examSections(curGrade);
   const gradeLabel=(GRADES.find(g=>g.id===curGrade)||{}).label||curGrade+"級";
@@ -2205,16 +2229,18 @@ function makeExamPrint(){
   let sheet='';
   sheet+='<div class="sheetHead"><div class="sheetTitle">解答用紙（'+esc(gradeLabel)+'）</div>';
   sheet+='<div class="sheetMeta"><span>名前：<span class="blank"></span></span><span>得点：<span class="blankS"></span></span></div></div>';
-  data.forEach(d=>{
+  const rowH=56;
+  data.forEach((d,di)=>{
+    if(di>0)sheet+='<div class="pageBreak"></div>';
     if(data.length>1)sheet+='<div class="secHead">'+esc(d.sec.name)+'</div>';
     sheet+='<table class="ansSheet">';
     for(let i=0;i<d.problems.length;i+=2){
       sheet+='<tr>';
       for(let j=i;j<Math.min(i+2,d.problems.length);j++){
         const p=d.problems[j];
-        sheet+='<td><span class="aNum">'+(j+1)+'</span><span class="aLine"></span> '+esc(p.unit||"")+'</td>';
+        sheet+='<td style="height:'+rowH+'px"><div class="aCell"><span class="aNum">'+(j+1)+'</span><span class="aLine"></span>'+(p.unit?'<span class="aUnit">'+esc(p.unit)+'</span>':"")+'</div></td>';
       }
-      for(let j=d.problems.length;j<i+2;j++)sheet+='<td></td>';
+      for(let j=d.problems.length;j<i+2;j++)sheet+='<td style="height:'+rowH+'px"></td>';
       sheet+='</tr>';
     }
     sheet+='</table>';
@@ -2232,14 +2258,17 @@ function makeExamPrint(){
       ans+='</div>';
     });
   }
-  /* 両面印刷で各パートが新しい用紙から始まるよう、問題ページ数の偶奇で空白ページを差し込む */
+  /* 両面印刷で各パートが新しい用紙の表面から始まるよう、ページ数の偶奇で空白ページを差し込む */
   const nProb=measurePages(prob);
-  const odd=nProb%2===1;
+  const nSheet=measureSheetPages(sheet);
   const BLANK='<div class="blankPage"></div>';
   const BR='<div class="pageBreak"></div>';
-  let h=prob;
-  if(odd)h+=BLANK+sheet; else h+=BR+sheet;
-  if(printWithAns){ if(odd)h+=BR+ans; else h+=BLANK+ans; }
+  const sheetBlank=nProb%2===1;
+  let h=prob+(sheetBlank?BLANK:BR)+sheet;
+  if(printWithAns){
+    const pagesBeforeKey=nProb+(sheetBlank?1:0)+nSheet;
+    h+=(pagesBeforeKey%2===1?BLANK:BR)+ans;
+  }
   $("printSheet").innerHTML=h;
   $("printSheet").classList.remove("hidden");
   $("btnDoPrint").classList.remove("hidden");
