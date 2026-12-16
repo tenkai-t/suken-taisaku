@@ -139,7 +139,7 @@ body.printing #printSheet{display:block!important;border:none!important;box-shad
 <header>
 <div class="logoMark">Σ</div>
 <h1>数検対策</h1>
-<div class="sub">算数検定（11級〜6級）・数学検定（5級〜3級）の本番形式で解く対策アプリ<br>問題数・検定時間・合格基準は実際の検定と同じです</div>
+<div class="sub">算数検定（11級〜6級）・数学検定（5級〜1級）の本番形式で解く対策アプリ<br>問題数・検定時間・合格基準は実際の検定と同じです</div>
 </header>
 
 <div class="card">
@@ -151,7 +151,7 @@ body.printing #printSheet{display:block!important;border:none!important;box-shad
 <h2><span class="secNo">§2</span>本番形式で解く</h2>
 <div class="sub" style="text-align:left;margin:0 0 12px" id="examInfo"></div>
 <button class="gold" id="btnStartExam" style="width:100%;font-size:19px;padding:16px">本番形式をはじめる</button>
-<div class="note">タイマーが動きます。時間切れで自動的に終了します。5〜3級は1次（計算）のあと2次（数理）へ進みます。</div>
+<div class="note">タイマーが動きます。時間切れで自動的に終了します。5級以上は1次（計算）のあと2次（数理）へ進みます。</div>
 </div>
 
 <div class="card hidden" id="qCard">
@@ -1680,6 +1680,10 @@ const GRADES=[
  {id:"5",label:"5級",sub:"中学1年程度・数学",sym:"x"},
  {id:"4",label:"4級",sub:"中学2年程度・数学",sym:"y="},
  {id:"3",label:"3級",sub:"中学3年程度・数学",sym:"√"},
+ {id:"準2",label:"準2級",sub:"高校1年程度・数学",sym:"θ"},
+ {id:"2",label:"2級",sub:"高校2年程度・数学",sym:"log"},
+ {id:"準1",label:"準1級",sub:"高校3年程度・数学",sym:"∫"},
+ {id:"1",label:"1級",sub:"大学程度・数学",sym:"λ"},
 ];
 let curGrade="6", curTopic="おまかせ", mode="practice";
 let cur=null, answered=false;
@@ -1782,6 +1786,2367 @@ GEN["3"].push(
  {topic:"有理化",kind:"calc",gen(){const c=pick([2,3,5,6]);const k=R(2,6);return{q:`${k*c}/√${c} を有理化すると、n√${c} となります。n の値を求めなさい。`,ans:k,unit:"",ex:`分母と分子に √${c} をかけます。\n${k*c}√${c} ÷ ${c} ＝ ${k}√${c} なので n ＝ ${k} です。`};}},
  {topic:"二次方程式（平方）",kind:"calc",gen(){const a=R(3,15);return{q:`方程式 x² ＝ ${a*a} の解のうち、正の数を求めなさい。`,ans:a,unit:"",ex:`x² ＝ ${a*a} の解は x ＝ ±${a} です。正の数は ${a} です。`};}}
 );
+
+/* ===== 準2級・2級・準1級・1級の問題ジェネレーター（2026-12-17追加） ===== */
+GEN["準2"]=[
+ {topic:"展開（中3）",kind:"calc",gen(){
+   const m=R(0,2);const N=v=>String(v).replace("-","－");
+   const T=(c,v)=>c===0?"":(c>0?" ＋ ":" － ")+(Math.abs(c)===1?v:Math.abs(c)+v);
+   if(m===0){let a=0,b=0;while(a===0)a=R(-9,9);while(b===0||b===a)b=R(-9,9);
+     return{q:`(x${T(a,"")})(x${T(b,"")}) を展開したとき、x の係数を求めなさい。`,ans:a+b,unit:"",ex:`(x${T(a,"")})(x${T(b,"")}) ＝ x²${T(a+b,"x")}${T(a*b,"")} なので、x の係数は ${N(a+b)} です。`};}
+   if(m===1){let a=0,b=0;while(a===0)a=R(-12,12);while(b===0||b===a)b=R(-12,12);
+     return{q:`(x${T(a,"")})(x${T(b,"")}) を展開したとき、定数項を求めなさい。`,ans:a*b,unit:"",ex:`定数項は ${N(a)} × ${N(b)} ＝ ${N(a*b)} です。`};}
+   const a=R(2,6),c=R(2,6);let b=0,d=0;while(b===0)b=R(-7,7);while(d===0)d=R(-7,7);
+   const which=pick(["x² の係数","x の係数","定数項"]);
+   const ans=which==="x² の係数"?a*c:(which==="x の係数"?a*d+b*c:b*d);
+   return{q:`(${a}x${T(b,"")})(${c}x${T(d,"")}) を展開したとき、${which}を求めなさい。`,ans:ans,unit:"",ex:`展開すると ${a*c}x²${T(a*d+b*c,"x")}${T(b*d,"")} となります。${which}は ${N(ans)} です。`};
+ }},
+ {topic:"因数分解（中3）",kind:"calc",gen(){
+   const m=R(0,2);const N=v=>String(v).replace("-","－");
+   const T=(c,v)=>c===0?"":(c>0?" ＋ ":" － ")+(Math.abs(c)===1?v:Math.abs(c)+v);
+   if(m===0){let a=0,b=0;while(a===0)a=R(-10,10);while(b===0||b===a||a+b===0)b=R(-10,10);
+     return{q:`x²${T(a+b,"x")}${T(a*b,"")} を因数分解すると (x ＋ a)(x ＋ b) の形になります。a と b のうち大きい方を求めなさい。`,ans:Math.max(a,b),unit:"",ex:`和が ${N(a+b)}、積が ${N(a*b)} になる2数は ${N(a)} と ${N(b)} です。大きい方は ${N(Math.max(a,b))} です。`};}
+   if(m===1){const g=R(2,12);let a=R(1,9),b=R(1,9);if(gcd(a,b)!==1)return GEN["準2"].find(t=>t.topic==="因数分解（中3）").gen();
+     return{q:`${g*a}x² ＋ ${g*b}x を共通因数でくくると □x(${a===1?"":a}x ＋ ${b}) の形になります。□に当てはまる数を求めなさい。`,ans:g,unit:"",ex:`${g*a} と ${g*b} の最大公約数は ${g} なので、${g}x でくくれます。□は ${g} です。`};}
+   const a=R(3,15);
+   return{q:`x² － ${a*a} を因数分解すると (x ＋ a)(x － a) の形になります。a の値を求めなさい。`,ans:a,unit:"",ex:`${a*a} ＝ ${a}² なので、x² － ${a}² ＝ (x ＋ ${a})(x － ${a}) です。a ＝ ${a} です。`};
+ }},
+ {topic:"平方根の計算",kind:"calc",gen(){
+   const m=R(0,3);const c=pick([2,3,5,6,7,10,11,13]);
+   if(m===0){const p=R(2,9),q2=R(2,9);
+     return{q:`√${p*p*c} × √${q2*q2*c} の値を求めなさい。`,ans:p*q2*c,unit:"",ex:`√${p*p*c} ＝ ${p}√${c}、√${q2*q2*c} ＝ ${q2}√${c} なので、積は ${p} × ${q2} × ${c} ＝ ${p*q2*c} です。`};}
+   if(m===1){const p=R(2,12),q2=R(1,12);const minus=Math.random()<0.4&&p>q2;
+     return{q:`${p}√${c} ${minus?"－":"＋"} ${q2}√${c} を計算すると n√${c} となります。n の値を求めなさい。`,ans:minus?p-q2:p+q2,unit:"",ex:`同じ √${c} どうしは係数を計算できます。${p} ${minus?"－":"＋"} ${q2} ＝ ${minus?p-q2:p+q2} なので n ＝ ${minus?p-q2:p+q2} です。`};}
+   if(m===2){const p=R(2,15);
+     return{q:`√${p*p*c} を簡単にすると n√${c} となります。n の値を求めなさい。`,ans:p,unit:"",ex:`${p*p*c} ＝ ${p*p} × ${c} なので、√${p*p*c} ＝ ${p}√${c} です。n ＝ ${p} です。`};}
+   const p=R(2,12),q2=R(1,9);
+   return{q:`√${p*p*c} ÷ √${q2*q2*c} の値を求めなさい。`,ans:fracStr(p,q2),unit:"",ex:`√${p*p*c} ＝ ${p}√${c}、√${q2*q2*c} ＝ ${q2}√${c} なので、商は ${fracStr(p,q2)} です。`};
+ }},
+ {topic:"二次方程式",kind:"calc",gen(){
+   const m=R(0,2);const N=v=>String(v).replace("-","－");
+   const T=(c,v)=>c===0?"":(c>0?" ＋ ":" － ")+(Math.abs(c)===1?v:Math.abs(c)+v);
+   let r1=0,r2=0;while(r1===0)r1=R(-9,9);while(r2===0||r2===r1)r2=R(-9,9);
+   const lo=Math.min(r1,r2),hi=Math.max(r1,r2);
+   if(m===0){const big=Math.random()<0.5;
+     return{q:`方程式 x²${T(-(r1+r2),"x")}${T(r1*r2,"")} ＝ 0 の解のうち、${big?"大きい":"小さい"}方を求めなさい。`,ans:big?hi:lo,unit:"",ex:`左辺は (x${T(-r1,"")})(x${T(-r2,"")}) と因数分解できるので、解は x ＝ ${N(lo)}、${N(hi)} です。${big?"大きい":"小さい"}方は ${N(big?hi:lo)} です。`};}
+   if(m===1){const sum=Math.random()<0.5;
+     return{q:`方程式 x²${T(-(r1+r2),"x")}${T(r1*r2,"")} ＝ 0 の2つの解の${sum?"和":"積"}を求めなさい。`,ans:sum?r1+r2:r1*r2,unit:"",ex:`解は x ＝ ${N(lo)}、${N(hi)} です。${sum?"和":"積"}は ${N(sum?r1+r2:r1*r2)} です。`};}
+   let a=0;while(a===0)a=R(-6,6);const b=R(2,12);
+   const big=Math.random()<0.5;
+   return{q:`方程式 (x${T(-a,"")})² ＝ ${b*b} の解のうち、${big?"大きい":"小さい"}方を求めなさい。`,ans:big?a+b:a-b,unit:"",ex:`x${T(-a,"")} ＝ ±${b} なので、解は x ＝ ${N(a-b)}、${N(a+b)} です。${big?"大きい":"小さい"}方は ${N(big?a+b:a-b)} です。`};
+ }},
+ {topic:"有理化",kind:"calc",gen(){
+   const m=R(0,1);const b=pick([2,3,5,6,7,10,11,13,14,15]);
+   if(m===0){const a=R(2,24);
+     return{q:`${a}/√${b} を有理化すると n√${b} となります。n の値を求めなさい。`,ans:fracStr(a,b),unit:"",ex:`分母と分子に √${b} をかけると ${a}√${b}/${b} となります。n ＝ ${fracStr(a,b)} です。`};}
+   const p=R(2,12);
+   return{q:`√${p*p*b}/√${b} の値を求めなさい。`,ans:p,unit:"",ex:`√${p*p*b} ＝ ${p}√${b} なので、√${b} でわると ${p} になります。`};
+ }},
+ {topic:"円周角と三平方",kind:"calc",gen(){
+   const m=R(0,2);
+   if(m===0){const t=R(10,89);const central=Math.random()<0.5;
+     if(central)return{q:`円の中心角が ${2*t}° のとき、同じ弧に対する円周角の大きさを求めなさい。`,ans:t,unit:"°",ex:`円周角は中心角の半分なので、${2*t} ÷ 2 ＝ ${t}° です。`};
+     return{q:`円周角が ${t}° のとき、同じ弧に対する中心角の大きさを求めなさい。`,ans:2*t,unit:"°",ex:`中心角は円周角の2倍なので、${t} × 2 ＝ ${2*t}° です。`};}
+   const triples=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[7,24,25],[9,12,15],[9,40,41],[12,16,20],[20,21,29],[11,60,61],[12,35,37],[16,30,34]];
+   const tr=pick(triples),k=R(1,8);
+   if(m===1){const askHyp=Math.random()<0.5;
+     if(askHyp)return{q:`直角三角形の直角をはさむ2辺の長さが ${tr[0]*k} cm と ${tr[1]*k} cm のとき、斜辺の長さを求めなさい。`,ans:tr[2]*k,unit:"cm",ex:`三平方の定理より、斜辺の2乗は ${tr[0]*k}² ＋ ${tr[1]*k}² ＝ ${(tr[2]*k)*(tr[2]*k)} なので、斜辺は ${tr[2]*k} cm です。`};
+     return{q:`直角三角形の斜辺が ${tr[2]*k} cm、他の1辺が ${tr[0]*k} cm のとき、残りの辺の長さを求めなさい。`,ans:tr[1]*k,unit:"cm",ex:`三平方の定理より、残りの辺の2乗は ${tr[2]*k}² － ${tr[0]*k}² ＝ ${(tr[1]*k)*(tr[1]*k)} なので、長さは ${tr[1]*k} cm です。`};}
+   return{q:`たて ${tr[0]*k} cm、横 ${tr[1]*k} cm の長方形の対角線の長さを求めなさい。`,ans:tr[2]*k,unit:"cm",ex:`対角線は直角三角形の斜辺です。${tr[0]*k}² ＋ ${tr[1]*k}² ＝ ${(tr[2]*k)*(tr[2]*k)} なので、対角線は ${tr[2]*k} cm です。`};
+ }},
+ {topic:"展開（多項式の積）",kind:"calc",gen(){
+   const m=R(0,2);const N=v=>String(v).replace("-","－");
+   const T=(c,v)=>c===0?"":(c>0?" ＋ ":" － ")+(Math.abs(c)===1?v:Math.abs(c)+v);
+   if(m===0){let a=0,b=0,c=0;while(a===0)a=R(-6,6);while(b===0)b=R(-6,6);while(c===0)c=R(-8,8);
+     const which=pick(["x² の係数","x の係数","定数項"]);
+     const ans=which==="x² の係数"?a+b:(which==="x の係数"?a*b+c:a*c);
+     return{q:`(x${T(a,"")})(x²${T(b,"x")}${T(c,"")}) を展開したとき、${which}を求めなさい。`,ans:ans,unit:"",ex:`展開すると x³${T(a+b,"x²")}${T(a*b+c,"x")}${T(a*c,"")} となります。${which}は ${N(ans)} です。`};}
+   if(m===1){let x=0,y=0;while(x===0)x=R(-9,9);while(y===0||y===x)y=R(-9,9);
+     const which=pick(["x² ＋ y²","(x － y)²","x² － y² の絶対値"]);
+     const ans=which==="x² ＋ y²"?x*x+y*y:(which==="(x － y)²"?(x-y)*(x-y):Math.abs(x*x-y*y));
+     return{q:`x ＋ y ＝ ${N(x+y)}、xy ＝ ${N(x*y)} のとき、${which} の値を求めなさい。`,ans:ans,unit:"",ex:`x² ＋ y² ＝ (x ＋ y)² － 2xy ＝ (${N(x+y)})² － 2 × (${N(x*y)}) ＝ ${x*x+y*y} です。これをもとに計算すると、${which} は ${ans} です。`};}
+   const a=R(2,9),b=R(2,9);const s=a+b,p=a*b;
+   return{q:`a ＋ b ＝ ${s}、ab ＝ ${p} のとき、a² ＋ b² の値を求めなさい。`,ans:a*a+b*b,unit:"",ex:`a² ＋ b² ＝ (a ＋ b)² － 2ab ＝ ${s}² － 2 × ${p} ＝ ${a*a+b*b} です。`};
+ }},
+ {topic:"因数分解（たすき掛け）",kind:"calc",gen(){
+   const m=R(0,1);const N=v=>String(v).replace("-","－");
+   const T=(c,v)=>c===0?"":(c>0?" ＋ ":" － ")+(Math.abs(c)===1?v:Math.abs(c)+v);
+   if(m===0){const p=R(1,5),r=R(1,5);let q2=0,s=0;while(q2===0)q2=R(-7,7);while(s===0)s=R(-7,7);
+     if(gcd(p,Math.abs(q2))!==1||gcd(r,Math.abs(s))!==1)return GEN["準2"].find(t=>t.topic==="因数分解（たすき掛け）").gen();
+     const A=p*r,B=p*s+q2*r,C=q2*s;
+     const which=pick(["q ＋ s","p ＋ r","q × s"]);
+     const ans=which==="q ＋ s"?q2+s:(which==="p ＋ r"?p+r:q2*s);
+     return{q:`${A===1?"":A}x²${T(B,"x")}${T(C,"")} を因数分解すると (px ＋ q)(rx ＋ s) の形になります（p、r は正の整数）。${which} の値を求めなさい。`,ans:ans,unit:"",ex:`たすき掛けにより (${p===1?"":p}x${T(q2,"")})(${r===1?"":r}x${T(s,"")}) と因数分解できます。${which} ＝ ${N(ans)} です。`};}
+   let a=0;while(a===0)a=R(-6,6);
+   let u=0,v=0;while(u===0)u=R(-8,8);while(v===0||v===u)v=R(-8,8);
+   const big=Math.random()<0.5;
+   return{q:`(x²${T(a,"x")})²${T(u+v,"(x²"+T(a,"x")+")")}${T(u*v,"")} を因数分解したとき、2つの因数の定数項のうち${big?"大きい":"小さい"}方を求めなさい。`,ans:big?Math.max(u,v):Math.min(u,v),unit:"",ex:`x²${T(a,"x")} を1つの文字とみると、和が ${N(u+v)}、積が ${N(u*v)} の2数は ${N(u)} と ${N(v)} です。${big?"大きい":"小さい"}方は ${N(big?Math.max(u,v):Math.min(u,v))} です。`};
+ }},
+ {topic:"有理化（共役）",kind:"calc",gen(){
+   const m=R(0,2);const N=v=>String(v).replace("-","－");
+   const nonsq=[2,3,5,6,7,8,10,11,12,13,14,15,17,19];
+   if(m===0){let a=pick(nonsq),b=pick(nonsq);if(a<=b)return GEN["準2"].find(t=>t.topic==="有理化（共役）").gen();
+     return{q:`1 ÷ (√${a} － √${b}) を有理化すると n√${a} ＋ n√${b} の形になります。n の値を求めなさい。`,ans:fracStr(1,a-b),unit:"",ex:`分母と分子に √${a} ＋ √${b} をかけると、分母は ${a} － ${b} ＝ ${a-b} になります。n ＝ ${fracStr(1,a-b)} です。`};}
+   if(m===1){let a=pick(nonsq),b=pick(nonsq);if(a===b)return GEN["準2"].find(t=>t.topic==="有理化（共役）").gen();
+     return{q:`(√${a} ＋ √${b})(√${a} － √${b}) の値を求めなさい。`,ans:a-b,unit:"",ex:`和と差の積なので、${a} － ${b} ＝ ${N(a-b)} です。`};}
+   const p=R(2,12);let a=pick(nonsq);
+   return{q:`(${p} ＋ √${a})(${p} － √${a}) の値を求めなさい。`,ans:p*p-a,unit:"",ex:`和と差の積なので、${p}² － ${a} ＝ ${N(p*p-a)} です。`};
+ }},
+ {topic:"二次関数の頂点",kind:"calc",gen(){
+   const m=R(0,2);const N=v=>String(v).replace("-","－");
+   const T=(c,v)=>c===0?"":(c>0?" ＋ ":" － ")+(Math.abs(c)===1?v:Math.abs(c)+v);
+   if(m===0){const a=pick([1,1,2,3,-1,-2]);const p=R(-8,8);const q2=R(-12,12);
+     const b=-2*a*p,c=a*p*p+q2;const askX=Math.random()<0.5;
+     return{q:`放物線 y ＝ ${a===1?"":(a===-1?"－":N(a))}x²${T(b,"x")}${T(c,"")} の頂点の ${askX?"x":"y"} 座標を求めなさい。`,ans:askX?p:q2,unit:"",ex:`平方完成すると y ＝ ${a===1?"":(a===-1?"－":N(a))}(x${T(-p,"")})²${T(q2,"")} となるので、頂点は (${N(p)}、${N(q2)}) です。`};}
+   if(m===1){const a=pick([1,2,3,-1,-2]);const k=R(-9,9);if(k===0||(a*k*k)%2!==0)return GEN["準2"].find(t=>t.topic==="二次関数の頂点").gen();
+     const q2=R(-10,10);const b=-a*k;const c=dec(a*k*k/4+q2);
+     return{q:`放物線 y ＝ ${a===1?"":(a===-1?"－":N(a))}x²${T(b,"x")}${T(c,"")} の頂点の x 座標を求めなさい。`,ans:dec(k/2),unit:"",ex:`頂点の x 座標は ${N(-b)} ÷ (2 × ${N(a)}) ＝ ${N(fmt(dec(k/2)))} です。`};}
+   const a=pick([1,2,3]);const p=R(-6,6),q2=R(-8,8);if(p===0)return GEN["準2"].find(t=>t.topic==="二次関数の頂点").gen();
+   const askConst=Math.random()<0.5;
+   return{q:`放物線 y ＝ ${a===1?"":a}x² を x 軸方向に ${N(p)}、y 軸方向に ${N(q2)} だけ平行移動した放物線の式を y ＝ ${a===1?"":a}x² ＋ bx ＋ c の形に表したとき、${askConst?"c":"b"} の値を求めなさい。`,ans:askConst?a*p*p+q2:-2*a*p,unit:"",ex:`平行移動後の式は y ＝ ${a===1?"":a}(x${T(-p,"")})²${T(q2,"")} で、展開すると y ＝ ${a===1?"":a}x²${T(-2*a*p,"x")}${T(a*p*p+q2,"")} です。`};
+ }},
+ {topic:"二次不等式",kind:"calc",gen(){
+   const m=R(0,2);const N=v=>String(v).replace("-","－");
+   const T=(c,v)=>c===0?"":(c>0?" ＋ ":" － ")+(Math.abs(c)===1?v:Math.abs(c)+v);
+   let a=R(-9,5);let b=a+R(2,10);
+   if(m===0){const strict=Math.random()<0.5;
+     const count=strict?b-a-1:b-a+1;
+     return{q:`不等式 x²${T(-(a+b),"x")}${T(a*b,"")} ${strict?"＜":"≦"} 0 を満たす整数 x の個数を求めなさい。`,ans:count,unit:"個",ex:`左辺は (x${T(-a,"")})(x${T(-b,"")}) と因数分解でき、解は ${N(a)} ${strict?"＜":"≦"} x ${strict?"＜":"≦"} ${N(b)} です。この範囲の整数は ${count} 個です。`};}
+   if(m===1){const big=Math.random()<0.5;
+     return{q:`不等式 x²${T(-(a+b),"x")}${T(a*b,"")} ≦ 0 の解の範囲の端点のうち、${big?"大きい":"小さい"}方を求めなさい。`,ans:big?b:a,unit:"",ex:`左辺を因数分解すると解は ${N(a)} ≦ x ≦ ${N(b)} です。端点の${big?"大きい":"小さい"}方は ${N(big?b:a)} です。`};}
+   const k=R(2,15);const strict=Math.random()<0.5;
+   const count=strict?2*k-1:2*k+1;
+   return{q:`不等式 x² ${strict?"＜":"≦"} ${k*k} を満たす整数 x の個数を求めなさい。`,ans:count,unit:"個",ex:`解は ${N(-k)} ${strict?"＜":"≦"} x ${strict?"＜":"≦"} ${k} です。この範囲の整数は ${count} 個です。`};
+ }},
+ {topic:"三角比の値",kind:"calc",gen(){
+   const m=R(0,2);
+   const triples=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[7,24,25],[9,12,15],[20,21,29],[9,40,41]];
+   if(m===0){const tr=pick(triples),k=R(1,5);
+     const which=pick(["sin θ","cos θ","tan θ"]);
+     const ans=which==="sin θ"?fracStr(tr[0],tr[2]):(which==="cos θ"?fracStr(tr[1],tr[2]):fracStr(tr[0],tr[1]));
+     return{q:`直角三角形で、角 θ の対辺が ${tr[0]*k}、隣辺が ${tr[1]*k}、斜辺が ${tr[2]*k} のとき、${which} の値を求めなさい。`,ans:ans,unit:"",ex:`sin θ ＝ 対辺 ÷ 斜辺、cos θ ＝ 隣辺 ÷ 斜辺、tan θ ＝ 対辺 ÷ 隣辺 です。${which} ＝ ${ans} です。`};}
+   if(m===1){const a=R(3,15),b=R(3,15);const ang=pick([60,120]);
+     const c2=ang===60?a*a+b*b-a*b:a*a+b*b+a*b;
+     return{q:`三角形の2辺の長さが ${a} と ${b} で、その間の角が ${ang}° のとき、残りの辺の長さの2乗の値を求めなさい。`,ans:c2,unit:"",ex:`余弦定理より、残りの辺の2乗は ${a}² ＋ ${b}² － 2 × ${a} × ${b} × cos ${ang}° ＝ ${c2} です。`};}
+   const ang=pick([30,45,60]);const which=pick(["sin","cos","tan"]);
+   const table={"30":{"sin":"1/2","cos":"√3/2","tan":"√3/3"},"45":{"sin":"√2/2","cos":"√2/2","tan":"1"},"60":{"sin":"√3/2","cos":"1/2","tan":"√3"}};
+   const val=table[String(ang)][which];
+   if(val.indexOf("√")>=0){
+     const mm=val.match(/√(\d+)(?:\/(\d+))?/);
+     const den=mm[2]?+mm[2]:1;
+     return{q:`${which} ${ang}° ＝ n√${mm[1]}${den>1?"/"+den:""} となります。n の値を求めなさい。`,ans:1,unit:"",ex:`${which} ${ang}° ＝ ${val} なので、n ＝ 1 です。`};
+   }
+   return{q:`${which} ${ang}° の値を求めなさい。`,ans:val==="1"?1:val,unit:"",ex:`${which} ${ang}° ＝ ${val} です。`};
+ }},
+ {topic:"集合",kind:"calc",gen(){
+   const m=R(0,2);
+   const onlyA=R(1,20),onlyB=R(1,20),both=R(1,20),neither=R(0,20);
+   const nA=onlyA+both,nB=onlyB+both,nU=onlyA+onlyB+both,nAll=nU+neither;
+   if(m===0)return{q:`集合 A、B について n(A) ＝ ${nA}、n(B) ＝ ${nB}、n(A∩B) ＝ ${both} のとき、n(A∪B) を求めなさい。`,ans:nU,unit:"",ex:`n(A∪B) ＝ n(A) ＋ n(B) － n(A∩B) ＝ ${nA} ＋ ${nB} － ${both} ＝ ${nU} です。`};
+   if(m===1)return{q:`集合 A、B について n(A) ＝ ${nA}、n(B) ＝ ${nB}、n(A∪B) ＝ ${nU} のとき、n(A∩B) を求めなさい。`,ans:both,unit:"",ex:`n(A∩B) ＝ n(A) ＋ n(B) － n(A∪B) ＝ ${nA} ＋ ${nB} － ${nU} ＝ ${both} です。`};
+   return{q:`全体集合の要素の個数が ${nAll}、集合 A の要素の個数が ${nA} のとき、A の補集合の要素の個数を求めなさい。`,ans:nAll-nA,unit:"",ex:`補集合の要素の個数は ${nAll} － ${nA} ＝ ${nAll-nA} です。`};
+ }},
+ {topic:"n進法",kind:"calc",gen(){
+   const m=R(0,2);
+   if(m===0){const bits=R(4,7);let s="1";for(let i=1;i<bits;i++)s+=String(R(0,1));
+     const val=parseInt(s,2);
+     return{q:`2進法で表された数 ${s}(2) を10進法で表した値を求めなさい。`,ans:val,unit:"",ex:`各位の重みを足すと ${val} になります。`};}
+   if(m===1){const v=R(5,200);const bin=v.toString(2);
+     const which=pick(["桁数","1 の個数"]);
+     const ans=which==="桁数"?bin.length:bin.split("").filter(ch=>ch==="1").length;
+     return{q:`10進法の数 ${v} を2進法で表したときの${which}を求めなさい。`,ans:ans,unit:"",ex:`${v} を2進法で表すと ${bin}(2) です。${which}は ${ans} です。`};}
+   const d1=R(1,2),d2=R(0,2),d3=R(0,2),d4=R(0,2);
+   const val=d1*27+d2*9+d3*3+d4;
+   return{q:`3進法で表された数 ${d1}${d2}${d3}${d4}(3) を10進法で表した値を求めなさい。`,ans:val,unit:"",ex:`${d1} × 27 ＋ ${d2} × 9 ＋ ${d3} × 3 ＋ ${d4} ＝ ${val} です。`};
+ }},
+ {topic:"場合の数",kind:"calc",gen(){
+   const m=R(0,6);
+   const fact=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r;};
+   if(m===0){const n=R(4,12),r=R(2,Math.min(5,n-1));
+     const perm=Math.random()<0.5;
+     const ans=perm?fact(n)/fact(n-r):fact(n)/(fact(r)*fact(n-r));
+     return{q:`${n} 人の中から ${r} 人を${perm?"選んで1列に並べる":"選ぶ"}方法の総数を求めなさい。`,ans:ans,unit:"通り",ex:perm?`順列の総数は ${n} から ${r} 個の積で、${ans} 通りです。`:`組合せの総数は ${ans} 通りです。`};}
+   if(m===1){const n=R(4,12);const d=pick([2,3,4]);let ans=1;for(let i=0;i<d;i++)ans*=n-i;
+     return{q:`1 から ${n} までの数字が1つずつ書かれた ${n} 枚のカードから${d}枚を選んで並べ、${d}けたの整数を作ります。作れる整数の個数を求めなさい。`,ans:ans,unit:"個",ex:`各けたの選び方を順にかけると ${ans} 個です。`};}
+   if(m===2){const a=R(2,12),b=R(2,12);
+     return{q:`男子 ${a} 人、女子 ${b} 人の中から、男子1人と女子1人の組を作る方法の総数を求めなさい。`,ans:a*b,unit:"通り",ex:`男子の選び方が ${a} 通り、女子の選び方が ${b} 通りなので、${a} × ${b} ＝ ${a*b} 通りです。`};}
+   if(m===3){const n=R(5,15);const roles=pick([2,3]);
+     const ans=roles===2?n*(n-1):n*(n-1)*(n-2);
+     return{q:`${n} 人の中から委員長1人、副委員長1人${roles===3?"、書記1人":""}を選ぶ方法の総数を求めなさい。`,ans:ans,unit:"通り",ex:`役職ごとに順に選ぶと ${ans} 通りです。`};}
+   if(m===4){const a=R(3,10),b=R(2,Math.min(5,a-1));
+     return{q:`異なる ${a} 色の絵の具から ${b} 色を選んで、順番に使う色の並びを決める方法の総数を求めなさい。`,ans:fact(a)/fact(a-b),unit:"通り",ex:`順列の総数は ${a} から ${b} 個の積で、${fact(a)/fact(a-b)} 通りです。`};}
+   if(m===5){const n=R(4,9);
+     return{q:`${n} 人が円形のテーブルに座る方法の総数を求めなさい。ただし、回転して同じになる座り方は同じものとします。`,ans:fact(n-1),unit:"通り",ex:`1人の位置を固定して残り ${n-1} 人を並べるので、${n-1} の階乗で ${fact(n-1)} 通りです。`};}
+   const a=R(3,10),b=R(3,10);
+   return{q:`男子 ${a} 人、女子 ${b} 人の中から、男子2人と女子1人を選ぶ方法の総数を求めなさい。`,ans:(a*(a-1)/2)*b,unit:"通り",ex:`男子2人の選び方は ${a*(a-1)/2} 通り、女子1人の選び方は ${b} 通りなので、積は ${(a*(a-1)/2)*b} 通りです。`};
+ }},
+ {topic:"確率（基本）",kind:"calc",gen(){
+   const m=R(0,4);
+   if(m===0){const s=R(2,12);let cnt=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j===s)cnt++;
+     return{q:`大小2つのさいころを同時に投げるとき、出た目の和が ${s} になる確率を求めなさい。`,ans:fracStr(cnt,36),unit:"",ex:`目の出方は全部で36通り、和が ${s} になるのは ${cnt} 通りなので、確率は ${fracStr(cnt,36)} です。`};}
+   if(m===1){const r=R(2,12),w=R(2,12);const two=Math.random()<0.5;
+     if(!two)return{q:`赤玉 ${r} 個と白玉 ${w} 個が入った袋から玉を1個取り出すとき、赤玉が出る確率を求めなさい。`,ans:fracStr(r,r+w),unit:"",ex:`全部で ${r+w} 個のうち赤玉は ${r} 個なので、確率は ${fracStr(r,r+w)} です。`};
+     const bothRed=Math.random()<0.5;
+     const total=(r+w)*(r+w-1)/2;
+     const fav=bothRed?r*(r-1)/2:r*w;
+     return{q:`赤玉 ${r} 個と白玉 ${w} 個が入った袋から玉を同時に2個取り出すとき、${bothRed?"2個とも赤玉":"赤玉と白玉が1個ずつ"}である確率を求めなさい。`,ans:fracStr(fav,total),unit:"",ex:`取り出し方は全部で ${total} 通り、条件に合うのは ${fav} 通りなので、確率は ${fracStr(fav,total)} です。`};}
+   if(m===2){const k=pick([2,3,4,6]);const cnt=Math.floor(6/k);
+     return{q:`さいころを1回投げるとき、${k} の倍数の目が出る確率を求めなさい。`,ans:fracStr(cnt,6),unit:"",ex:`${k} の倍数の目は ${cnt} 通りあるので、確率は ${fracStr(cnt,6)} です。`};}
+   if(m===3){const d=R(0,5);let cnt=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(Math.abs(i-j)===d)cnt++;
+     return{q:`大小2つのさいころを同時に投げるとき、出た目の差が ${d} になる確率を求めなさい。`,ans:fracStr(cnt,36),unit:"",ex:`目の出方は全部で36通り、差が ${d} になるのは ${cnt} 通りなので、確率は ${fracStr(cnt,36)} です。`};}
+   const r=R(1,9),w=R(1,9),bl=R(1,9);const tot=r+w+bl;
+   const which=pick([["赤玉",r],["白玉",w],["青玉",bl]]);
+   return{q:`赤玉 ${r} 個、白玉 ${w} 個、青玉 ${bl} 個が入った袋から玉を1個取り出すとき、${which[0]}が出る確率を求めなさい。`,ans:fracStr(which[1],tot),unit:"",ex:`全部で ${tot} 個のうち${which[0]}は ${which[1]} 個なので、確率は ${fracStr(which[1],tot)} です。`};
+ }},
+ {topic:"データの分析",kind:"calc",gen(){
+   const m=R(0,3);
+   if(m===0){const n=pick([4,5,6,8]);const vals=[];for(let i=0;i<n;i++)vals.push(R(1,30));
+     const sum=vals.reduce((a,b)=>a+b,0);
+     return{q:`データ ${vals.join("、")} の平均値を求めなさい。`,ans:fracStr(sum,n),unit:"",ex:`合計は ${sum}、個数は ${n} なので、平均値は ${fracStr(sum,n)} です。`};}
+   if(m===1){const n=pick([5,7,9]);const vals=[];for(let i=0;i<n;i++)vals.push(R(1,50));
+     const sorted=vals.slice().sort((a,b)=>a-b);const med=sorted[(n-1)/2];
+     return{q:`データ ${vals.join("、")} の中央値を求めなさい。`,ans:med,unit:"",ex:`小さい順に並べると ${sorted.join("、")} で、中央の値は ${med} です。`};}
+   if(m===2){const mean=R(5,20);const devs=pick([[-3,-1,1,3],[-4,-2,2,4],[-2,-2,0,2,2],[-3,0,0,3],[-5,-1,2,4],[-2,1,1,0]]);
+     const vals=devs.map(d=>mean+d);
+     const varr=devs.reduce((a,d)=>a+d*d,0)/devs.length;
+     return{q:`データ ${vals.join("、")} の分散を求めなさい。`,ans:dec(varr),unit:"",ex:`平均値は ${mean} です。偏差の2乗の平均をとると、分散は ${fmt(dec(varr))} です。`};}
+   const vals=[];let cur=R(1,10);for(let i=0;i<8;i++){vals.push(cur);cur+=R(1,6);}
+   const q1=(vals[1]+vals[2])/2,q3=(vals[5]+vals[6])/2;
+   const first=Math.random()<0.5;
+   return{q:`データ ${vals.join("、")} の第${first?"一":"三"}四分位数を求めなさい。`,ans:dec(first?q1:q3),unit:"",ex:`下位半分と上位半分の中央値から、第${first?"一":"三"}四分位数は ${fmt(dec(first?q1:q3))} です。`};
+ }},
+ {topic:"整数の性質",kind:"calc",gen(){
+   const m=R(0,2);
+   if(m===0){const p=pick([2,3,5,7]),q2=pick([3,5,7,11]);if(p===q2)return GEN["準2"].find(t=>t.topic==="整数の性質").gen();
+     const a=R(1,4),b=R(1,3);const n=Math.pow(p,a)*Math.pow(q2,b);
+     return{q:`${n} の正の約数の個数を求めなさい。`,ans:(a+1)*(b+1),unit:"個",ex:`${n} ＝ ${p}${a>1?"^"+a:""} × ${q2}${b>1?"^"+b:""} と素因数分解できるので、約数の個数は (${a} ＋ 1) × (${b} ＋ 1) ＝ ${(a+1)*(b+1)} 個です。`.replace(/\^(\d)/g,(s,d)=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[+d])};}
+   if(m===1){const g=R(2,15);let a=R(2,12),b=R(2,12);if(gcd(a,b)!==1)return GEN["準2"].find(t=>t.topic==="整数の性質").gen();
+     const askGcd=Math.random()<0.5;
+     return{q:`${g*a} と ${g*b} の${askGcd?"最大公約数":"最小公倍数"}を求めなさい。`,ans:askGcd?g:g*a*b,unit:"",ex:`${g*a} ＝ ${g} × ${a}、${g*b} ＝ ${g} × ${b} で、${a} と ${b} は互いに素です。${askGcd?"最大公約数は "+g:"最小公倍数は "+g+" × "+a+" × "+b+" ＝ "+(g*a*b)} です。`};}
+   const b=R(7,60),q2=R(2,15),r=R(1,b-1);const a=b*q2+r;
+   return{q:`${a} を ${b} で割ったときの余りを求めなさい。`,ans:r,unit:"",ex:`${a} ＝ ${b} × ${q2} ＋ ${r} なので、余りは ${r} です。`};
+ }},
+ {topic:"二次方程式の応用",kind:"applied",gen(){
+   const m=R(0,2);
+   if(m===0){const a=R(10,40),x=R(1,6);if(a-2*x<=0)return GEN["準2"].find(t=>t.topic==="二次方程式の応用").gen();
+     const S=(a-x)*(a-x);
+     return{group:true,intro:`1辺が ${a} m の正方形の土地に、図のように縦と横に同じ幅 x m の道をつくります。道を除いた部分の面積は ${S} m² です。`,skill:"表現技能",subs:[
+       {q:`道を除いた部分の面積を x で表した式 (${a} － x)² を展開したとき、x の係数を求めなさい。`,ans:-2*a,unit:"",ex:`(${a} － x)² ＝ x² － ${2*a}x ＋ ${a*a} なので、x の係数は －${2*a} です。`},
+       {q:`道の幅 x の値を求めなさい。`,ans:x,unit:"m",ex:`(${a} － x)² ＝ ${S} より ${a} － x ＝ ${a-x}（正の方）なので、x ＝ ${x} m です。`}
+     ]};}
+   if(m===1){const d=R(2,20),x=R(3,25);const A=x*(x+d);
+     return{group:true,intro:`縦の長さが x cm、横の長さが縦より ${d} cm 長い長方形の面積は ${A} cm² です。`,skill:"表現技能",subs:[
+       {q:`面積を x で表した式を展開したとき、x の係数を求めなさい。`,ans:d,unit:"",ex:`面積は x(x ＋ ${d}) ＝ x² ＋ ${d}x と表せるので、x の係数は ${d} です。`},
+       {q:`縦の長さ x の値を求めなさい。`,ans:x,unit:"cm",ex:`x² ＋ ${d}x － ${A} ＝ 0 を解くと x ＝ ${x}（正の方）です。`}
+     ]};}
+   const step=pick([1,2]);const x=step===1?R(5,50):R(3,30)*2;const P=x*(x-step);
+   return{group:true,intro:`連続する2つの正の${step===1?"整数":"偶数"}があり、その積は ${P} です。大きい方を x とします。`,skill:"表現技能",subs:[
+     {q:`小さい方を x で表したとき、x から引く数を求めなさい。`,ans:step,unit:"",ex:`連続する${step===1?"整数":"偶数"}なので、小さい方は x － ${step} です。引く数は ${step} です。`},
+     {q:`大きい方 x の値を求めなさい。`,ans:x,unit:"",ex:`x(x － ${step}) ＝ ${P} を解くと x ＝ ${x}（正の方）です。`}
+   ]};
+ }},
+ {topic:"平方根の整数部分・小数部分",kind:"applied",gen(){
+   const m=R(0,2);
+   let a=R(2,15);let n=R(a*a+1,(a+1)*(a+1)-1);
+   if(m===0)return{q:`√${n} の整数部分を a、小数部分を b とするとき、b² ＋ 2ab の値を求めなさい。`,ans:n-a*a,unit:"",ex:`a ＝ ${a} で、(a ＋ b)² ＝ ${n} です。展開すると a² ＋ b² ＋ 2ab ＝ ${n} なので、b² ＋ 2ab ＝ ${n} － ${a*a} ＝ ${n-a*a} です。`};
+   if(m===1)return{q:`√${n} の整数部分を a、小数部分を b とするとき、1 ÷ b を有理化した式における √${n} の係数を求めなさい。`,ans:fracStr(1,n-a*a),unit:"",ex:`a ＝ ${a}、b ＝ √${n} － ${a} です。1 ÷ b の分母と分子に √${n} ＋ ${a} をかけると分母は ${n} － ${a*a} ＝ ${n-a*a} になるので、√${n} の係数は ${fracStr(1,n-a*a)} です。`};
+   const k=R(1,9);
+   return{q:`√${n} ＋ ${k} の整数部分を求めなさい。`,ans:a+k,unit:"",ex:`${a} ＜ √${n} ＜ ${a+1} なので、${a+k} ＜ √${n} ＋ ${k} ＜ ${a+k+1} です。整数部分は ${a+k} です。`};
+ }},
+ {topic:"図形の性質",kind:"applied",gen(){
+   const m=R(0,3);
+   if(m===0){const base=R(4,20),h=R(3,15);
+     return{q:`底辺が ${base} cm、高さが ${h} cm の平行四辺形の面積を求めなさい。`,ans:base*h,unit:"cm²",ex:`平行四辺形の面積は底辺 × 高さ ＝ ${base} × ${h} ＝ ${base*h} cm² です。`};}
+   if(m===1){const p=R(1,9),q2=R(1,9),r=R(1,9),s=R(1,9);
+     /* メネラウス: (AF/FB)×(BD/DC)×(CE/EA)=1、最後の比を求める */
+     const ans=fracStr(q2*s,p*r);
+     return{q:`三角形 ABC の辺 AB、BC、CA（またはその延長）上に点 F、D、E があり、直線 DEF が三角形を横切っています。AF ÷ FB ＝ ${fracStr(p,q2)}、BD ÷ DC ＝ ${fracStr(r,s)} のとき、CE ÷ EA の値を求めなさい。`,ans:ans,unit:"",ex:`メネラウスの定理より、3つの比の積は1になります。CE ÷ EA ＝ 1 ÷ (${fracStr(p,q2)} × ${fracStr(r,s)}) ＝ ${ans} です。`};}
+   if(m===2){const a=R(2,12),b=R(2,12),c=R(2,12);
+     if((a*b)%c!==0)return GEN["準2"].find(t=>t.topic==="図形の性質").gen();
+     const d=a*b/c;
+     return{q:`円の2つの弦が円の内部で交わっています。一方の弦は交点で ${a} cm と ${b} cm に、もう一方の弦は ${c} cm と d cm に分けられています。d の値を求めなさい。`,ans:d,unit:"cm",ex:`方べきの定理より ${a} × ${b} ＝ ${c} × d なので、d ＝ ${d} cm です。`};}
+   let p=R(1,9),q2=R(1,9);const gg=gcd(p,q2);p/=gg;q2/=gg;const side=R(2,10);
+   const total=side;const part=fracStr(total*p,p+q2);
+   return{q:`三角形の1つの角の二等分線が対辺を ${p} ： ${q2} の比に分けます。対辺の長さが ${total} cm のとき、${p} の比に対応する部分の長さを求めなさい。`,ans:part,unit:"cm",ex:`角の二等分線の定理より、対辺は ${p} ： ${q2} に分かれます。求める長さは ${total} × ${p} ÷ (${p} ＋ ${q2}) ＝ ${part} cm です。`};
+ }},
+ {topic:"二次関数の最大・最小",kind:"applied",gen(){
+   const N=v=>String(v).replace("-","－");
+   const a=pick([1,1,2,-1,-2]);const p=R(-3,3),q2=R(-8,8);
+   const l=p-R(1,5),r=p+R(1,5);
+   const f=x=>a*(x-p)*(x-p)+q2;
+   const vals=[f(l),f(r),q2];
+   const mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals);
+   const T=(c,v)=>c===0?"":(c>0?" ＋ ":" － ")+(Math.abs(c)===1?v:Math.abs(c)+v);
+   const expanded=Math.random()<0.5;
+   const coef=a===1?"":(a===-1?"－":N(a));
+   const expr=expanded?("y ＝ "+coef+"x²"+T(-2*a*p,"x")+T(a*p*p+q2,"")):("y ＝ "+coef+(p===0?"x²":"(x"+T(-p,"")+")²")+T(q2,""));
+   return{group:true,intro:`二次関数 ${expr} について、x の範囲が ${N(l)} ≦ x ≦ ${N(r)} のときを考えます。`,skill:"表現技能",subs:[
+     {q:`この範囲における y の最大値を求めなさい。`,ans:mx,unit:"",ex:`頂点は (${N(p)}、${N(q2)}) で範囲の中にあります。両端の値は x ＝ ${N(l)} のとき ${N(f(l))}、x ＝ ${N(r)} のとき ${N(f(r))} です。最大値は ${N(mx)} です。`},
+     {q:`この範囲における y の最小値を求めなさい。`,ans:mn,unit:"",ex:`頂点の y 座標は ${N(q2)}、両端の値は ${N(f(l))} と ${N(f(r))} です。最小値は ${N(mn)} です。`}
+   ]};
+ }},
+ {topic:"三角比の測量",kind:"applied",gen(){
+   const m=R(0,2);
+   if(m===0){const ang=pick([30,45,60]);const k=R(2,12);
+     const d=ang===45?k:(ang===30?k*3:k);
+     const h2=ang===45?k*k:3*k*k;
+     return{q:`建物から ${d} m 離れた地点で、建物の最上部を見上げる角が ${ang}° でした。目の高さを無視するとき、建物の高さの2乗の値を求めなさい。`,ans:h2,unit:"",ex:`高さを h とすると h ＝ ${d} × tan ${ang}° です。h² ＝ ${h2} となります。`};}
+   if(m===1){const a=R(4,20),b=R(4,20);const ang=pick([60,120]);
+     const c2=ang===60?a*a+b*b-a*b:a*a+b*b+a*b;
+     return{q:`2つの地点 A、B は、地点 C からそれぞれ ${a} m、${b} m 離れていて、角 ACB は ${ang}° です。A と B の距離の2乗の値を求めなさい。`,ans:c2,unit:"",ex:`余弦定理より、距離の2乗は ${a}² ＋ ${b}² － 2 × ${a} × ${b} × cos ${ang}° ＝ ${c2} です。`};}
+   const Rr=R(3,15);const ang=pick([30,90]);
+   const side=ang===30?Rr:2*Rr;
+   return{q:`外接円の半径が ${Rr} cm の三角形で、1つの角が ${ang}° のとき、その対辺の長さを求めなさい。`,ans:side,unit:"cm",ex:`正弦定理より、対辺は 2 × ${Rr} × sin ${ang}° ＝ ${side} cm です。`};
+ }},
+ {topic:"確率（反復試行・余事象）",kind:"applied",gen(){
+   const m=R(0,4);
+   if(m===0){const n=pick([2,3,4]);const face=R(1,6);
+     const none=Math.pow(5,n),total=Math.pow(6,n);
+     return{group:true,intro:`さいころを ${n} 回投げます。`,skill:"整理技能",subs:[
+       {q:`${face}の目が1回も出ない確率を求めなさい。`,ans:fracStr(none,total),unit:"",ex:`1回で${face}の目が出ない確率は 5/6 なので、${n} 回とも出ない確率は ${fracStr(none,total)} です。`},
+       {q:`${face}の目が少なくとも1回出る確率を求めなさい。`,ans:fracStr(total-none,total),unit:"",ex:`余事象を考えて、1 － ${fracStr(none,total)} ＝ ${fracStr(total-none,total)} です。`}
+     ]};}
+   if(m===1){const n=pick([3,4,5,6]);const k=R(1,n-1);
+     const fact=x=>{let r=1;for(let i=2;i<=x;i++)r*=i;return r;};
+     const comb=fact(n)/(fact(k)*fact(n-k));const total=Math.pow(2,n);
+     const side=pick(["表","裏"]);
+     return{group:true,intro:`硬貨を ${n} 回投げます。`,skill:"整理技能",subs:[
+       {q:`${side}がちょうど ${k} 回出る確率を求めなさい。`,ans:fracStr(comb,total),unit:"",ex:`${side}が出る回の選び方は ${comb} 通り、全体は ${total} 通りなので、確率は ${fracStr(comb,total)} です。`},
+       {q:`${side}が少なくとも1回出る確率を求めなさい。`,ans:fracStr(total-1,total),unit:"",ex:`1回も${side}が出ない確率は ${fracStr(1,total)} なので、少なくとも1回出る確率は ${fracStr(total-1,total)} です。`}
+     ]};}
+   if(m===2){const r=R(1,10),w=R(1,10);const total=(r+w)*(r+w);
+     const col=pick([["赤玉","白玉"],["青玉","黄玉"],["赤玉","青玉"],["白玉","黒玉"]]);
+     return{group:true,intro:`${col[0]} ${r} 個と${col[1]} ${w} 個が入った袋から、玉を1個取り出して戻すことを2回行います。`,skill:"整理技能",subs:[
+       {q:`2回とも${col[0]}が出る確率を求めなさい。`,ans:fracStr(r*r,total),unit:"",ex:`1回で${col[0]}が出る確率は ${fracStr(r,r+w)} なので、2回とも${col[0]}の確率は ${fracStr(r*r,total)} です。`},
+       {q:`${col[0]}が少なくとも1回出る確率を求めなさい。`,ans:fracStr(total-w*w,total),unit:"",ex:`2回とも${col[1]}の確率は ${fracStr(w*w,total)} なので、少なくとも1回${col[0]}が出る確率は ${fracStr(total-w*w,total)} です。`}
+     ]};}
+   if(m===3){const n=pick([2,3,4,5]);const even=Math.random()<0.5;
+     const none=Math.pow(3,n),total=Math.pow(6,n);
+     return{group:true,intro:`さいころを ${n} 回投げます。`,skill:"整理技能",subs:[
+       {q:`${even?"偶数":"奇数"}の目が1回も出ない確率を求めなさい。`,ans:fracStr(none,total),unit:"",ex:`1回で${even?"偶数":"奇数"}の目が出ない確率は 1/2 なので、${n} 回とも出ない確率は ${fracStr(none,total)} です。`},
+       {q:`${even?"偶数":"奇数"}の目が少なくとも1回出る確率を求めなさい。`,ans:fracStr(total-none,total),unit:"",ex:`余事象を考えて、1 － ${fracStr(none,total)} ＝ ${fracStr(total-none,total)} です。`}
+     ]};}
+   const r=R(1,8),w=R(1,8);const total=Math.pow(r+w,3);
+   const col=pick([["赤玉","白玉"],["青玉","黄玉"],["赤玉","青玉"],["白玉","黒玉"]]);
+   return{group:true,intro:`${col[0]} ${r} 個と${col[1]} ${w} 個が入った袋から、玉を1個取り出して戻すことを3回行います。`,skill:"整理技能",subs:[
+     {q:`3回とも${col[0]}が出る確率を求めなさい。`,ans:fracStr(r*r*r,total),unit:"",ex:`1回で${col[0]}が出る確率は ${fracStr(r,r+w)} なので、3回とも${col[0]}の確率は ${fracStr(r*r*r,total)} です。`},
+     {q:`${col[0]}が少なくとも1回出る確率を求めなさい。`,ans:fracStr(total-w*w*w,total),unit:"",ex:`3回とも${col[1]}の確率は ${fracStr(w*w*w,total)} なので、少なくとも1回${col[0]}が出る確率は ${fracStr(total-w*w*w,total)} です。`}
+   ]};
+ }},
+ {topic:"特有問題",kind:"applied",gen(){
+   const m=R(0,5);
+   if(m===0){const n=R(6,60);
+     return{q:`${n} 人が集まって、全員が他の全員と1回ずつ握手をします。握手の回数の合計を求めなさい。`,ans:n*(n-1)/2,unit:"回",ex:`2人の組の数と同じなので、${n} × ${n-1} ÷ 2 ＝ ${n*(n-1)/2} 回です。`};}
+   if(m===1){const n=R(5,30);
+     return{q:`正 ${n} 角形の対角線の本数を求めなさい。`,ans:n*(n-3)/2,unit:"本",ex:`1つの頂点から ${n-3} 本引け、頂点は ${n} 個ありますが、各対角線を2回数えるので、${n} × ${n-3} ÷ 2 ＝ ${n*(n-3)/2} 本です。`};}
+   if(m===2){const n=R(10,100);const cycle=[6,2,4,8];const ans=cycle[(n-1)%4];
+     return{q:`2 の ${n} 乗の数の、一の位の数字を求めなさい。`,ans:ans,unit:"",ex:`2の累乗の一の位は 2、4、8、6 の順にくり返します。${n} 乗では ${ans} です。`};}
+   if(m===3){const n=R(10,120);
+     return{q:`1 から ${n} までの整数の和を求めなさい。`,ans:n*(n+1)/2,unit:"",ex:`和は ${n} × ${n+1} ÷ 2 ＝ ${n*(n+1)/2} です。`};}
+   if(m===4){const n=R(5,40);
+     return{q:`図形を並べていくと、1番目は3個、2番目は6個、3番目は10個、4番目は15個の点でできています。${n} 番目の図形の点の個数を求めなさい。`,ans:(n+1)*(n+2)/2,unit:"個",ex:`点の個数は 1 ＋ 2 ＋ … ＋ ${n+1} ＝ ${n+1} × ${n+2} ÷ 2 ＝ ${(n+1)*(n+2)/2} 個です。`};}
+   const n=R(5,45);
+   return{q:`最初の ${n} 個の奇数 1、3、5、… の和を求めなさい。`,ans:n*n,unit:"",ex:`奇数を小さい順に ${n} 個足すと ${n}² ＝ ${n*n} になります。`};
+ }},
+ {topic:"データの分析（応用）",kind:"applied",gen(){
+   const m=R(0,1);
+   if(m===0){const mean=R(6,20);const devs=pick([[-4,-2,0,2,4],[-3,-3,0,3,3],[-5,-1,0,1,5],[-2,-1,0,1,2],[-6,0,0,0,6]]);
+     const vals=devs.map(d=>mean+d);
+     const varr=devs.reduce((a,d)=>a+d*d,0)/devs.length;
+     return{group:true,intro:`ある5人のテストの得点は ${vals.join("点、")}点 でした。`,skill:"統計技能",subs:[
+       {q:`得点の平均値を求めなさい。`,ans:mean,unit:"点",ex:`合計は ${mean*5} 点なので、平均値は ${mean*5} ÷ 5 ＝ ${mean} 点です。`},
+       {q:`得点の分散を求めなさい。`,ans:dec(varr),unit:"",ex:`平均値からの偏差の2乗の平均をとると、分散は ${fmt(dec(varr))} です。`}
+     ]};}
+   const n1=pick([10,20,30]),n2=pick([10,20,30]);const m1=R(40,80),m2=R(40,80);
+   if((n1*m1+n2*m2)%(n1+n2)!==0)return GEN["準2"].find(t=>t.topic==="データの分析（応用）").gen();
+   const all=(n1*m1+n2*m2)/(n1+n2);
+   const total=n1*m1+n2*m2;
+   return{group:true,intro:`A組 ${n1} 人の平均点は ${m1} 点、B組 ${n2} 人の平均点は ${m2} 点でした。`,skill:"統計技能",subs:[
+     {q:`A組とB組を合わせた合計点を求めなさい。`,ans:total,unit:"点",ex:`A組の合計は ${n1} × ${m1} ＝ ${n1*m1} 点、B組の合計は ${n2} × ${m2} ＝ ${n2*m2} 点で、合わせると ${total} 点です。`},
+     {q:`A組とB組を合わせた全体の平均点を求めなさい。`,ans:all,unit:"点",ex:`合計 ${total} 点を ${n1+n2} 人でわると、平均点は ${all} 点です。`}
+   ]};
+ }},
+ {topic:"整数の性質（応用）",kind:"applied",gen(){
+   const m=R(0,2);
+   if(m===0){const a=pick([2,3,4,5]),b=pick([3,5,7]);if(a===b)return GEN["準2"].find(t=>t.topic==="整数の性質（応用）").gen();
+     const t=R(3,8);const c=a*b*t;
+     let cnt=0;for(let x=0;x*a<=c;x++){if((c-a*x)%b===0)cnt++;}
+     return{q:`${a}x ＋ ${b}y ＝ ${c} を満たす、0以上の整数の組 (x、y) の個数を求めなさい。`,ans:cnt,unit:"組",ex:`x の値を順に調べると、y が0以上の整数になる組は ${cnt} 組あります。`};}
+   if(m===1){const a=pick([3,4,5,6]),b=pick([5,7,8,9]);if(gcd(a,b)!==1)return GEN["準2"].find(t=>t.topic==="整数の性質（応用）").gen();
+     const r1=R(0,a-1),r2=R(0,b-1);
+     let ans=0;for(let n=1;n<=a*b;n++){if(n%a===r1&&n%b===r2){ans=n;break;}}
+     return{q:`${a} で割ると ${r1} 余り、${b} で割ると ${r2} 余る正の整数のうち、最も小さいものを求めなさい。`,ans:ans,unit:"",ex:`条件を満たす数を小さい順に調べると、最も小さいものは ${ans} です。`};}
+   const n=R(3,6),start=R(2,30);
+   const sum=n*start+n*(n-1)/2;
+   return{q:`連続する ${n} 個の整数の和が ${sum} のとき、最も小さい整数を求めなさい。`,ans:start,unit:"",ex:`最も小さい整数を x とすると、和は ${n}x ＋ ${n*(n-1)/2} ＝ ${sum} となり、x ＝ ${start} です。`};
+ }}
+];
+GEN["2"]=[
+{topic:"展開（高次）",kind:"calc",gen(){
+  const sg=v=>v>=0?"＋ "+v:"－ "+(-v);
+  const C=(n,k)=>{let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return Math.round(r);};
+  const m=R(0,3);
+  if(m===0){
+    const a=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
+    const t=pick([["x² の係数",3*a],["x の係数",3*a*a],["定数項",a*a*a]]);
+    return{q:`(x ${sg(a)})³ を展開したとき、${t[0]}を求めなさい。`,ans:t[1],unit:"",
+      ex:`(x ${sg(a)})³ ＝ x³ ＋ 3×(${a})x² ＋ 3×(${a})²x ＋ (${a})³ と展開できます。\n${t[0]}は ${t[1]} です。`};
+  }
+  if(m===1){
+    const a=R(2,4),b=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+    const t=pick([["x³ の係数",a*a*a],["x² の係数",3*a*a*b],["x の係数",3*a*b*b],["定数項",b*b*b]]);
+    return{q:`(${a}x ${sg(b)})³ を展開したとき、${t[0]}を求めなさい。`,ans:t[1],unit:"",
+      ex:`(${a}x ${sg(b)})³ ＝ (${a}x)³ ＋ 3(${a}x)²(${b}) ＋ 3(${a}x)(${b})² ＋ (${b})³ と展開できます。\n${t[0]}は ${t[1]} です。`};
+  }
+  if(m===2){
+    const n=R(5,8),a=pick([-3,-2,-1,1,2,3]),k=R(1,n-1);
+    const coef=C(n,k)*Math.pow(a,n-k);
+    return{q:`(x ${sg(a)}) の ${n} 乗を展開したとき、x の ${k} 乗の項の係数を求めなさい。`,ans:coef,unit:"",
+      ex:`二項定理より、x の ${k} 乗の項は ${C(n,k)} × x の ${k} 乗 × (${a}) の ${n-k} 乗 です。\n係数は ${C(n,k)} × ${Math.pow(a,n-k)} ＝ ${coef} です。`};
+  }
+  const n=R(4,6),a=R(2,3),b=pick([-3,-2,-1,1,2,3]);
+  if(Math.random()<0.5){
+    const coef=n*Math.pow(a,n-1)*b;
+    return{q:`(${a}x ${sg(b)}) の ${n} 乗を展開したとき、x の ${n-1} 乗の項の係数を求めなさい。`,ans:coef,unit:"",
+      ex:`二項定理より、x の ${n-1} 乗の項は ${n} × (${a}x) の ${n-1} 乗 × (${b}) です。\n係数は ${n} × ${Math.pow(a,n-1)} × (${b}) ＝ ${coef} です。`};
+  }
+  const coef=C(n,2)*Math.pow(a,n-2)*b*b;
+  return{q:`(${a}x ${sg(b)}) の ${n} 乗を展開したとき、x の ${n-2} 乗の項の係数を求めなさい。`,ans:coef,unit:"",
+    ex:`二項定理より、x の ${n-2} 乗の項は ${C(n,2)} × (${a}x) の ${n-2} 乗 × (${b})² です。\n係数は ${C(n,2)} × ${Math.pow(a,n-2)} × ${b*b} ＝ ${coef} です。`};
+}},
+{topic:"因数分解（高次）",kind:"calc",gen(){
+  const sg=v=>v>=0?"＋ "+v:"－ "+(-v);
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const m=R(0,3);
+  if(m===0){
+    const pool=[-5,-4,-3,-2,-1,1,2,3,4,5];const r=[];
+    while(r.length<3){const v=pick(pool);if(!r.includes(v))r.push(v);}
+    const[a,b,c]=r,p=a+b+c,q=a*b+b*c+c*a,s=a*b*c;
+    const big=Math.random()<0.5;
+    const ans=big?Math.max(a,b,c):Math.min(a,b,c);
+    return{q:`x³${tm(p,"x²")}${tm(q,"x")}${tm(s,"")} ＝ (x ＋ a)(x ＋ b)(x ＋ c) と因数分解できるとき、a、b、c のうち最も${big?"大きい":"小さい"}ものを求めなさい。`,ans:ans,unit:"",
+      ex:`因数分解すると (x ${sg(a)})(x ${sg(b)})(x ${sg(c)}) となります。\na、b、c は ${a}、${b}、${c} なので、最も${big?"大きい":"小さい"}ものは ${ans} です。`};
+  }
+  if(m===1){
+    const p=R(-6,6),q=R(-8,8),s=R(-10,10),t=R(-3,3);
+    const val=t*t*t+p*t*t+q*t+s;
+    return{q:`整式 P(x) ＝ x³${tm(p,"x²")}${tm(q,"x")}${tm(s,"")} を x ${sg(-t)} で割った余りを求めなさい。`,ans:val,unit:"",
+      ex:`剰余の定理より、余りは P(${t}) です。\nP(${t}) ＝ ${t*t*t} ${sg(p*t*t)} ${sg(q*t)} ${sg(s)} ＝ ${val} です。`};
+  }
+  if(m===2){
+    const c=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);
+    const askCoef=Math.random()<0.5;
+    return{q:`x³ ${sg(c*c*c)} を因数分解したとき、2次式の因数の${askCoef?" x の係数":"定数項"}を求めなさい。`,
+      ans:askCoef?-c:c*c,unit:"",
+      ex:`x³ ${sg(c*c*c)} ＝ (x ${sg(c)})(x² ${sg(-c)}x ＋ ${c*c}) と因数分解できます。\n2次式の${askCoef?" x の係数は "+(-c):"定数項は "+(c*c)} です。`};
+  }
+  const u=R(1,4);let v=R(1,6);if(v===u)v=u+1;
+  const p=-(u*u+v*v),s=u*u*v*v;
+  const big=Math.random()<0.5;
+  return{q:`方程式 x⁴${tm(p,"x²")}${tm(s,"")} ＝ 0 の解のうち、最も${big?"大きい":"小さい"}ものを求めなさい。`,
+    ans:big?Math.max(u,v):-Math.max(u,v),unit:"",
+    ex:`左辺は (x² － ${u*u})(x² － ${v*v}) と因数分解できます。\n解は x ＝ ±${u}、±${v} なので、最も${big?"大きい":"小さい"}ものは ${big?Math.max(u,v):-Math.max(u,v)} です。`};
+}},
+{topic:"有理化・分数式",kind:"calc",gen(){
+  const sg=v=>v>=0?"＋ "+v:"－ "+(-v);
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const m=R(0,3);
+  if(m===0){
+    const A=pick([-5,-4,-3,-2,-1,1,2,3,4,5]),B=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+    let a=R(-4,5),b=R(-4,5);if(b===a)b=a+1;
+    const cx=A+B,cc=A*b+B*a;
+    const num=cx===0?String(cc):((cx===1?"x":cx===-1?"－x":cx+"x")+tm(cc,""));
+    const askA=Math.random()<0.5;
+    return{q:`(${num}) ÷ ((x ${sg(a)})(x ${sg(b)})) ＝ A ÷ (x ${sg(a)}) ＋ B ÷ (x ${sg(b)}) と表せるとき、${askA?"A":"B"} の値を求めなさい。`,
+      ans:askA?A:B,unit:"",
+      ex:`分子は A(x ${sg(b)}) ＋ B(x ${sg(a)}) と等しくなります。\n係数を比べると A ＋ B ＝ ${cx}、${b}A ${sg(a)}B ＝ ${cc} となり、これを解いて A ＝ ${A}、B ＝ ${B} です。`};
+  }
+  if(m===1){
+    const a=pick([-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8]);
+    let t=R(-9,9);if(t===a)t=a+1;
+    return{q:`(x² － ${a*a}) ÷ (x ${sg(-a)}) を簡単にした式に x ＝ ${t} を代入した値を求めなさい。`,ans:t+a,unit:"",
+      ex:`x² － ${a*a} ＝ (x ${sg(-a)})(x ${sg(a)}) なので、割り算の結果は x ${sg(a)} です。\nx ＝ ${t} を代入すると ${t} ${sg(a)} ＝ ${t+a} です。`};
+  }
+  if(m===2){
+    const list=[2,3,5,6,7,10,11,13];
+    let a=pick(list),b=pick(list);if(b===a)b=a===13?2:a+1;
+    if(!list.includes(b))b=3;
+    const mm=pick([-4,-3,-2,-1,1,2,3,4]);
+    const k=mm*(a-b);
+    const askP=Math.random()<0.5;
+    return{q:`${k} ÷ (√${a} ＋ √${b}) ＝ p√${a} ＋ q√${b} と表せるとき、${askP?"p":"q"} の値を求めなさい。`,
+      ans:askP?mm:-mm,unit:"",
+      ex:`分母と分子に √${a} － √${b} をかけると、分母は ${a} － ${b} ＝ ${a-b} になります。\n${k} ÷ ${a-b} ＝ ${mm} なので、式は ${mm}√${a} ${sg(-mm)}√${b} となり、p ＝ ${mm}、q ＝ ${-mm} です。`};
+  }
+  const list=[2,3,5,6,7,10,14,15];
+  let a=pick(list),b=pick(list);
+  if(b===a||Number.isInteger(Math.sqrt(a*b)))return GEN["2"].find(t=>t.topic==="有理化・分数式").gen();
+  const askP=Math.random()<0.5;
+  return{q:`(√${a} ＋ √${b}) ÷ (√${a} － √${b}) ＝ p ＋ q√${a*b} と表せるとき、${askP?"p":"q"} の値を求めなさい。`,
+    ans:askP?fr(a+b,a-b):fr(2,a-b),unit:"",
+    ex:`分母と分子に √${a} ＋ √${b} をかけると、分子は ${a} ＋ ${b} ＋ 2√${a*b}、分母は ${a} － ${b} ＝ ${a-b} になります。\nよって p ＝ ${fr(a+b,a-b)}、q ＝ ${fr(2,a-b)} です。`};
+}},
+{topic:"二次関数の最大・最小（定数）",kind:"calc",gen(){
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const m=R(0,3);
+  if(m===0){
+    const h=R(-6,6),k=R(-10,10);
+    const askVal=Math.random()<0.5;
+    return{q:`f(x) ＝ x²${tm(-2*h,"x")}${tm(h*h+k,"")} の最小値をとる x の値と最小値のうち、${askVal?"最小値":"x の値"}を求めなさい。`,
+      ans:askVal?k:h,unit:"",
+      ex:`平方完成すると f(x) ＝ (x ${h>=0?"－ "+h:"＋ "+(-h)})² ${k>=0?"＋ "+k:"－ "+(-k)} となります。\n頂点は (${h}, ${k}) なので、x ＝ ${h} のとき最小値 ${k} をとります。`};
+  }
+  if(m===1){
+    const h=R(-6,6),k=R(-5,15);
+    const askVal=Math.random()<0.5;
+    return{q:`f(x) ＝ －x²${tm(2*h,"x")}${tm(k-h*h,"")} の最大値をとる x の値と最大値のうち、${askVal?"最大値":"x の値"}を求めなさい。`,
+      ans:askVal?k:h,unit:"",
+      ex:`平方完成すると f(x) ＝ －(x ${h>=0?"－ "+h:"＋ "+(-h)})² ${k>=0?"＋ "+k:"－ "+(-k)} となります。\n頂点は (${h}, ${k}) なので、x ＝ ${h} のとき最大値 ${k} をとります。`};
+  }
+  if(m===2){
+    const h=R(-6,6),b=R(-10,10);
+    if(Math.random()<0.5){
+      return{q:`f(x) ＝ x² ＋ ax ${b>=0?"＋ "+b:"－ "+(-b)} が x ＝ ${h} で最小値をとるとき、定数 a の値を求めなさい。`,ans:-2*h,unit:"",
+        ex:`頂点の x 座標は －a÷2 です。これが ${h} と等しいので、a ＝ ${-2*h} です。`};
+    }
+    const a=R(-6,6),t=R(-5,5),v=t*t+a*t+b;
+    return{q:`f(x) ＝ x²${tm(a,"x")} ＋ b について f(${t}) ＝ ${v} のとき、定数 b の値を求めなさい。`,ans:b,unit:"",
+      ex:`x ＝ ${t} を代入すると ${t*t} ${a*t>=0?"＋ "+(a*t):"－ "+(-a*t)} ＋ b ＝ ${v} となります。\nよって b ＝ ${v} － ${t*t+a*t} ＝ ${b} です。`};
+  }
+  const h=R(-3,3),k=R(-8,8),l=h-R(1,4),r=h+R(1,5);
+  const fl=(l-h)*(l-h)+k,fr2=(r-h)*(r-h)+k;
+  const ans=Math.max(fl,fr2);
+  return{q:`f(x) ＝ x²${tm(-2*h,"x")}${tm(h*h+k,"")} の ${l} ≦ x ≦ ${r} における最大値を求めなさい。`,ans:ans,unit:"",
+    ex:`頂点は (${h}, ${k}) で定義域の中にあります。最大値は両端のどちらかでとります。\nf(${l}) ＝ ${fl}、f(${r}) ＝ ${fr2} なので、最大値は ${ans} です。`};
+}},
+{topic:"三角比（正弦・余弦定理）",kind:"calc",gen(){
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const m=R(0,4);
+  if(m===0){
+    const b=R(3,12),c=R(3,12),ang=pick([60,120]);
+    const a2=ang===60?b*b+c*c-b*c:b*b+c*c+b*c;
+    return{q:`三角形 ABC において AB ＝ ${c}、AC ＝ ${b}、角 A ＝ ${ang}° のとき、辺 BC の長さの2乗を求めなさい。`,ans:a2,unit:"",
+      ex:`余弦定理より BC² ＝ ${c}² ＋ ${b}² － 2×${c}×${b}×cos ${ang}° です。\ncos ${ang}° ＝ ${ang===60?"1/2":"－1/2"} なので、BC² ＝ ${a2} です。`};
+  }
+  if(m===1){
+    const b=2*R(1,6),c=2*R(1,6),ang=pick([60,120]);
+    const n=b*c/4;
+    return{q:`三角形 ABC において AB ＝ ${c}、AC ＝ ${b}、角 A ＝ ${ang}° のとき、面積は n√3 と表せます。n の値を求めなさい。`,ans:n,unit:"",
+      ex:`面積は (1/2)×${c}×${b}×sin ${ang}° です。sin ${ang}° ＝ √3/2 なので、面積は ${n}√3 となり、n ＝ ${n} です。`};
+  }
+  if(m===2){
+    const b=R(4,12),c=R(4,12);
+    let a=R(Math.abs(b-c)+1,b+c-1);
+    if(a*a>=b*b+c*c)return GEN["2"].find(t=>t.topic==="三角比（正弦・余弦定理）").gen();
+    return{q:`3辺の長さが ${a}、${b}、${c} の三角形において、長さ ${a} の辺の対角を A とするとき、cos A の値を求めなさい。`,
+      ans:fr(b*b+c*c-a*a,2*b*c),unit:"",
+      ex:`余弦定理より cos A ＝ (${b}² ＋ ${c}² － ${a}²) ÷ (2×${b}×${c}) ＝ ${b*b+c*c-a*a}/${2*b*c} ＝ ${fr(b*b+c*c-a*a,2*b*c)} です。`};
+  }
+  if(m===3){
+    const Rr=R(3,15),ang=pick([30,60,90,120]);
+    if(ang===30||ang===90){
+      const a=ang===30?Rr:2*Rr;
+      return{q:`外接円の半径が ${Rr} の三角形 ABC において、角 A ＝ ${ang}° のとき、辺 BC の長さを求めなさい。`,ans:a,unit:"",
+        ex:`正弦定理より BC ＝ 2×${Rr}×sin ${ang}° ＝ ${a} です。`};
+    }
+    return{q:`外接円の半径が ${Rr} の三角形 ABC において、角 A ＝ ${ang}° のとき、辺 BC の長さの2乗を求めなさい。`,ans:3*Rr*Rr,unit:"",
+      ex:`正弦定理より BC ＝ 2×${Rr}×sin ${ang}° ＝ ${Rr}√3 です。\n2乗すると ${3*Rr*Rr} になります。`};
+  }
+  const a=R(5,14);let b=R(2,2*a-1);
+  return{q:`三角形 ABC において BC ＝ ${a}、CA ＝ ${b}、角 A ＝ 30° のとき、sin B の値を求めなさい。`,
+    ans:fr(b,2*a),unit:"",
+    ex:`正弦定理より sin B ÷ ${b} ＝ sin 30° ÷ ${a} です。\nsin 30° ＝ 1/2 なので、sin B ＝ ${b}÷(2×${a}) ＝ ${fr(b,2*a)} です。`};
+}},
+{topic:"n進法（応用）",kind:"calc",gen(){
+  const m=R(0,3);
+  const digits=(n,len)=>{let s=String(R(1,n-1));for(let i=1;i<len;i++)s+=String(R(0,n-1));return s;};
+  const val=(s,n)=>{let v=0;for(const ch of s)v=v*n+Number(ch);return v;};
+  if(m===0){
+    const n=R(2,9),s=digits(n,R(3,4));
+    return{q:`${n}進法で表された数 ${s} を10進法で表しなさい。`,ans:val(s,n),unit:"",
+      ex:`位の重みを使って計算します。\n${s}（${n}進法）＝ ${val(s,n)}（10進法）です。`};
+  }
+  if(m===1){
+    const n=R(2,9),v=R(20,500);
+    const rep=v.toString(n);
+    return{q:`10進法で表された数 ${v} を${n}進法で表しなさい。`,ans:Number(rep),unit:"",
+      ex:`${v} を ${n} で繰り返し割って余りを並べると、${n}進法では ${rep} となります。`};
+  }
+  if(m===2){
+    const n=R(3,9),s1=digits(n,R(2,3)),s2=digits(n,R(2,3));
+    const sum=val(s1,n)+val(s2,n);
+    if(Math.random()<0.5){
+      return{q:`${n}進法で表された数 ${s1} と ${s2} の和を10進法で表しなさい。`,ans:sum,unit:"",
+        ex:`${s1}（${n}進法）＝ ${val(s1,n)}、${s2}（${n}進法）＝ ${val(s2,n)} なので、和は ${val(s1,n)} ＋ ${val(s2,n)} ＝ ${sum} です。`};
+    }
+    return{q:`${n}進法で表された数 ${s1} と ${s2} の和を${n}進法で表しなさい。`,ans:Number(sum.toString(n)),unit:"",
+      ex:`10進法では ${val(s1,n)} ＋ ${val(s2,n)} ＝ ${sum} です。これを${n}進法に直すと ${sum.toString(n)} となります。`};
+  }
+  const n=R(3,9);let s1=digits(n,3),s2=digits(n,2);
+  let v1=val(s1,n),v2=val(s2,n);
+  if(v1<v2){const t=s1;s1=s2;s2=t;const tv=v1;v1=v2;v2=tv;}
+  if(Math.random()<0.5){
+    return{q:`${n}進法で表された数 ${s1} から ${s2} を引いた差を10進法で表しなさい。`,ans:v1-v2,unit:"",
+      ex:`${s1}（${n}進法）＝ ${v1}、${s2}（${n}進法）＝ ${v2} なので、差は ${v1} － ${v2} ＝ ${v1-v2} です。`};
+  }
+  const a=R(2,9),b=R(2,9);
+  return{q:`${n}進法で表された数 ${a.toString(n)} と ${b.toString(n)} の積を${n}進法で表しなさい。`,ans:Number((a*b).toString(n)),unit:"",
+    ex:`10進法では ${a} × ${b} ＝ ${a*b} です。これを${n}進法に直すと ${(a*b).toString(n)} となります。`};
+}},
+{topic:"確率（さいころ・玉）",kind:"calc",gen(){
+  const fr=(n,d)=>fracStr(n,d);
+  const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return Math.round(r);};
+  const m=R(0,5);
+  if(m===0){
+    const s=R(2,12);let cnt=0;
+    for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j===s)cnt++;
+    return{q:`大小2個のさいころを投げるとき、出る目の和が ${s} になる確率を求めなさい。`,ans:fr(cnt,36),unit:"",
+      ex:`目の出方は全部で 36 通り、和が ${s} になるのは ${cnt} 通りです。\n確率は ${cnt}/36 ＝ ${fr(cnt,36)} です。`};
+  }
+  if(m===1){
+    const k=pick([2,3,4,5,6]);let cnt=0;
+    for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if((i*j)%k===0)cnt++;
+    const s=R(4,11);let cnt2=0;
+    for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j>=s)cnt2++;
+    if(Math.random()<0.5){
+      return{q:`大小2個のさいころを投げるとき、出る目の積が ${k} の倍数になる確率を求めなさい。`,ans:fr(cnt,36),unit:"",
+        ex:`目の出方は全部で 36 通り、積が ${k} の倍数になるのは ${cnt} 通りです。\n確率は ${cnt}/36 ＝ ${fr(cnt,36)} です。`};
+    }
+    return{q:`大小2個のさいころを投げるとき、出る目の和が ${s} 以上になる確率を求めなさい。`,ans:fr(cnt2,36),unit:"",
+      ex:`目の出方は全部で 36 通り、和が ${s} 以上になるのは ${cnt2} 通りです。\n確率は ${cnt2}/36 ＝ ${fr(cnt2,36)} です。`};
+  }
+  if(m===2){
+    const r=R(2,11),w=R(2,11),tot=C(r+w,2);
+    const t=R(0,2);
+    if(t===0)return{q:`赤玉 ${r} 個、白玉 ${w} 個の入った袋から同時に2個取り出すとき、2個とも赤玉である確率を求めなさい。`,
+      ans:fr(C(r,2),tot),unit:"",
+      ex:`取り出し方は全部で ${tot} 通り、2個とも赤玉なのは ${C(r,2)} 通りです。\n確率は ${C(r,2)}/${tot} ＝ ${fr(C(r,2),tot)} です。`};
+    if(t===1)return{q:`赤玉 ${r} 個、白玉 ${w} 個の入った袋から同時に2個取り出すとき、赤玉と白玉が1個ずつである確率を求めなさい。`,
+      ans:fr(r*w,tot),unit:"",
+      ex:`取り出し方は全部で ${tot} 通り、赤玉と白玉が1個ずつなのは ${r}×${w} ＝ ${r*w} 通りです。\n確率は ${r*w}/${tot} ＝ ${fr(r*w,tot)} です。`};
+    return{q:`赤玉 ${r} 個、白玉 ${w} 個の入った袋から同時に2個取り出すとき、少なくとも1個が赤玉である確率を求めなさい。`,
+      ans:fr(tot-C(w,2),tot),unit:"",
+      ex:`2個とも白玉である確率は ${C(w,2)}/${tot} です。\n余事象を考えて、求める確率は 1 － ${C(w,2)}/${tot} ＝ ${fr(tot-C(w,2),tot)} です。`};
+  }
+  if(m===3){
+    const r=R(4,10),w=R(3,10),tot=C(r+w,3);
+    if(Math.random()<0.5){
+      return{q:`赤玉 ${r} 個、白玉 ${w} 個の入った袋から同時に3個取り出すとき、3個とも赤玉である確率を求めなさい。`,
+        ans:fr(C(r,3),tot),unit:"",
+        ex:`取り出し方は全部で ${tot} 通り、3個とも赤玉なのは ${C(r,3)} 通りです。\n確率は ${C(r,3)}/${tot} ＝ ${fr(C(r,3),tot)} です。`};
+    }
+    const ways=C(r,2)*w;
+    return{q:`赤玉 ${r} 個、白玉 ${w} 個の入った袋から同時に3個取り出すとき、赤玉がちょうど2個である確率を求めなさい。`,
+      ans:fr(ways,tot),unit:"",
+      ex:`取り出し方は全部で ${tot} 通り、赤玉2個と白玉1個なのは ${C(r,2)}×${w} ＝ ${ways} 通りです。\n確率は ${ways}/${tot} ＝ ${fr(ways,tot)} です。`};
+  }
+  if(m===4){
+    const s=R(3,18);let cnt=0;
+    for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)for(let k=1;k<=6;k++)if(i+j+k===s)cnt++;
+    return{q:`3個のさいころを同時に投げるとき、出る目の和が ${s} になる確率を求めなさい。`,ans:fr(cnt,216),unit:"",
+      ex:`目の出方は全部で 216 通り、和が ${s} になるのは ${cnt} 通りです。\n確率は ${cnt}/216 ＝ ${fr(cnt,216)} です。`};
+  }
+  const r=R(2,8),w=R(2,8),b=R(2,8),tot=C(r+w+b,2);
+  if(Math.random()<0.5){
+    const same=C(r,2)+C(w,2)+C(b,2);
+    return{q:`赤玉 ${r} 個、白玉 ${w} 個、青玉 ${b} 個の入った袋から同時に2個取り出すとき、2個が同じ色である確率を求めなさい。`,
+      ans:fr(same,tot),unit:"",
+      ex:`取り出し方は全部で ${tot} 通り、同じ色なのは ${C(r,2)} ＋ ${C(w,2)} ＋ ${C(b,2)} ＝ ${same} 通りです。\n確率は ${same}/${tot} ＝ ${fr(same,tot)} です。`};
+  }
+  return{q:`赤玉 ${r} 個、白玉 ${w} 個、青玉 ${b} 個の入った袋から同時に2個取り出すとき、赤玉と青玉が1個ずつである確率を求めなさい。`,
+    ans:fr(r*b,tot),unit:"",
+    ex:`取り出し方は全部で ${tot} 通り、赤玉と青玉が1個ずつなのは ${r}×${b} ＝ ${r*b} 通りです。\n確率は ${r*b}/${tot} ＝ ${fr(r*b,tot)} です。`};
+}},
+{topic:"内分点・外分点",kind:"calc",gen(){
+  const m=R(1,5);let n=R(1,5);
+  const external=Math.random()<0.5;
+  if(external&&n===m)n=m===5?4:m+1;
+  const px=R(-8,8),py=R(-8,8);
+  const vx=pick([-3,-2,-1,1,2,3]),vy=pick([-3,-2,-1,1,2,3]);
+  let ax,ay,bx,by;
+  if(!external){ax=px-m*vx;ay=py-m*vy;bx=px+n*vx;by=py+n*vy;}
+  else{ax=px-m*vx;ay=py-m*vy;bx=px-n*vx;by=py-n*vy;}
+  const askX=Math.random()<0.5;
+  const kind=external?"外分":"内分";
+  const fx=external?`(${m} × ${bx} － ${n} × ${ax}) ÷ (${m} － ${n})`:`(${n} × ${ax} ＋ ${m} × ${bx}) ÷ (${m} ＋ ${n})`;
+  const fy=external?`(${m} × ${by} － ${n} × ${ay}) ÷ (${m} － ${n})`:`(${n} × ${ay} ＋ ${m} × ${by}) ÷ (${m} ＋ ${n})`;
+  return{q:`2点 A(${ax}, ${ay})、B(${bx}, ${by}) を ${m}：${n} に${kind}する点の ${askX?"x":"y"} 座標を求めなさい。`,
+    ans:askX?px:py,unit:"",
+    ex:`${kind}点の座標は、x 座標が ${fx} ＝ ${px}、y 座標が ${fy} ＝ ${py} です。\n求める ${askX?"x":"y"} 座標は ${askX?px:py} です。`};
+}},
+{topic:"整式の割り算",kind:"calc",gen(){
+  const sg=v=>v>=0?"＋ "+v:"－ "+(-v);
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const m=R(0,3);
+  if(m===0){
+    const p=R(-6,6),q=R(-8,8),s=R(-10,10),t=R(-3,3);
+    const val=t*t*t+p*t*t+q*t+s;
+    return{q:`整式 x³${tm(p,"x²")}${tm(q,"x")}${tm(s,"")} を x ${sg(-t)} で割った余りを求めなさい。`,ans:val,unit:"",
+      ex:`剰余の定理より、余りは x ＝ ${t} を代入した値です。\n${t*t*t} ${sg(p*t*t)} ${sg(q*t)} ${sg(s)} ＝ ${val} です。`};
+  }
+  if(m===1){
+    const a=R(-4,4),u=R(-5,5),v=R(-6,6),r=R(-8,8);
+    const p=u-a,q=v-a*u,s=-a*v+r;
+    const t=R(0,2);
+    const ask=["商の x の係数","商の定数項","余り"][t];
+    const ans=[u,v,r][t];
+    return{q:`整式 x³${tm(p,"x²")}${tm(q,"x")}${tm(s,"")} を x ${sg(-a)} で割ったときの${ask}を求めなさい。`,ans:ans,unit:"",
+      ex:`割り算を実行すると、商は x²${tm(u,"x")}${tm(v,"")}、余りは ${r} となります。\n${ask}は ${ans} です。`};
+  }
+  if(m===2){
+    let a=R(-4,4),b=R(-4,4);if(b===a)b=a+1;
+    const c=R(-4,4),al=R(-6,6),be=R(-8,8);
+    // (x-a)(x-b)(x-c) + al x + be
+    const p=-(a+b+c),q=a*b+b*c+c*a, s=-a*b*c;
+    const qq=q+al,ss=s+be;
+    const askA=Math.random()<0.5;
+    return{q:`整式 x³${tm(p,"x²")}${tm(qq,"x")}${tm(ss,"")} を (x ${sg(-a)})(x ${sg(-b)}) で割った余りを px ＋ q とするとき、${askA?"p":"q"} の値を求めなさい。`,
+      ans:askA?al:be,unit:"",
+      ex:`余りを px ＋ q とおくと、x ＝ ${a} のとき ${al*a+be} ＝ ${a}p ＋ q、x ＝ ${b} のとき ${al*b+be} ＝ ${b}p ＋ q が成り立ちます。\nこれを解いて p ＝ ${al}、q ＝ ${be} です。`};
+  }
+  const p=R(-6,6),q=R(-8,8),r=R(-10,10),t=R(-3,3);
+  const rem=t*t*t+p*t*t+q*t+r;
+  return{q:`整式 x³${tm(p,"x²")}${tm(q,"x")} ＋ a を x ${sg(-t)} で割った余りが ${rem} のとき、定数 a の値を求めなさい。`,ans:r,unit:"",
+    ex:`剰余の定理より、x ＝ ${t} を代入した値が ${rem} です。\n${t*t*t+p*t*t+q*t} ＋ a ＝ ${rem} なので、a ＝ ${r} です。`};
+}},
+{topic:"複素数の計算",kind:"calc",gen(){
+  const sg=v=>v>=0?"＋ "+v:"－ "+(-v);
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const cx=(re,im)=>`${re}${tm(im,"i")}`;
+  const nz=()=>pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
+  const m=R(0,4);
+  if(m===0){
+    const a=nz(),b=nz(),c=nz(),d=nz();
+    const re=a*c-b*d,im=a*d+b*c;
+    const askRe=Math.random()<0.5;
+    return{q:`(${cx(a,b)})(${cx(c,d)}) の${askRe?"実部":"虚部"}を求めなさい。`,ans:askRe?re:im,unit:"",
+      ex:`展開すると ${a*c} ${sg(a*d)}i ${sg(b*c)}i ＋ ${b*d}i² となります。i² ＝ －1 なので、結果は ${cx(re,im)} です。\n${askRe?"実部":"虚部"}は ${askRe?re:im} です。`};
+  }
+  if(m===1){
+    const u=pick([-4,-3,-2,-1,1,2,3,4]),v=pick([-4,-3,-2,-1,1,2,3,4]);
+    const c=pick([-3,-2,-1,1,2,3]),d=pick([-3,-2,-1,1,2,3]);
+    const re=u*c-v*d,im=u*d+v*c;
+    const askRe=Math.random()<0.5;
+    return{q:`(${cx(re,im)}) ÷ (${cx(c,d)}) の${askRe?"実部":"虚部"}を求めなさい。`,ans:askRe?u:v,unit:"",
+      ex:`分母と分子に共役な複素数 ${cx(c,-d)} をかけると、結果は ${cx(u,v)} となります。\n${askRe?"実部":"虚部"}は ${askRe?u:v} です。`};
+  }
+  if(m===2){
+    const a=nz(),b=nz();
+    if(Math.random()<0.5){
+      return{q:`複素数 ${cx(a,b)} の絶対値の2乗を求めなさい。`,ans:a*a+b*b,unit:"",
+        ex:`絶対値の2乗は ${a}² ＋ (${b})² ＝ ${a*a} ＋ ${b*b} ＝ ${a*a+b*b} です。`};
+    }
+    return{q:`(${cx(a,b)})(${cx(a,-b)}) の値を求めなさい。`,ans:a*a+b*b,unit:"",
+      ex:`共役な複素数どうしの積は、絶対値の2乗と等しくなります。\n${a}² ＋ (${b})² ＝ ${a*a+b*b} です。`};
+  }
+  if(m===3){
+    const n=R(5,60);
+    const cyc=[[1,0],[0,1],[-1,0],[0,-1]][n%4];
+    const askRe=Math.random()<0.5;
+    return{q:`i の ${n} 乗の${askRe?"実部":"虚部"}を求めなさい。`,ans:askRe?cyc[0]:cyc[1],unit:"",
+      ex:`i の累乗は i、－1、－i、1 の順に周期4で繰り返します。\n${n} を4で割った余りは ${n%4} なので、i の ${n} 乗は ${cx(cyc[0],cyc[1])} です。${askRe?"実部":"虚部"}は ${askRe?cyc[0]:cyc[1]} です。`};
+  }
+  const a=nz(),b=nz();
+  const re=a*a-b*b,im=2*a*b;
+  const askRe=Math.random()<0.5;
+  return{q:`(${cx(a,b)})² の${askRe?"実部":"虚部"}を求めなさい。`,ans:askRe?re:im,unit:"",
+    ex:`2乗すると ${a*a} ${sg(2*a*b)}i ＋ ${b*b}i² ＝ ${cx(re,im)} となります。\n${askRe?"実部":"虚部"}は ${askRe?re:im} です。`};
+}},
+{topic:"高次方程式",kind:"calc",gen(){
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const m=R(0,3);
+  if(m===0){
+    const pool=[-6,-5,-4,-3,-2,-1,1,2,3,4,5,6];const r=[];
+    while(r.length<3){const v=pick(pool);if(!r.includes(v))r.push(v);}
+    const[a,b,c]=r,p=-(a+b+c),q=a*b+b*c+c*a,s=-a*b*c;
+    const big=Math.random()<0.5;
+    const ans=big?Math.max(a,b,c):Math.min(a,b,c);
+    return{q:`方程式 x³${tm(p,"x²")}${tm(q,"x")}${tm(s,"")} ＝ 0 の解のうち、最も${big?"大きい":"小さい"}ものを求めなさい。`,ans:ans,unit:"",
+      ex:`左辺は (x ${a>=0?"－ "+a:"＋ "+(-a)})(x ${b>=0?"－ "+b:"＋ "+(-b)})(x ${c>=0?"－ "+c:"＋ "+(-c)}) と因数分解できます。\n解は x ＝ ${a}、${b}、${c} なので、最も${big?"大きい":"小さい"}ものは ${ans} です。`};
+  }
+  if(m===1){
+    const pool=[-6,-5,-4,-3,-2,-1,1,2,3,4,5,6];const r=[];
+    while(r.length<3){const v=pick(pool);if(!r.includes(v))r.push(v);}
+    const[a,b,c]=r,p=-(a+b+c),q=a*b+b*c+c*a,s=-a*b*c;
+    const t=R(0,2);
+    const ask=["3つの解の和","2つずつの解の積の和","3つの解の積"][t];
+    const ans=[a+b+c,q,a*b*c][t];
+    return{q:`方程式 x³${tm(p,"x²")}${tm(q,"x")}${tm(s,"")} ＝ 0 の${ask}を求めなさい。`,ans:ans,unit:"",
+      ex:`解と係数の関係より、解の和は ${-p}、2つずつの積の和は ${q}、解の積は ${-s} です。\n${ask}は ${ans} です。`};
+  }
+  if(m===2){
+    const u=R(1,4);let v=R(1,6);if(v===u)v=u+1;
+    const p=-(u*u+v*v),s=u*u*v*v;
+    if(Math.random()<0.5){
+      return{q:`方程式 x⁴${tm(p,"x²")}${tm(s,"")} ＝ 0 の正の解のうち、大きい方を求めなさい。`,ans:Math.max(u,v),unit:"",
+        ex:`x² ＝ X とおくと X²${tm(p,"X")}${tm(s,"")} ＝ 0 となり、X ＝ ${u*u}、${v*v} です。\n正の解は ${u} と ${v} なので、大きい方は ${Math.max(u,v)} です。`};
+    }
+    return{q:`方程式 x⁴${tm(p,"x²")}${tm(s,"")} ＝ 0 の4つの解の2乗の和を求めなさい。`,ans:2*(u*u+v*v),unit:"",
+      ex:`解は x ＝ ±${u}、±${v} です。\n2乗の和は ${u*u} ＋ ${u*u} ＋ ${v*v} ＋ ${v*v} ＝ ${2*(u*u+v*v)} です。`};
+  }
+  const al=R(-5,5),be=R(1,6);
+  const p=-2*al,q=al*al+be*be;
+  const askRe=Math.random()<0.5;
+  return{q:`方程式 x²${tm(p,"x")} ＋ ${q} ＝ 0 の解のうち、虚部が正であるものの${askRe?"実部":"虚部"}を求めなさい。`,
+    ans:askRe?al:be,unit:"",
+    ex:`解の公式より x ＝ ${al} ± ${be}i です。\n虚部が正の解は ${al} ＋ ${be}i なので、${askRe?"実部":"虚部"}は ${askRe?al:be} です。`};
+}},
+{topic:"点と直線の距離",kind:"calc",gen(){
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const line=(a,b,c)=>`${a===1?"x":a===-1?"－x":a+"x"}${tm(b,"y")}${tm(c,"")} ＝ 0`;
+  const m=R(0,2);
+  if(m===0){
+    const tr=pick([[3,4],[4,3],[6,8],[8,6],[5,12],[12,5],[9,12],[12,9]]);
+    let a=tr[0]*(Math.random()<0.5?1:-1),b=tr[1]*(Math.random()<0.5?1:-1);
+    const d=Math.round(Math.sqrt(a*a+b*b));
+    const x0=R(-6,6),y0=R(-6,6),dist=R(1,10),sgn=Math.random()<0.5?1:-1;
+    const c=sgn*d*dist-a*x0-b*y0;
+    return{q:`点 (${x0}, ${y0}) と直線 ${line(a,b,c)} の距離を求めなさい。`,ans:dist,unit:"",
+      ex:`距離は |${a}×(${x0}) ${b>=0?"＋":"－"} ${Math.abs(b)}×(${y0}) ${c>=0?"＋":"－"} ${Math.abs(c)}| ÷ √(${a}² ＋ ${b}²) です。\n分子は ${Math.abs(sgn*d*dist)}、分母は ${d} なので、距離は ${dist} です。`};
+  }
+  if(m===1){
+    const a=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]),b=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
+    const x0=R(-6,6),y0=R(-6,6),c=R(-10,10);
+    const num=a*x0+b*y0+c;
+    if(num===0)return GEN["2"].find(t=>t.topic==="点と直線の距離").gen();
+    return{q:`点 (${x0}, ${y0}) と直線 ${line(a,b,c)} の距離の2乗を求めなさい。`,ans:fr(num*num,a*a+b*b),unit:"",
+      ex:`距離は |${a}×(${x0}) ${b>=0?"＋":"－"} ${Math.abs(b)}×(${y0}) ${c>=0?"＋":"－"} ${Math.abs(c)}| ÷ √(${a}² ＋ ${b}²) ＝ ${Math.abs(num)} ÷ √${a*a+b*b} です。\n2乗すると ${num*num}/${a*a+b*b} ＝ ${fr(num*num,a*a+b*b)} です。`};
+  }
+  const tr=pick([[3,4],[4,3],[6,8],[8,6],[5,12],[12,5]]);
+  let a=tr[0]*(Math.random()<0.5?1:-1),b=tr[1]*(Math.random()<0.5?1:-1);
+  const d=Math.round(Math.sqrt(a*a+b*b));
+  const c1=R(-10,10),dist=R(1,8),sgn=Math.random()<0.5?1:-1;
+  const c2=c1+sgn*d*dist;
+  return{q:`2直線 ${line(a,b,c1)} と ${line(a,b,c2)} の距離を求めなさい。`,ans:dist,unit:"",
+    ex:`平行な2直線の距離は、定数項の差の絶対値を √(${a}² ＋ ${b}²) で割ったものです。\n|${c2} － (${c1})| ÷ ${d} ＝ ${Math.abs(c2-c1)} ÷ ${d} ＝ ${dist} です。`};
+}},
+{topic:"円の方程式",kind:"calc",gen(){
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const m=R(0,3);
+  if(m===0){
+    const h=R(-6,6),k=R(-6,6),r2=R(2,50);
+    const D=-2*h,E=-2*k,F=h*h+k*k-r2;
+    const t=R(0,2);
+    const ask=["中心の x 座標","中心の y 座標","半径の2乗"][t];
+    const ans=[h,k,r2][t];
+    return{q:`円 x² ＋ y²${tm(D,"x")}${tm(E,"y")}${tm(F,"")} ＝ 0 の${ask}を求めなさい。`,ans:ans,unit:"",
+      ex:`平方完成すると (x ${h>=0?"－ "+h:"＋ "+(-h)})² ＋ (y ${k>=0?"－ "+k:"＋ "+(-k)})² ＝ ${r2} となります。\n中心は (${h}, ${k})、半径の2乗は ${r2} です。${ask}は ${ans} です。`};
+  }
+  if(m===1){
+    const h=R(-6,6),k=R(-6,6);
+    let x0=R(-8,8),y0=R(-8,8);
+    if(x0===h&&y0===k)x0=h+1;
+    const r2=(x0-h)*(x0-h)+(y0-k)*(y0-k);
+    return{q:`中心が (${h}, ${k}) で点 (${x0}, ${y0}) を通る円の半径の2乗を求めなさい。`,ans:r2,unit:"",
+      ex:`半径の2乗は中心と点の距離の2乗です。\n(${x0} － (${h}))² ＋ (${y0} － (${k}))² ＝ ${r2} です。`};
+  }
+  if(m===2){
+    const h=R(-5,5),k=R(-5,5),dx=R(1,6),dy=R(1,6);
+    const ax=h-dx,ay=k-dy,bx=h+dx,by=k+dy;
+    if(Math.random()<0.5){
+      const askX=Math.random()<0.5;
+      return{q:`2点 A(${ax}, ${ay})、B(${bx}, ${by}) を直径の両端とする円の中心の ${askX?"x":"y"} 座標を求めなさい。`,
+        ans:askX?h:k,unit:"",
+        ex:`中心は AB の中点です。\nx 座標は (${ax} ＋ ${bx}) ÷ 2 ＝ ${h}、y 座標は (${ay} ＋ ${by}) ÷ 2 ＝ ${k} です。`};
+    }
+    return{q:`2点 A(${ax}, ${ay})、B(${bx}, ${by}) を直径の両端とする円の半径の2乗を求めなさい。`,ans:dx*dx+dy*dy,unit:"",
+      ex:`中心は中点 (${h}, ${k}) です。半径の2乗は中心から A までの距離の2乗で、${dx}² ＋ ${dy}² ＝ ${dx*dx+dy*dy} です。`};
+  }
+  const D=pick([-9,-7,-5,-3,-1,1,3,5,7,9]),E=pick([-9,-7,-5,-3,-1,1,3,5,7,9]);
+  const F=R(-10,5);
+  const r2num=D*D+E*E-4*F;
+  if(r2num<=0)return GEN["2"].find(t=>t.topic==="円の方程式").gen();
+  const t=R(0,2);
+  const ask=["中心の x 座標","中心の y 座標","半径の2乗"][t];
+  const ans=[fr(-D,2),fr(-E,2),fr(r2num,4)][t];
+  return{q:`円 x² ＋ y²${tm(D,"x")}${tm(E,"y")}${tm(F,"")} ＝ 0 の${ask}を求めなさい。`,ans:ans,unit:"",
+    ex:`平方完成すると中心は (${fr(-D,2)}, ${fr(-E,2)})、半径の2乗は ${fr(r2num,4)} となります。\n${ask}は ${ans} です。`};
+}},
+{topic:"指数の計算",kind:"calc",gen(){
+  const fr=(n,d)=>fracStr(n,d);
+  const m=R(0,4);
+  if(m===0){
+    const pair=pick([[4,2],[8,3],[9,2],[27,3],[16,4],[32,5]]);
+    const base=pair[0],e=pair[1];
+    const k=R(1,6);
+    // base^x = 2^(e*k) の形。底は2の累乗か3の累乗かで場合分け
+    if(base===9||base===27){
+      const rhs=Math.pow(3,e*k);
+      return{q:`方程式 ${base} の x 乗 ＝ ${rhs} の解 x を求めなさい。`,ans:k,unit:"",
+        ex:`${base} ＝ 3 の ${e} 乗、${rhs} ＝ 3 の ${e*k} 乗です。\n指数を比べて ${e}x ＝ ${e*k} となり、x ＝ ${k} です。`};
+    }
+    const rhs=Math.pow(2,e*k);
+    return{q:`方程式 ${base} の x 乗 ＝ ${rhs} の解 x を求めなさい。`,ans:k,unit:"",
+      ex:`${base} ＝ 2 の ${e} 乗、${rhs} ＝ 2 の ${e*k} 乗です。\n指数を比べて ${e}x ＝ ${e*k} となり、x ＝ ${k} です。`};
+  }
+  if(m===1){
+    const t=R(2,5),n=R(2,4);let mm=R(1,5);
+    if(mm===n)mm=n+1;
+    const base=Math.pow(t,n),ans=Math.pow(t,mm);
+    return{q:`${base} の ${mm}/${n} 乗の値を求めなさい。`,ans:ans,unit:"",
+      ex:`${base} ＝ ${t} の ${n} 乗なので、${base} の ${mm}/${n} 乗は ${t} の ${mm} 乗と等しく、${ans} です。`};
+  }
+  if(m===2){
+    const a=R(2,5),e=R(0,6),k=R(1,6),n=R(1,6);
+    const mm=e+k-n;
+    if(mm<1)return GEN["2"].find(t=>t.topic==="指数の計算").gen();
+    return{q:`(${a} の ${mm} 乗 × ${a} の ${n} 乗) ÷ ${a} の ${k} 乗 の値を求めなさい。`,ans:Math.pow(a,e),unit:"",
+      ex:`指数法則より、指数は ${mm} ＋ ${n} － ${k} ＝ ${e} となります。\n${a} の ${e} 乗は ${Math.pow(a,e)} です。`};
+  }
+  if(m===3){
+    if(Math.random()<0.5){
+      const t=R(2,9);
+      return{q:`${t*t*t} の立方根を求めなさい。`,ans:t,unit:"",
+        ex:`${t} の3乗は ${t*t*t} なので、立方根は ${t} です。`};
+    }
+    const p=R(2,9),q=pick([2,3,5,6,7,10,11,13,14,15]);
+    return{q:`√${p*p*q} ＝ n√${q} と表せるとき、n の値を求めなさい。`,ans:p,unit:"",
+      ex:`√${p*p*q} ＝ √(${p*p} × ${q}) ＝ ${p}√${q} なので、n ＝ ${p} です。`};
+  }
+  const a=R(2,5),y=R(1,6),x=R(1,6);
+  return{q:`方程式 ${a} の x 乗 × ${a} の ${y} 乗 ＝ ${Math.pow(a,x+y)} の解 x を求めなさい。`,ans:x,unit:"",
+    ex:`右辺は ${a} の ${x+y} 乗です。指数を比べて x ＋ ${y} ＝ ${x+y} となり、x ＝ ${x} です。`};
+}},
+{topic:"対数の計算",kind:"calc",gen(){
+  const fr=(n,d)=>fracStr(n,d);
+  const sub=n=>String(n).split("").map(d=>"₀₁₂₃₄₅₆₇₈₉"[Number(d)]).join("");
+  const m=R(0,4);
+  if(m===0){
+    const a=R(2,9),k=R(2,5);
+    const v=Math.pow(a,k);
+    if(v>200000)return GEN["2"].find(t=>t.topic==="対数の計算").gen();
+    return{q:`log${sub(a)} ${v} の値を求めなさい。`,ans:k,unit:"",
+      ex:`${a} の ${k} 乗は ${v} なので、log${sub(a)} ${v} ＝ ${k} です。`};
+  }
+  if(m===1){
+    const a=R(2,5),k=R(3,6),s=pick([3,5,6,7,9,11,13]);
+    if(s%a===0)return GEN["2"].find(t=>t.topic==="対数の計算").gen();
+    const top=Math.pow(a,k);
+    if(Math.random()<0.5){
+      return{q:`log${sub(a)} (${top}/${s}) ＋ log${sub(a)} ${s} の値を求めなさい。`,ans:k,unit:"",
+        ex:`真数の積は (${top}/${s}) × ${s} ＝ ${top} です。\n${top} ＝ ${a} の ${k} 乗なので、値は ${k} です。`};
+    }
+    return{q:`log${sub(a)} ${top*s} － log${sub(a)} ${s} の値を求めなさい。`,ans:k,unit:"",
+      ex:`真数の商は ${top*s} ÷ ${s} ＝ ${top} です。\n${top} ＝ ${a} の ${k} 乗なので、値は ${k} です。`};
+  }
+  if(m===2){
+    const a=R(2,5),mm=R(2,3),k=R(1,6);
+    const base=Math.pow(a,mm),arg=Math.pow(a,k);
+    return{q:`log${sub(base)} ${arg} の値を求めなさい。`,ans:fr(k,mm),unit:"",
+      ex:`底の変換公式より、log${sub(base)} ${arg} ＝ log${sub(a)} ${arg} ÷ log${sub(a)} ${base} ＝ ${k} ÷ ${mm} ＝ ${fr(k,mm)} です。`};
+  }
+  if(m===3){
+    const a=R(2,5);
+    if(Math.random()<0.5){
+      const k=R(2,5),b=R(-8,8);
+      const x=Math.pow(a,k)-b;
+      return{q:`方程式 log${sub(a)} (x ${b>=0?"＋ "+b:"－ "+(-b)}) ＝ ${k} の解 x を求めなさい。`,ans:x,unit:"",
+        ex:`真数は ${a} の ${k} 乗、すなわち ${Math.pow(a,k)} です。\nx ${b>=0?"＋ "+b:"－ "+(-b)} ＝ ${Math.pow(a,k)} を解いて x ＝ ${x} です。`};
+    }
+    const b=R(1,6),x0=R(b+2,12);
+    const C=x0*(x0-b);
+    return{q:`方程式 log${sub(a)} x ＋ log${sub(a)} (x － ${b}) ＝ log${sub(a)} ${C} の解 x を求めなさい。`,ans:x0,unit:"",
+      ex:`真数の積より x(x － ${b}) ＝ ${C} となります。これを解くと x ＝ ${x0} または x ＝ ${b-x0} です。\n真数条件 x ＞ ${b} より、解は x ＝ ${x0} です。`};
+  }
+  const a=R(2,5),k=R(2,6);
+  if(Math.random()<0.5){
+    return{q:`log${sub(a)} x ＜ ${k} を満たす正の整数 x の個数を求めなさい。`,ans:Math.pow(a,k)-1,unit:"",
+      ex:`log${sub(a)} x ＜ ${k} より x ＜ ${a} の ${k} 乗 ＝ ${Math.pow(a,k)} です。\n正の整数は 1 から ${Math.pow(a,k)-1} までの ${Math.pow(a,k)-1} 個です。`};
+  }
+  return{q:`log${sub(a)} n ＞ ${k} を満たす最小の整数 n を求めなさい。`,ans:Math.pow(a,k)+1,unit:"",
+    ex:`log${sub(a)} n ＞ ${k} より n ＞ ${a} の ${k} 乗 ＝ ${Math.pow(a,k)} です。\n最小の整数は ${Math.pow(a,k)+1} です。`};
+}},
+{topic:"三角関数の値",kind:"calc",gen(){
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const triples=[[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,15,17],[15,8,17],[7,24,25],[24,7,25],[20,21,29],[21,20,29],[9,40,41],[40,9,41],[12,35,37],[35,12,37]];
+  const m=R(0,3);
+  if(m===0){
+    const[p,q,h]=pick(triples);
+    const t=R(0,2);
+    if(t===0)return{q:`0° ＜ θ ＜ 90°、sin θ ＝ ${p}/${h} のとき、sin 2θ の値を求めなさい。`,ans:fr(2*p*q,h*h),unit:"",
+      ex:`cos θ ＝ ${q}/${h} です。2倍角の公式より sin 2θ ＝ 2 sin θ cos θ ＝ 2×(${p}/${h})×(${q}/${h}) ＝ ${fr(2*p*q,h*h)} です。`};
+    if(t===1)return{q:`0° ＜ θ ＜ 90°、sin θ ＝ ${p}/${h} のとき、cos 2θ の値を求めなさい。`,ans:fr(q*q-p*p,h*h),unit:"",
+      ex:`cos θ ＝ ${q}/${h} です。2倍角の公式より cos 2θ ＝ cos²θ － sin²θ ＝ ${q*q}/${h*h} － ${p*p}/${h*h} ＝ ${fr(q*q-p*p,h*h)} です。`};
+    if(q===p)return GEN["2"].find(t=>t.topic==="三角関数の値").gen();
+    return{q:`0° ＜ θ ＜ 90°、tan θ ＝ ${p}/${q} のとき、tan 2θ の値を求めなさい。`,ans:fr(2*p*q,q*q-p*p),unit:"",
+      ex:`2倍角の公式より tan 2θ ＝ 2 tan θ ÷ (1 － tan²θ) です。\ntan θ ＝ ${p}/${q} を代入すると ${fr(2*p*q,q*q-p*p)} となります。`};
+  }
+  if(m===1){
+    const[p,q,h]=pick(triples);
+    const a=p,b=q;
+    if(Math.random()<0.5){
+      return{q:`${a} sin θ ＋ ${b} cos θ の最大値を求めなさい。`,ans:h,unit:"",
+        ex:`合成すると √(${a}² ＋ ${b}²) sin(θ ＋ α) ＝ ${h} sin(θ ＋ α) となります。\n最大値は ${h} です。`};
+    }
+    return{q:`${a} sin θ － ${b} cos θ の最小値を求めなさい。`,ans:-h,unit:"",
+      ex:`合成すると √(${a}² ＋ ${b}²) sin(θ － α) ＝ ${h} sin(θ － α) となります。\n最小値は －${h} です。`};
+  }
+  if(m===2){
+    const table=[
+      {f:"sin",c:"0",sols:[0,180]},{f:"sin",c:"1/2",sols:[30,150]},
+      {f:"sin",c:"√3/2",sols:[60,120]},{f:"sin",c:"1",sols:[90]},
+      {f:"sin",c:"－1/2",sols:[210,330]},{f:"sin",c:"－√3/2",sols:[240,300]},
+      {f:"sin",c:"－1",sols:[270]},
+      {f:"cos",c:"0",sols:[90,270]},{f:"cos",c:"1/2",sols:[60,300]},
+      {f:"cos",c:"√3/2",sols:[30,330]},{f:"cos",c:"1",sols:[0]},
+      {f:"cos",c:"－1/2",sols:[120,240]},{f:"cos",c:"－√3/2",sols:[150,210]},
+      {f:"cos",c:"－1",sols:[180]},
+      {f:"tan",c:"0",sols:[0,180]},{f:"tan",c:"1",sols:[45,225]},
+      {f:"tan",c:"－1",sols:[135,315]},{f:"tan",c:"√3",sols:[60,240]},
+      {f:"tan",c:"－√3",sols:[120,300]}
+    ];
+    const e=pick(table);
+    const t=R(0,2);
+    if(t===0)return{q:`0° ≦ θ ＜ 360° のとき、方程式 ${e.f} θ ＝ ${e.c} の解の個数を求めなさい。`,ans:e.sols.length,unit:"個",
+      ex:`単位円で考えると、解は θ ＝ ${e.sols.join("°、")}° です。\n解の個数は ${e.sols.length} 個です。`};
+    if(t===1)return{q:`0° ≦ θ ＜ 360° のとき、方程式 ${e.f} θ ＝ ${e.c} の解のうち、最も小さいものを度で求めなさい。`,ans:e.sols[0],unit:"°",
+      ex:`単位円で考えると、解は θ ＝ ${e.sols.join("°、")}° です。\n最も小さいものは ${e.sols[0]}° です。`};
+    return{q:`0° ≦ θ ＜ 360° のとき、方程式 ${e.f} θ ＝ ${e.c} の解のうち、最も大きいものを度で求めなさい。`,ans:e.sols[e.sols.length-1],unit:"°",
+      ex:`単位円で考えると、解は θ ＝ ${e.sols.join("°、")}° です。\n最も大きいものは ${e.sols[e.sols.length-1]}° です。`};
+  }
+  const[p1,q1,h1]=pick(triples),[p2,q2,h2]=pick(triples);
+  if(Math.random()<0.5){
+    const num=p1*q2+q1*p2,den=h1*h2;
+    return{q:`α、β は鋭角で、sin α ＝ ${p1}/${h1}、sin β ＝ ${p2}/${h2} のとき、sin(α ＋ β) の値を求めなさい。`,ans:fr(num,den),unit:"",
+      ex:`cos α ＝ ${q1}/${h1}、cos β ＝ ${q2}/${h2} です。\n加法定理より sin(α ＋ β) ＝ sin α cos β ＋ cos α sin β ＝ ${p1*q2}/${den} ＋ ${q1*p2}/${den} ＝ ${fr(num,den)} です。`};
+  }
+  const num=q1*q2+p1*p2,den=h1*h2;
+  return{q:`α、β は鋭角で、sin α ＝ ${p1}/${h1}、sin β ＝ ${p2}/${h2} のとき、cos(α － β) の値を求めなさい。`,ans:fr(num,den),unit:"",
+    ex:`cos α ＝ ${q1}/${h1}、cos β ＝ ${q2}/${h2} です。\n加法定理より cos(α － β) ＝ cos α cos β ＋ sin α sin β ＝ ${q1*q2}/${den} ＋ ${p1*p2}/${den} ＝ ${fr(num,den)} です。`};
+}},
+{topic:"数列（等差・等比）",kind:"calc",gen(){
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const sub=n=>String(n).split("").map(d=>"₀₁₂₃₄₅₆₇₈₉"[Number(d)]).join("");
+  const m=R(0,4);
+  if(m===0){
+    const a1=R(-10,20),d=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]),n=R(5,20);
+    const an=a1+(n-1)*d;
+    if(Math.random()<0.5){
+      return{q:`初項 ${a1}、公差 ${d} の等差数列の第 ${n} 項を求めなさい。`,ans:an,unit:"",
+        ex:`第 ${n} 項は ${a1} ＋ (${n} － 1)×(${d}) ＝ ${an} です。`};
+    }
+    const S=n*(a1+an)/2;
+    return{q:`初項 ${a1}、公差 ${d} の等差数列の初項から第 ${n} 項までの和を求めなさい。`,ans:S,unit:"",
+      ex:`第 ${n} 項は ${an} です。和は ${n}×(${a1} ＋ ${an}) ÷ 2 ＝ ${S} です。`};
+  }
+  if(m===1){
+    const a1=R(1,8),r=pick([2,3,-2]),n=R(4,8);
+    const an=a1*Math.pow(r,n-1);
+    if(Math.random()<0.5){
+      return{q:`初項 ${a1}、公比 ${r} の等比数列の第 ${n} 項を求めなさい。`,ans:an,unit:"",
+        ex:`第 ${n} 項は ${a1} × (${r}) の ${n-1} 乗 ＝ ${an} です。`};
+    }
+    const S=a1*(Math.pow(r,n)-1)/(r-1);
+    return{q:`初項 ${a1}、公比 ${r} の等比数列の初項から第 ${n} 項までの和を求めなさい。`,ans:S,unit:"",
+      ex:`和の公式より、${a1}×((${r}) の ${n} 乗 － 1) ÷ (${r} － 1) ＝ ${S} です。`};
+  }
+  if(m===2){
+    const a1=R(-10,15),d=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+    const i=R(2,6),j=i+R(2,6);
+    const ai=a1+(i-1)*d,aj=a1+(j-1)*d;
+    if(Math.random()<0.5){
+      return{q:`等差数列の第 ${i} 項が ${ai}、第 ${j} 項が ${aj} のとき、公差を求めなさい。`,ans:d,unit:"",
+        ex:`公差は (${aj} － (${ai})) ÷ (${j} － ${i}) ＝ ${aj-ai} ÷ ${j-i} ＝ ${d} です。`};
+    }
+    return{q:`等差数列の第 ${i} 項が ${ai}、第 ${j} 項が ${aj} のとき、初項を求めなさい。`,ans:a1,unit:"",
+      ex:`公差は (${aj} － (${ai})) ÷ (${j} － ${i}) ＝ ${d} です。\n初項は ${ai} － (${i} － 1)×(${d}) ＝ ${a1} です。`};
+  }
+  if(m===3){
+    const a=R(1,6),b=R(-5,10),n=R(5,20);
+    const S=a*n*(n+1)/2+b*n;
+    return{q:`k ＝ 1 から k ＝ ${n} までの和 Σ (${a}k ${b>=0?"＋ "+b:"－ "+(-b)}) の値を求めなさい。`,ans:S,unit:"",
+      ex:`Σ k ＝ ${n}×${n+1} ÷ 2 ＝ ${n*(n+1)/2} です。\n求める和は ${a}×${n*(n+1)/2} ${b>=0?"＋":"－"} ${Math.abs(b*n)} ＝ ${S} です。`};
+  }
+  const a1=pick([2,4,6,8,10,12,16]),n=R(3,8);
+  if(Math.random()<0.5){
+    return{q:`初項 ${a1}、公比 1/2 の等比数列の第 ${n} 項を求めなさい。`,ans:fr(a1,Math.pow(2,n-1)),unit:"",
+      ex:`第 ${n} 項は ${a1} × (1/2) の ${n-1} 乗 ＝ ${fr(a1,Math.pow(2,n-1))} です。`};
+  }
+  return{q:`初項 ${a1}、公比 1/2 の等比数列の初項から第 ${n} 項までの和を求めなさい。`,
+    ans:fr(a1*(Math.pow(2,n)-1),Math.pow(2,n-1)),unit:"",
+    ex:`和の公式より、${a1}×(1 － (1/2) の ${n} 乗) ÷ (1 － 1/2) ＝ ${fr(a1*(Math.pow(2,n)-1),Math.pow(2,n-1))} です。`};
+}},
+{topic:"微分（導関数）",kind:"calc",gen(){
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const m=R(0,4);
+  if(m===0){
+    const a=pick([-3,-2,-1,1,2,3]),b=R(-6,6),c=R(-8,8),d=R(-10,10),t=R(-3,3);
+    const val=3*a*t*t+2*b*t+c;
+    const fx=`${a===1?"x³":a===-1?"－x³":a+"x³"}${tm(b,"x²")}${tm(c,"x")}${tm(d,"")}`;
+    return{q:`f(x) ＝ ${fx} のとき、f'(${t}) の値を求めなさい。`,ans:val,unit:"",
+      ex:`f'(x) ＝ ${3*a}x²${tm(2*b,"x")}${tm(c,"")} です。\nx ＝ ${t} を代入すると f'(${t}) ＝ ${val} です。`};
+  }
+  if(m===1){
+    const a=pick([-2,-1,1,2,3]),b=R(-6,6),c=R(-8,8),t=R(-4,4);
+    const slope=3*a*t*t+2*b*t;
+    const fx=`${a===1?"x³":a===-1?"－x³":a+"x³"}${tm(b,"x²")}${tm(c,"")}`;
+    return{q:`曲線 y ＝ ${fx} 上の点で x 座標が ${t} である点における接線の傾きを求めなさい。`,ans:slope,unit:"",
+      ex:`y を微分すると ${3*a}x²${tm(2*b,"x")} となります。\nx ＝ ${t} を代入すると、接線の傾きは ${slope} です。`};
+  }
+  if(m===2){
+    let al=R(-4,3),be=R(-3,4);
+    if(be===al||(al-be)%2!==0)return GEN["2"].find(t=>t.topic==="微分（導関数）").gen();
+    const lo=Math.min(al,be),hi=Math.max(al,be);
+    const B=-3*(al+be)/2,C=3*al*be,d=R(-10,10);
+    const big=Math.random()<0.5;
+    return{q:`f(x) ＝ x³${tm(B,"x²")}${tm(C,"x")}${tm(d,"")} について、f'(x) ＝ 0 を満たす x のうち、${big?"大きい":"小さい"}方を求めなさい。`,
+      ans:big?hi:lo,unit:"",
+      ex:`f'(x) ＝ 3x²${tm(2*B,"x")}${tm(C,"")} ＝ 3(x ${lo>=0?"－ "+lo:"＋ "+(-lo)})(x ${hi>=0?"－ "+hi:"＋ "+(-hi)}) です。\nf'(x) ＝ 0 の解は x ＝ ${lo}、${hi} なので、${big?"大きい":"小さい"}方は ${big?hi:lo} です。`};
+  }
+  if(m===3){
+    const a=R(-4,4),b=R(-4,4),c=R(-4,4),t=R(-3,4);
+    const val=(t-b)*(t-c)+(t-a)*(t-c)+(t-a)*(t-b);
+    const f1=v=>v===0?"(x)":`(x ${v>0?"－ "+v:"＋ "+(-v)})`;
+    return{q:`f(x) ＝ ${f1(a)}${f1(b)}${f1(c)} のとき、f'(${t}) の値を求めなさい。`,ans:val,unit:"",
+      ex:`積の微分法より、f'(${t}) ＝ (${t} － (${b}))(${t} － (${c})) ＋ (${t} － (${a}))(${t} － (${c})) ＋ (${t} － (${a}))(${t} － (${b})) です。\n計算すると ${val} となります。`};
+  }
+  if(Math.random()<0.5){
+    const n=R(3,6),t=R(-3,3);
+    if(t===0)return GEN["2"].find(t=>t.topic==="微分（導関数）").gen();
+    const val=n*Math.pow(t,n-1);
+    return{q:`f(x) ＝ x の ${n} 乗のとき、f'(${t}) の値を求めなさい。`,ans:val,unit:"",
+      ex:`f'(x) ＝ ${n} × x の ${n-1} 乗です。\nx ＝ ${t} を代入すると f'(${t}) ＝ ${n} × ${Math.pow(t,n-1)} ＝ ${val} です。`};
+  }
+  const a=R(2,12);
+  return{q:`h → 0 のとき、((${a} ＋ h)² － ${a*a}) ÷ h の極限値を求めなさい。`,ans:2*a,unit:"",
+    ex:`分子を展開すると ${2*a}h ＋ h² となり、h で割ると ${2*a} ＋ h です。\nh → 0 とすると極限値は ${2*a} です。これは x ＝ ${a} における微分係数です。`};
+}},
+{topic:"積分（定積分）",kind:"calc",gen(){
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const m=R(0,3);
+  if(m===0){
+    const p=pick([-3,-2,-1,1,2,3]),q=R(-6,6),r=R(-8,8);
+    const a=R(-3,1),b=a+R(1,4);
+    const num=2*p*(b*b*b-a*a*a)+3*q*(b*b-a*a)+6*r*(b-a);
+    const expr=`${p===1?"x²":p===-1?"－x²":p+"x²"}${tm(q,"x")}${tm(r,"")}`;
+    return{q:`x ＝ ${a} から x ＝ ${b} までの定積分 ∫ (${expr}) dx の値を求めなさい。`,ans:fr(num,6),unit:"",
+      ex:`原始関数は (${p}/3)x³ ${q>=0?"＋":"－"} (${Math.abs(q)}/2)x² ${r>=0?"＋":"－"} ${Math.abs(r)}x です。\nx ＝ ${b} と x ＝ ${a} の値を代入して差をとると、${fr(num,6)} となります。`};
+  }
+  if(m===1){
+    let al=R(-4,3),be=al+R(2,6);
+    const B=al+be,C=-al*be;
+    const area=fr(Math.pow(be-al,3),6);
+    return{q:`放物線 y ＝ x² と直線 y ＝ ${B===1?"x":B===-1?"－x":B+"x"}${tm(C,"")} で囲まれた部分の面積を求めなさい。`,ans:area,unit:"",
+      ex:`交点の x 座標は x² ${tm(-B,"x")}${tm(-C,"")} ＝ 0 を解いて x ＝ ${al}、${be} です。\n面積は (${be} － (${al})) の3乗 ÷ 6 ＝ ${Math.pow(be-al,3)}/6 ＝ ${area} です。`};
+  }
+  if(m===2){
+    const k=R(2,9),t=R(0,3);
+    if(t===0)return{q:`x ＝ 0 から x ＝ π÷2 までの定積分 ∫ (${k} sin x) dx の値を求めなさい。`,ans:k,unit:"",
+      ex:`原始関数は －${k} cos x です。\nx ＝ π÷2 と x ＝ 0 の値を代入して差をとると、0 － (－${k}) ＝ ${k} です。`};
+    if(t===1)return{q:`x ＝ 0 から x ＝ π までの定積分 ∫ (${k} sin x) dx の値を求めなさい。`,ans:2*k,unit:"",
+      ex:`原始関数は －${k} cos x です。\nx ＝ π と x ＝ 0 の値を代入して差をとると、${k} － (－${k}) ＝ ${2*k} です。`};
+    if(t===2)return{q:`x ＝ 0 から x ＝ π÷2 までの定積分 ∫ (${k} cos x) dx の値を求めなさい。`,ans:k,unit:"",
+      ex:`原始関数は ${k} sin x です。\nx ＝ π÷2 と x ＝ 0 の値を代入して差をとると、${k} － 0 ＝ ${k} です。`};
+    return{q:`x ＝ 0 から x ＝ π までの定積分 ∫ (${k} cos x) dx の値を求めなさい。`,ans:0,unit:"",
+      ex:`原始関数は ${k} sin x です。\nx ＝ π と x ＝ 0 の値を代入して差をとると、0 － 0 ＝ 0 です。`};
+  }
+  const a=R(-4,4),l=R(-3,1),r2=l+R(1,4);
+  const num=Math.pow(r2-a,3)-Math.pow(l-a,3);
+  const fac=a===0?"x":`(x ${a>0?"－ "+a:"＋ "+(-a)})`;
+  return{q:`x ＝ ${l} から x ＝ ${r2} までの定積分 ∫ ${fac}² dx の値を求めなさい。`,ans:fr(num,3),unit:"",
+    ex:`原始関数は ${fac}³ ÷ 3 です。\nx ＝ ${r2} と x ＝ ${l} の値を代入して差をとると、${num}/3 ＝ ${fr(num,3)} です。`};
+}},
+{topic:"ベクトルの内積",kind:"calc",gen(){
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const m=R(0,4);
+  if(m===0){
+    const a1=R(-8,8),a2=R(-8,8),b1=R(-8,8),b2=R(-8,8);
+    if((a1===0&&a2===0)||(b1===0&&b2===0))return GEN["2"].find(t=>t.topic==="ベクトルの内積").gen();
+    return{q:`a ＝ (${a1}, ${a2})、b ＝ (${b1}, ${b2}) のとき、内積 a・b の値を求めなさい。`,ans:a1*b1+a2*b2,unit:"",
+      ex:`内積は成分どうしの積の和です。\n${a1}×(${b1}) ＋ ${a2}×(${b2}) ＝ ${a1*b1+a2*b2} です。`};
+  }
+  if(m===1){
+    const a1=R(-8,8),a2=R(-8,8),b1=R(-8,8),b2=R(-8,8);
+    if(Math.random()<0.5){
+      const v=(a1+b1)*(a1+b1)+(a2+b2)*(a2+b2);
+      return{q:`a ＝ (${a1}, ${a2})、b ＝ (${b1}, ${b2}) のとき、|a ＋ b| の2乗を求めなさい。`,ans:v,unit:"",
+        ex:`a ＋ b ＝ (${a1+b1}, ${a2+b2}) です。\n大きさの2乗は ${a1+b1}² ＋ (${a2+b2})² ＝ ${v} です。`};
+    }
+    const v=(a1-b1)*(a1-b1)+(a2-b2)*(a2-b2);
+    return{q:`a ＝ (${a1}, ${a2})、b ＝ (${b1}, ${b2}) のとき、|a － b| の2乗を求めなさい。`,ans:v,unit:"",
+      ex:`a － b ＝ (${a1-b1}, ${a2-b2}) です。\n大きさの2乗は ${a1-b1}² ＋ (${a2-b2})² ＝ ${v} です。`};
+  }
+  if(m===2){
+    const a1=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]),a2=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
+    const s=pick([-3,-2,-1,1,2,3]);
+    const t=-a2*s,b2=a1*s;
+    if(Math.random()<0.5){
+      return{q:`a ＝ (${a1}, ${a2})、b ＝ (t, ${b2}) が垂直であるとき、定数 t の値を求めなさい。`,ans:t,unit:"",
+        ex:`垂直の条件は内積が 0 になることです。\n${a1}t ＋ ${a2}×(${b2}) ＝ 0 を解いて t ＝ ${t} です。`};
+    }
+    const tt=a1*s,bb2=a2*s;
+    return{q:`a ＝ (${a1}, ${a2})、b ＝ (t, ${bb2}) が平行であるとき、定数 t の値を求めなさい。`,ans:tt,unit:"",
+      ex:`平行の条件は成分の比が等しくなることです。\nb は a の ${s} 倍なので、t ＝ ${a1}×(${s}) ＝ ${tt} です。`};
+  }
+  if(m===3){
+    const triples=[[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13],[9,12,15],[12,9,15]];
+    const[a1,a2,ra]=pick(triples),[b1,b2,rb]=pick(triples);
+    const sa=Math.random()<0.5?1:-1,sb=Math.random()<0.5?1:-1;
+    const A1=a1*sa,A2=a2,B1=b1,B2=b2*sb;
+    const dot=A1*B1+A2*B2;
+    return{q:`a ＝ (${A1}, ${A2})、b ＝ (${B1}, ${B2}) のなす角を θ とするとき、cos θ の値を求めなさい。`,
+      ans:fr(dot,ra*rb),unit:"",
+      ex:`|a| ＝ ${ra}、|b| ＝ ${rb}、内積 a・b ＝ ${dot} です。\ncos θ ＝ ${dot} ÷ (${ra}×${rb}) ＝ ${fr(dot,ra*rb)} です。`};
+  }
+  const p=R(2,10),q=R(2,10);
+  let d=R(-p*q,p*q);
+  const v=p*p+q*q-2*d;
+  return{q:`|a| ＝ ${p}、|b| ＝ ${q}、a・b ＝ ${d} のとき、|a － b| の2乗を求めなさい。`,ans:v,unit:"",
+    ex:`|a － b| の2乗は |a|² － 2a・b ＋ |b|² です。\n${p*p} － 2×(${d}) ＋ ${q*q} ＝ ${v} です。`};
+}},
+{topic:"確率分布",kind:"calc",gen(){
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const m=R(0,2);
+  if(m===0){
+    const d=R(6,12);
+    let c1=R(1,d-2),c2=R(1,d-c1-1);
+    const c3=d-c1-c2;
+    const vs=[R(-2,1),R(2,4),R(5,9)];
+    const cs=[c1,c2,c3];
+    const meanNum=vs[0]*c1+vs[1]*c2+vs[2]*c3;
+    const varNum=d*(vs[0]*vs[0]*c1+vs[1]*vs[1]*c2+vs[2]*vs[2]*c3)-meanNum*meanNum;
+    const desc=vs.map((v,i)=>`X ＝ ${v} となる確率が ${cs[i]}/${d}`).join("、");
+    if(Math.random()<0.5){
+      return{q:`確率変数 X について、${desc} であるとき、期待値 E(X) を求めなさい。`,ans:fr(meanNum,d),unit:"",
+        ex:`期待値は値と確率の積の和です。\n(${vs[0]}×${c1} ＋ ${vs[1]}×${c2} ＋ ${vs[2]}×${c3}) ÷ ${d} ＝ ${meanNum}/${d} ＝ ${fr(meanNum,d)} です。`};
+    }
+    return{q:`確率変数 X について、${desc} であるとき、分散 V(X) を求めなさい。`,ans:fr(varNum,d*d),unit:"",
+      ex:`E(X) ＝ ${fr(meanNum,d)}、E(X²) ＝ ${fr(vs[0]*vs[0]*c1+vs[1]*vs[1]*c2+vs[2]*vs[2]*c3,d)} です。\n分散は E(X²) － (E(X))² ＝ ${fr(varNum,d*d)} です。`};
+  }
+  if(m===1){
+    const t=R(0,2);
+    if(t===0){
+      const n=R(4,20);
+      if(Math.random()<0.5){
+        return{q:`さいころを ${n} 回投げるとき、1の目が出る回数 X の期待値 E(X) を求めなさい。`,ans:fr(n,6),unit:"",
+          ex:`1回で1の目が出る確率は 1/6 です。\n期待値は ${n}×(1/6) ＝ ${fr(n,6)} です。`};
+      }
+      return{q:`さいころを ${n} 回投げるとき、1の目が出る回数 X の分散 V(X) を求めなさい。`,ans:fr(5*n,36),unit:"",
+        ex:`二項分布の分散は n×p×(1 － p) です。\n${n}×(1/6)×(5/6) ＝ ${fr(5*n,36)} です。`};
+    }
+    if(t===1){
+      const n=R(4,24);
+      if(Math.random()<0.5){
+        return{q:`硬貨を ${n} 回投げるとき、表が出る回数 X の期待値 E(X) を求めなさい。`,ans:fr(n,2),unit:"",
+          ex:`表が出る確率は 1/2 です。\n期待値は ${n}×(1/2) ＝ ${fr(n,2)} です。`};
+      }
+      return{q:`硬貨を ${n} 回投げるとき、表が出る回数 X の分散 V(X) を求めなさい。`,ans:fr(n,4),unit:"",
+        ex:`二項分布の分散は n×p×(1 － p) です。\n${n}×(1/2)×(1/2) ＝ ${fr(n,4)} です。`};
+    }
+    const n=R(3,15),pDen=pick([3,4]),pNum=R(1,pDen-1);
+    if(Math.random()<0.5){
+      return{q:`1回の試行で事象 A が起こる確率が ${pNum}/${pDen} である試行を ${n} 回繰り返すとき、A が起こる回数 X の期待値 E(X) を求めなさい。`,
+        ans:fr(n*pNum,pDen),unit:"",
+        ex:`期待値は ${n}×(${pNum}/${pDen}) ＝ ${fr(n*pNum,pDen)} です。`};
+    }
+    return{q:`1回の試行で事象 A が起こる確率が ${pNum}/${pDen} である試行を ${n} 回繰り返すとき、A が起こる回数 X の分散 V(X) を求めなさい。`,
+      ans:fr(n*pNum*(pDen-pNum),pDen*pDen),unit:"",
+      ex:`二項分布の分散は n×p×(1 － p) です。\n${n}×(${pNum}/${pDen})×(${pDen-pNum}/${pDen}) ＝ ${fr(n*pNum*(pDen-pNum),pDen*pDen)} です。`};
+  }
+  const n=R(2,10);
+  if(Math.random()<0.5){
+    return{q:`さいころを ${n} 個同時に投げるとき、出る目の和 X の期待値 E(X) を求めなさい。`,ans:fr(7*n,2),unit:"",
+      ex:`さいころ1個の目の期待値は 7/2 です。\n${n} 個の和の期待値は ${n}×(7/2) ＝ ${fr(7*n,2)} です。`};
+  }
+  return{q:`さいころを ${n} 個同時に投げるとき、出る目の和 X の分散 V(X) を求めなさい。`,ans:fr(35*n,12),unit:"",
+    ex:`さいころ1個の目の分散は 35/12 です。\n独立な和の分散は各分散の和なので、${n}×(35/12) ＝ ${fr(35*n,12)} です。`};
+}},
+{topic:"二次関数の最大・最小（応用）",kind:"applied",gen(){
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  if(Math.random()<0.6){
+    const s=pick([1,-1]),h=R(-3,4),k=R(-6,10);
+    const l=h-R(0,4),r=h+R(0,4);
+    if(l===r)return GEN["2"].find(t=>t.topic==="二次関数の最大・最小（応用）").gen();
+    const f=x=>s*(x-h)*(x-h)+k;
+    const vals=[f(l),f(r)];if(h>=l&&h<=r)vals.push(k);
+    const mn=Math.min(...vals),mx=Math.max(...vals);
+    const expr=s===1?`x²${tm(-2*h,"x")}${tm(h*h+k,"")}`:`－x²${tm(2*h,"x")}${tm(k-h*h,"")}`;
+    return{group:true,skill:"表現技能",
+      intro:`関数 f(x) ＝ ${expr} について、定義域を ${l} ≦ x ≦ ${r} とします。次の問いに答えなさい。`,
+      subs:[
+        {q:"f(x) の最小値を求めなさい。",ans:mn,unit:"",
+         ex:`平方完成すると頂点は (${h}, ${k}) です。f(${l}) ＝ ${f(l)}、f(${r}) ＝ ${f(r)}${h>=l&&h<=r?"、頂点での値は "+k:""} なので、最小値は ${mn} です。`},
+        {q:"f(x) の最大値を求めなさい。",ans:mx,unit:"",
+         ex:`f(${l}) ＝ ${f(l)}、f(${r}) ＝ ${f(r)}${h>=l&&h<=r?"、頂点での値は "+k:""} なので、最大値は ${mx} です。`}
+      ]};
+  }
+  const p=pick([-5,-3,-1,1,3,5]),c=R(-4,10);
+  const l=R(-4,0),r=l+R(3,7);
+  const f=x=>x*x-p*x+c;
+  const vertexIn=p>=2*l&&p<=2*r;
+  const mnNum=vertexIn?4*c-p*p:4*Math.min(f(l),f(r));
+  const mx=Math.max(f(l),f(r));
+  return{group:true,skill:"表現技能",
+    intro:`関数 f(x) ＝ x²${tm(-p,"x")}${tm(c,"")} について、定義域を ${l} ≦ x ≦ ${r} とします。次の問いに答えなさい。`,
+    subs:[
+      {q:"f(x) の最小値を求めなさい。",ans:fr(mnNum,4),unit:"",
+       ex:`頂点の x 座標は ${fr(p,2)} です。${vertexIn?"定義域の中にあるので、最小値は頂点での値 "+fr(mnNum,4)+" です。":"定義域の外にあるので、両端の値 f("+l+") ＝ "+f(l)+"、f("+r+") ＝ "+f(r)+" の小さい方が最小値 "+fr(mnNum,4)+" です。"}`},
+      {q:"f(x) の最大値を求めなさい。",ans:mx,unit:"",
+       ex:`最大値は両端のどちらかでとります。f(${l}) ＝ ${f(l)}、f(${r}) ＝ ${f(r)} なので、最大値は ${mx} です。`}
+    ]};
+}},
+{topic:"確率（漸化式・反復）",kind:"applied",gen(){
+  const fr=(n,d)=>fracStr(n,d);
+  const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return Math.round(r);};
+  const m=R(0,4);
+  if(m===0){
+    const n=R(4,12),k=R(1,n-1);
+    let atLeast=0;for(let i=k;i<=n;i++)atLeast+=C(n,i);
+    return{group:true,skill:"整理技能",
+      intro:`硬貨を ${n} 回投げます。次の問いに答えなさい。`,
+      subs:[
+        {q:`表がちょうど ${k} 回出る確率を求めなさい。`,ans:fr(C(n,k),Math.pow(2,n)),unit:"",
+         ex:`表の出る位置の選び方は ${C(n,k)} 通り、全体は ${Math.pow(2,n)} 通りです。\n確率は ${C(n,k)}/${Math.pow(2,n)} ＝ ${fr(C(n,k),Math.pow(2,n))} です。`},
+        {q:`表が ${k} 回以上出る確率を求めなさい。`,ans:fr(atLeast,Math.pow(2,n)),unit:"",
+         ex:`表が ${k} 回以上出る場合の数は ${atLeast} 通り、全体は ${Math.pow(2,n)} 通りです。\n確率は ${atLeast}/${Math.pow(2,n)} ＝ ${fr(atLeast,Math.pow(2,n))} です。`}
+      ]};
+  }
+  if(m===1){
+    const n=R(2,8);
+    const none=Math.pow(5,n),tot=Math.pow(6,n);
+    const one=n*Math.pow(5,n-1);
+    return{group:true,skill:"整理技能",
+      intro:`さいころを ${n} 回投げます。次の問いに答えなさい。`,
+      subs:[
+        {q:"6の目が少なくとも1回出る確率を求めなさい。",ans:fr(tot-none,tot),unit:"",
+         ex:`6の目が1回も出ない確率は ${none}/${tot} です。\n余事象より、求める確率は 1 － ${none}/${tot} ＝ ${fr(tot-none,tot)} です。`},
+        {q:"6の目がちょうど1回出る確率を求めなさい。",ans:fr(one,tot),unit:"",
+         ex:`6の目が出る回目の選び方は ${n} 通りです。\n確率は ${n}×(1/6)×(5/6) の ${n-1} 乗 ＝ ${one}/${tot} ＝ ${fr(one,tot)} です。`}
+      ]};
+  }
+  if(m===2){
+    const n=2*R(2,7);
+    const p0=C(n,n/2),tot=Math.pow(2,n);
+    return{group:true,skill:"整理技能",
+      intro:`数直線上の原点に点 P があります。硬貨を投げて表が出たら P は正の方向に1だけ進み、裏が出たら負の方向に1だけ進みます。硬貨を ${n} 回投げたあとの P の位置について、次の問いに答えなさい。`,
+      subs:[
+        {q:"P が原点にある確率を求めなさい。",ans:fr(p0,tot),unit:"",
+         ex:`原点に戻るには表と裏が ${n/2} 回ずつ出る必要があります。その場合の数は ${p0} 通り、全体は ${tot} 通りです。\n確率は ${p0}/${tot} ＝ ${fr(p0,tot)} です。`},
+        {q:"P が正の位置にある確率を求めなさい。",ans:fr(tot-p0,2*tot),unit:"",
+         ex:`正の位置と負の位置にある確率は等しく、残りが原点の確率です。\n求める確率は (1 － ${fr(p0,tot)}) ÷ 2 ＝ ${fr(tot-p0,2*tot)} です。`}
+      ]};
+  }
+  if(m===3){
+    const r=R(3,12),w=R(3,12);
+    return{group:true,skill:"整理技能",
+      intro:`赤玉 ${r} 個、白玉 ${w} 個の入った袋から、玉を1個ずつ戻さずに2個取り出します。次の問いに答えなさい。`,
+      subs:[
+        {q:"1個目が赤玉である確率を求めなさい。",ans:fr(r,r+w),unit:"",
+         ex:`玉は全部で ${r+w} 個、そのうち赤玉は ${r} 個です。\n確率は ${r}/${r+w} ＝ ${fr(r,r+w)} です。`},
+        {q:"2個とも赤玉である確率を求めなさい。",ans:fr(r*(r-1),(r+w)*(r+w-1)),unit:"",
+         ex:`1個目が赤玉の確率は ${r}/${r+w}、そのあと2個目も赤玉の確率は ${r-1}/${r+w-1} です。\n積をとって ${fr(r*(r-1),(r+w)*(r+w-1))} です。`}
+      ]};
+  }
+  const n=R(3,8),k=R(0,n-1),eye=R(1,6);
+  const ways1=C(n,k)*Math.pow(5,n-k),ways2=C(n,k+1)*Math.pow(5,n-k-1),tot=Math.pow(6,n);
+  return{group:true,skill:"整理技能",
+    intro:`さいころを ${n} 回投げます。次の問いに答えなさい。`,
+    subs:[
+      {q:`${eye}の目がちょうど ${k} 回出る確率を求めなさい。`,ans:fr(ways1,tot),unit:"",
+       ex:`反復試行の確率より、${C(n,k)}×(1/6) の ${k} 乗×(5/6) の ${n-k} 乗 ＝ ${ways1}/${tot} ＝ ${fr(ways1,tot)} です。`},
+      {q:`${eye}の目がちょうど ${k+1} 回出る確率を求めなさい。`,ans:fr(ways2,tot),unit:"",
+       ex:`反復試行の確率より、${C(n,k+1)}×(1/6) の ${k+1} 乗×(5/6) の ${n-k-1} 乗 ＝ ${ways2}/${tot} ＝ ${fr(ways2,tot)} です。`}
+    ]};
+}},
+{topic:"軌跡と領域",kind:"applied",gen(){
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const m=R(0,2);
+  if(m===0){
+    const ax=R(-6,6),ay=R(-6,6);
+    const cx=ax+2*R(-4,4),cy=ay+2*R(-4,4);
+    const r=2*R(2,7);
+    const mx=(ax+cx)/2,my=(ay+cy)/2,rr=r/2;
+    return{group:true,skill:"表現技能",
+      intro:`点 A(${ax}, ${ay}) を固定し、点 P が円 ${cx===0?"x²":`(x ${cx>0?"－ "+cx:"＋ "+(-cx)})²`} ＋ ${cy===0?"y²":`(y ${cy>0?"－ "+cy:"＋ "+(-cy)})²`} ＝ ${r*r} の上を動きます。線分 AP の中点 M の軌跡について、次の問いに答えなさい。`,
+      subs:[
+        {q:"M の軌跡である円の中心の x 座標を求めなさい。",ans:mx,unit:"",
+         ex:`P の軌跡の円の中心は (${cx}, ${cy}) です。M の軌跡の中心は A とこの中心の中点で、x 座標は (${ax} ＋ ${cx}) ÷ 2 ＝ ${mx} です。`},
+        {q:"M の軌跡である円の半径の2乗を求めなさい。",ans:rr*rr,unit:"",
+         ex:`P の軌跡の半径は ${r} で、中点 M の軌跡の半径はその半分の ${rr} です。\n2乗すると ${rr*rr} です。`}
+      ]};
+  }
+  if(m===1){
+    const s=R(6,14),u=R(3,s-2),v=R(3,s-2);
+    if(u+v<=s)return GEN["2"].find(t=>t.topic==="軌跡と領域").gen();
+    let p=R(1,6),q=R(1,6);
+    if(p===q)q=q+1;
+    const verts=[[0,0],[u,0],[u,s-u],[s-v,v],[0,v]];
+    let best=-1,bx=0,tie=false;
+    for(const[x,y]of verts){const val=p*x+q*y;if(val>best){best=val;bx=x;tie=false;}else if(val===best){tie=true;}}
+    if(tie)return GEN["2"].find(t=>t.topic==="軌跡と領域").gen();
+    return{group:true,skill:"表現技能",
+      intro:`x ≧ 0、y ≧ 0、x ≦ ${u}、y ≦ ${v}、x ＋ y ≦ ${s} を満たす点 (x, y) について、次の問いに答えなさい。`,
+      subs:[
+        {q:`${p}x ＋ ${q}y の最大値を求めなさい。`,ans:best,unit:"",
+         ex:`領域の頂点は (0, 0)、(${u}, 0)、(${u}, ${s-u})、(${s-v}, ${v})、(0, ${v}) です。\n各頂点で値を調べると、最大値は ${best} です。`},
+        {q:`${p}x ＋ ${q}y が最大になるときの x の値を求めなさい。`,ans:bx,unit:"",
+         ex:`頂点ごとに ${p}x ＋ ${q}y の値を計算すると、x ＝ ${bx} の頂点で最大値 ${best} をとります。`}
+      ]};
+  }
+  const x1=R(-6,6),y1=R(-6,6);
+  let x2=x1+2*R(-4,4);const y2=R(-6,6);
+  const t=(x1+x2)/2;
+  const minNum=(x1-x2)*(x1-x2)+2*(y1*y1+y2*y2);
+  return{group:true,skill:"表現技能",
+    intro:`2点 A(${x1}, ${y1})、B(${x2}, ${y2}) と、x 軸上の点 P(t, 0) について、次の問いに答えなさい。`,
+    subs:[
+      {q:"PA の2乗と PB の2乗の和が最小になるときの t の値を求めなさい。",ans:t,unit:"",
+       ex:`和は (t － (${x1}))² ＋ ${y1*y1} ＋ (t － (${x2}))² ＋ ${y2*y2} で、t についての2次式です。\n頂点の t 座標は (${x1} ＋ ${x2}) ÷ 2 ＝ ${t} です。`},
+      {q:"PA の2乗と PB の2乗の和の最小値を求めなさい。",ans:fr(minNum,2),unit:"",
+       ex:`t ＝ ${t} を代入すると、和は ${fr(minNum,2)} となります。これが最小値です。`}
+    ]};
+}},
+{topic:"円と直線",kind:"applied",gen(){
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const m=R(0,3);
+  if(m===0){
+    const r=R(4,12),d=R(-(r-1),r-1);
+    return{group:true,skill:"表現技能",
+      intro:`円 x² ＋ y² ＝ ${r*r} と直線 x ＝ ${d} について、次の問いに答えなさい。`,
+      subs:[
+        {q:"円と直線の共有点の個数を求めなさい。",ans:2,unit:"個",
+         ex:`円の中心 (0, 0) から直線までの距離は ${Math.abs(d)} で、半径 ${r} より小さいので、共有点は2個あります。`},
+        {q:"円が直線によって切り取られる弦の長さの2乗を求めなさい。",ans:4*(r*r-d*d),unit:"",
+         ex:`弦の半分の長さの2乗は ${r*r} － ${d*d} ＝ ${r*r-d*d} です。\n弦の長さの2乗はその4倍で ${4*(r*r-d*d)} です。`}
+      ]};
+  }
+  if(m===1){
+    const triples=[[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13],[9,12,15],[12,9,15],[8,15,17],[15,8,17]];
+    let[x0,y0,r]=pick(triples);
+    if(Math.random()<0.5)x0=-x0;
+    if(Math.random()<0.5)y0=-y0;
+    return{group:true,skill:"表現技能",
+      intro:`円 x² ＋ y² ＝ ${r*r} 上の点 (${x0}, ${y0}) における接線について、次の問いに答えなさい。`,
+      subs:[
+        {q:"接線と x 軸との交点の x 座標を求めなさい。",ans:fr(r*r,x0),unit:"",
+         ex:`接線の方程式は ${x0}x ${y0>=0?"＋":"－"} ${Math.abs(y0)}y ＝ ${r*r} です。\ny ＝ 0 とおくと x ＝ ${r*r} ÷ (${x0}) ＝ ${fr(r*r,x0)} です。`},
+        {q:"接線と y 軸との交点の y 座標を求めなさい。",ans:fr(r*r,y0),unit:"",
+         ex:`接線の方程式は ${x0}x ${y0>=0?"＋":"－"} ${Math.abs(y0)}y ＝ ${r*r} です。\nx ＝ 0 とおくと y ＝ ${r*r} ÷ (${y0}) ＝ ${fr(r*r,y0)} です。`}
+      ]};
+  }
+  if(m===2){
+    const h=R(-4,4),k=R(-4,4),r=R(4,10);
+    const slope=pick([1,-1]);
+    const c=R(-6,6);
+    const distNum=slope*h-k+c;
+    const dist2num=distNum*distNum;
+    if(dist2num>=2*r*r)return GEN["2"].find(t=>t.topic==="円と直線").gen();
+    const chord2num=4*(2*r*r-dist2num);
+    return{group:true,skill:"表現技能",
+      intro:`円 ${h===0?"x²":`(x ${h>0?"－ "+h:"＋ "+(-h)})²`} ＋ ${k===0?"y²":`(y ${k>0?"－ "+k:"＋ "+(-k)})²`} ＝ ${r*r} と直線 y ＝ ${slope===1?"x":"－x"}${tm(c,"")} について、次の問いに答えなさい。`,
+      subs:[
+        {q:"円と直線の共有点の個数を求めなさい。",ans:2,unit:"個",
+         ex:`中心 (${h}, ${k}) から直線までの距離の2乗は ${dist2num}/2 で、半径の2乗 ${r*r} より小さいので、共有点は2個あります。`},
+        {q:"円が直線によって切り取られる弦の長さの2乗を求めなさい。",ans:fr(chord2num,2),unit:"",
+         ex:`弦の半分の長さの2乗は ${r*r} － ${dist2num}/2 です。\n弦の長さの2乗はその4倍で ${fr(chord2num,2)} です。`}
+      ]};
+  }
+  const r=R(3,10);
+  let px=R(-12,12),py=R(-12,12);
+  const d2=px*px+py*py;
+  if(d2<=r*r)return GEN["2"].find(t=>t.topic==="円と直線").gen();
+  return{group:true,skill:"表現技能",
+    intro:`円 x² ＋ y² ＝ ${r*r} と点 P(${px}, ${py}) について、次の問いに答えなさい。`,
+    subs:[
+      {q:"円の中心と点 P の距離の2乗を求めなさい。",ans:d2,unit:"",
+       ex:`距離の2乗は ${px}² ＋ (${py})² ＝ ${d2} です。`},
+      {q:"点 P から円に引いた接線の長さの2乗を求めなさい。",ans:d2-r*r,unit:"",
+       ex:`接点を T とすると、三角形 OTP は直角三角形です。\n接線の長さの2乗は OP の2乗 － 半径の2乗 ＝ ${d2} － ${r*r} ＝ ${d2-r*r} です。`}
+    ]};
+}},
+{topic:"数列（応用）",kind:"applied",gen(){
+  const sub=n=>String(n).split("").map(d=>d==="n"?"ₙ":d==="+"?"₊":"₀₁₂₃₄₅₆₇₈₉"[Number(d)]).join("");
+  const m=R(0,3);
+  if(m===0){
+    const p=pick([2,3,-2]),q=R(-6,9),a1=R(-5,10);
+    const terms=[a1];
+    for(let i=1;i<6;i++)terms.push(p*terms[i-1]+q);
+    const S4=terms[0]+terms[1]+terms[2]+terms[3];
+    return{group:true,skill:"整理技能",
+      intro:`数列 a${sub(1)}、a${sub(2)}、… が a${sub(1)} ＝ ${a1}、a${sub("n+1")} ＝ ${p}a${sub("n")} ${q>=0?"＋ "+q:"－ "+(-q)} で定められます。次の問いに答えなさい。`,
+      subs:[
+        {q:`第4項 a${sub(4)} の値を求めなさい。`,ans:terms[3],unit:"",
+         ex:`順に計算すると a${sub(2)} ＝ ${terms[1]}、a${sub(3)} ＝ ${terms[2]}、a${sub(4)} ＝ ${terms[3]} です。`},
+        {q:"初項から第4項までの和を求めなさい。",ans:S4,unit:"",
+         ex:`第4項までは ${terms[0]}、${terms[1]}、${terms[2]}、${terms[3]} です。\n和は ${S4} です。`}
+      ]};
+  }
+  if(m===1){
+    const a1=R(-5,10),d0=R(1,6),dd=R(1,4),k=R(5,8);
+    const terms=[a1];let diff=d0;
+    for(let i=1;i<k;i++){terms.push(terms[i-1]+diff);diff+=dd;}
+    const S=terms.reduce((s,v)=>s+v,0);
+    return{group:true,skill:"整理技能",
+      intro:`数列の初項は ${a1} で、階差数列が初項 ${d0}、公差 ${dd} の等差数列になっています。次の問いに答えなさい。`,
+      subs:[
+        {q:`第 ${k} 項の値を求めなさい。`,ans:terms[k-1],unit:"",
+         ex:`階差を順に加えていくと、数列は ${terms.join("、")} となります。\n第 ${k} 項は ${terms[k-1]} です。`},
+        {q:`初項から第 ${k} 項までの和を求めなさい。`,ans:S,unit:"",
+         ex:`第 ${k} 項までは ${terms.join("、")} です。\n和は ${S} です。`}
+      ]};
+  }
+  if(m===2){
+    const a=R(1,5),b=R(-4,8),k=R(6,15);
+    const term=a*k+b;
+    const S=a*k*(k+1)/2+b*k;
+    return{group:true,skill:"整理技能",
+      intro:`数列の第 n 項が a${sub("n")} ＝ ${a}n ${b>=0?"＋ "+b:"－ "+(-b)} で表されます。次の問いに答えなさい。`,
+      subs:[
+        {q:`第 ${k} 項の値を求めなさい。`,ans:term,unit:"",
+         ex:`n ＝ ${k} を代入すると ${a}×${k} ${b>=0?"＋":"－"} ${Math.abs(b)} ＝ ${term} です。`},
+        {q:`初項から第 ${k} 項までの和を求めなさい。`,ans:S,unit:"",
+         ex:`和は ${a}×(${k}×${k+1} ÷ 2) ${b>=0?"＋":"－"} ${Math.abs(b*k)} ＝ ${S} です。`}
+      ]};
+  }
+  const a1=R(1,6),a2=R(1,6);
+  const terms=[a1,a2];
+  for(let i=2;i<7;i++)terms.push(terms[i-1]+terms[i-2]);
+  const S=terms.reduce((s,v)=>s+v,0);
+  return{group:true,skill:"整理技能",
+    intro:`数列が a${sub(1)} ＝ ${a1}、a${sub(2)} ＝ ${a2}、a${sub("n+2")} ＝ a${sub("n+1")} ＋ a${sub("n")} で定められます。次の問いに答えなさい。`,
+    subs:[
+      {q:`第7項 a${sub(7)} の値を求めなさい。`,ans:terms[6],unit:"",
+       ex:`順に計算すると ${terms.join("、")} となります。\n第7項は ${terms[6]} です。`},
+      {q:"初項から第7項までの和を求めなさい。",ans:S,unit:"",
+       ex:`第7項までは ${terms.join("、")} です。\n和は ${S} です。`}
+    ]};
+}},
+{topic:"整数の性質（応用）",kind:"applied",gen(){
+  const m=R(0,2);
+  if(m===0){
+    let a=R(2,9),b=R(2,9);
+    if(gcd(a,b)!==1)return GEN["2"].find(t=>t.topic==="整数の性質（応用）").gen();
+    let c=a*R(3,10)+b*R(3,10);
+    const sols=[];
+    for(let x=1;a*x<c;x++){if((c-a*x)%b===0)sols.push(x);}
+    if(sols.length<2)c+=a*b;
+    sols.length=0;
+    for(let x=1;a*x<c;x++){if((c-a*x)%b===0)sols.push(x);}
+    return{group:true,skill:"整理技能",
+      intro:`方程式 ${a}x ＋ ${b}y ＝ ${c} を満たす正の整数 x、y について、次の問いに答えなさい。`,
+      subs:[
+        {q:"正の整数解 (x, y) の個数を求めなさい。",ans:sols.length,unit:"個",
+         ex:`x の値は ${sols.join("、")} のとき y が正の整数になります。\n解の個数は ${sols.length} 個です。`},
+        {q:"x の最大値を求めなさい。",ans:sols[sols.length-1],unit:"",
+         ex:`解になる x の値は ${sols.join("、")} です。\n最大値は ${sols[sols.length-1]} です。`}
+      ]};
+  }
+  if(m===1){
+    const a=R(2,20),n=R(5,30),mm=R(3,13);
+    if(a%mm===0)return GEN["2"].find(t=>t.topic==="整数の性質（応用）").gen();
+    let r1=1%mm;for(let i=0;i<n;i++)r1=(r1*a)%mm;
+    let r2=1;for(let i=0;i<n;i++)r2=(r2*a)%10;
+    return{group:true,skill:"整理技能",
+      intro:`${a} の ${n} 乗について、次の問いに答えなさい。`,
+      subs:[
+        {q:`${a} の ${n} 乗を ${mm} で割った余りを求めなさい。`,ans:r1,unit:"",
+         ex:`合同式を使って ${a} の累乗を ${mm} で割った余りを順に求めていくと、${n} 乗では余りが ${r1} になります。`},
+        {q:`${a} の ${n} 乗の一の位の数字を求めなさい。`,ans:r2,unit:"",
+         ex:`一の位は10で割った余りです。${a} の累乗の一の位を順に調べると、${n} 乗では ${r2} になります。`}
+      ]};
+  }
+  const g=R(2,15);
+  let u=R(2,12),v=R(2,12);
+  if(gcd(u,v)!==1)return GEN["2"].find(t=>t.topic==="整数の性質（応用）").gen();
+  const x=g*u,y=g*v,lcm=g*u*v;
+  return{group:true,skill:"整理技能",
+    intro:`2つの正の整数 ${x} と ${y} について、次の問いに答えなさい。`,
+    subs:[
+      {q:"最大公約数を求めなさい。",ans:g,unit:"",
+       ex:`${x} ＝ ${g}×${u}、${y} ＝ ${g}×${v} で、${u} と ${v} は互いに素です。\n最大公約数は ${g} です。`},
+      {q:"最小公倍数を求めなさい。",ans:lcm,unit:"",
+       ex:`最小公倍数は ${g}×${u}×${v} ＝ ${lcm} です。`}
+    ]};
+}},
+{topic:"指数・対数の応用",kind:"applied",gen(){
+  const m=R(0,2);
+  if(m===0){
+    const n=R(10,100),k=R(10,80);
+    const f1=(n*0.3010)%1,f2=(k*0.4771)%1;
+    if(f1<0.02||f1>0.98||f2<0.02||f2>0.98)return GEN["2"].find(t=>t.topic==="指数・対数の応用").gen();
+    const d1=Math.floor(n*0.3010)+1,d2=Math.floor(k*0.4771)+1;
+    return{group:true,skill:"表現技能",
+      intro:`log₁₀ 2 ＝ 0.3010、log₁₀ 3 ＝ 0.4771 とします。次の問いに答えなさい。`,
+      subs:[
+        {q:`2 の ${n} 乗は何桁の数ですか。`,ans:d1,unit:"桁",
+         ex:`常用対数をとると ${n}×0.3010 ＝ ${(n*0.3010).toFixed(4)} です。\n整数部分が ${Math.floor(n*0.3010)} なので、${d1} 桁の数です。`},
+        {q:`3 の ${k} 乗は何桁の数ですか。`,ans:d2,unit:"桁",
+         ex:`常用対数をとると ${k}×0.4771 ＝ ${(k*0.4771).toFixed(4)} です。\n整数部分が ${Math.floor(k*0.4771)} なので、${d2} 桁の数です。`}
+      ]};
+  }
+  if(m===1){
+    const rates=[[2,0.0086],[3,0.0128],[5,0.0212],[10,0.0414]];
+    const[rate,lg]=pick(rates);
+    const years=target=>Math.floor(Math.log10(target)/lg)+1;
+    const t1=pick([2,3]),t2=pick([5,10]);
+    const check=t=>{const v=Math.log10(t)/lg;const f=v%1;return f>0.03&&f<0.97;};
+    if(!check(t1)||!check(t2))return GEN["2"].find(t=>t.topic==="指数・対数の応用").gen();
+    return{group:true,skill:"表現技能",
+      intro:`ある量が毎年 ${rate}% ずつ増えていきます。log₁₀ ${(1+rate/100).toFixed(2)} ＝ ${lg}、log₁₀ 2 ＝ 0.3010、log₁₀ 3 ＝ 0.4771、log₁₀ 5 ＝ 0.6990 とします。次の問いに答えなさい。`,
+      subs:[
+        {q:`この量が初めてもとの ${t1} 倍を超えるのは何年後ですか。`,ans:years(t1),unit:"年後",
+         ex:`n 年後の量はもとの (1.${String(rate).padStart(2,"0")}) の n 乗倍です。常用対数をとると n×${lg} ＞ log₁₀ ${t1} となり、n ＞ ${(Math.log10(t1)/lg).toFixed(2)} です。\n初めて超えるのは ${years(t1)} 年後です。`},
+        {q:`この量が初めてもとの ${t2} 倍を超えるのは何年後ですか。`,ans:years(t2),unit:"年後",
+         ex:`常用対数をとると n×${lg} ＞ log₁₀ ${t2} となり、n ＞ ${(Math.log10(t2)/lg).toFixed(2)} です。\n初めて超えるのは ${years(t2)} 年後です。`}
+      ]};
+  }
+  const n=R(10,100);
+  const f=(n*0.3010)%1;
+  if(f<0.02||f>0.98)return GEN["2"].find(t=>t.topic==="指数・対数の応用").gen();
+  const place=Math.floor(n*0.3010)+1;
+  const d1=Math.floor(n*0.3010)+1;
+  return{group:true,skill:"表現技能",
+    intro:`log₁₀ 2 ＝ 0.3010 とします。次の問いに答えなさい。`,
+    subs:[
+      {q:`2 の ${n} 乗は何桁の数ですか。`,ans:d1,unit:"桁",
+       ex:`常用対数をとると ${n}×0.3010 ＝ ${(n*0.3010).toFixed(4)} です。\n整数部分が ${Math.floor(n*0.3010)} なので、${d1} 桁の数です。`},
+      {q:`(1/2) の ${n} 乗を小数で表したとき、小数第何位に初めて0でない数字が現れますか。`,ans:place,unit:"位",
+       ex:`常用対数をとると －${(n*0.3010).toFixed(4)} です。\n小数第 ${place} 位に初めて0でない数字が現れます。`}
+    ]};
+}},
+{topic:"三角比・三角形",kind:"applied",gen(){
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const m=R(0,2);
+  if(m===0){
+    const base=pick([[3,4,5],[5,5,6],[5,5,8],[6,8,10],[13,14,15],[9,10,17],[10,10,12],[7,15,20],[11,13,20]]);
+    const k=R(1,6);
+    const[a,b,c]=base.map(v=>v*k);
+    const s=(a+b+c)/2;
+    const area2=s*(s-a)*(s-b)*(s-c);
+    const area=Math.sqrt(area2);
+    if(!Number.isInteger(area))return GEN["2"].find(t=>t.topic==="三角比・三角形").gen();
+    const askIn=Math.random()<0.5;
+    return{group:true,skill:"表現技能",
+      intro:`3辺の長さが ${a}、${b}、${c} の三角形について、次の問いに答えなさい。`,
+      subs:[
+        {q:"この三角形の面積を求めなさい。",ans:area,unit:"",
+         ex:`ヘロンの公式より、s ＝ (${a} ＋ ${b} ＋ ${c}) ÷ 2 ＝ ${s} として、面積は √(s(s － ${a})(s － ${b})(s － ${c})) ＝ ${area} です。`},
+        askIn?
+        {q:"内接円の半径の2乗を求めなさい。",ans:fr(area*area,s*s),unit:"",
+         ex:`内接円の半径 r は面積 ÷ s ＝ ${area} ÷ ${s} です。\n2乗すると ${fr(area*area,s*s)} です。`}:
+        {q:"外接円の半径の2乗を求めなさい。",ans:fr(Math.pow(a*b*c,2),16*area*area),unit:"",
+         ex:`外接円の半径 R は (${a}×${b}×${c}) ÷ (4×${area}) です。\n2乗すると ${fr(Math.pow(a*b*c,2),16*area*area)} です。`}
+      ]};
+  }
+  if(m===1){
+    const b=2*R(2,7),c=2*R(2,7),ang=pick([60,120]);
+    const a2=ang===60?b*b+c*c-b*c:b*b+c*c+b*c;
+    const n=b*c/4;
+    return{group:true,skill:"表現技能",
+      intro:`三角形 ABC において AB ＝ ${c}、AC ＝ ${b}、角 A ＝ ${ang}° です。次の問いに答えなさい。`,
+      subs:[
+        {q:"辺 BC の長さの2乗を求めなさい。",ans:a2,unit:"",
+         ex:`余弦定理より BC² ＝ ${c}² ＋ ${b}² － 2×${c}×${b}×cos ${ang}° ＝ ${a2} です。`},
+        {q:"三角形 ABC の面積は n√3 と表せます。n の値を求めなさい。",ans:n,unit:"",
+         ex:`面積は (1/2)×${c}×${b}×sin ${ang}° ＝ ${n}√3 です。\nn ＝ ${n} です。`}
+      ]};
+  }
+  let a=R(3,14),b=R(3,14);
+  let c=R(Math.abs(a-b)+1,a+b-1);
+  const sides=[a,b,c].sort((x,y)=>x-y);
+  const[x,y,z]=sides;
+  const cosNum=x*x+y*y-z*z;
+  const code=cosNum>0?1:cosNum===0?2:3;
+  const s2num=(x+y+z)*(-x+y+z)*(x-y+z)*(x+y-z);
+  return{group:true,skill:"表現技能",
+    intro:`3辺の長さが ${x}、${y}、${z} の三角形について、次の問いに答えなさい。`,
+    subs:[
+      {q:"最大の角が鋭角なら1、直角なら2、鈍角なら3と答えなさい。",ans:code,unit:"",
+       ex:`最大の辺 ${z} の対角を θ とすると、cos θ の分子は ${x}² ＋ ${y}² － ${z}² ＝ ${cosNum} です。\n符号より、最大の角は${code===1?"鋭角":code===2?"直角":"鈍角"}なので、答えは ${code} です。`},
+      {q:"この三角形の面積の2乗を求めなさい。",ans:fr(s2num,16),unit:"",
+       ex:`ヘロンの公式より、面積の2乗は (${x} ＋ ${y} ＋ ${z})(－${x} ＋ ${y} ＋ ${z})(${x} － ${y} ＋ ${z})(${x} ＋ ${y} － ${z}) ÷ 16 ＝ ${fr(s2num,16)} です。`}
+    ]};
+}},
+{topic:"微分・積分（応用）",kind:"applied",gen(){
+  const tm=(v,s)=>{if(v===0)return "";const a=Math.abs(v);return " "+(v>0?"＋":"－")+" "+(s&&a===1?"":a)+s;};
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}return n<0?"-"+fracStr(-n,d):fracStr(n,d);};
+  const m=R(0,3);
+  if(m===0){
+    let al=R(-3,2),be=al+R(1,4);
+    if((al-be)%2!==0)be+=1;
+    const B=-3*(al+be)/2,C=3*al*be,d=R(10,30);
+    const f2=x=>2*x*x*x-3*(al+be)*x*x+6*al*be*x+2*d;
+    return{group:true,skill:"表現技能",
+      intro:`関数 f(x) ＝ x³${tm(B,"x²")}${tm(C,"x")} ＋ ${d} について、次の問いに答えなさい。`,
+      subs:[
+        {q:"f(x) の極大値を求めなさい。",ans:fr(f2(al),2),unit:"",
+         ex:`f'(x) ＝ 3(x ${al>=0?"－ "+al:"＋ "+(-al)})(x ${be>=0?"－ "+be:"＋ "+(-be)}) なので、x ＝ ${al} で極大、x ＝ ${be} で極小となります。\n極大値は f(${al}) ＝ ${fr(f2(al),2)} です。`},
+        {q:"f(x) の極小値を求めなさい。",ans:fr(f2(be),2),unit:"",
+         ex:`x ＝ ${be} で極小となります。\n極小値は f(${be}) ＝ ${fr(f2(be),2)} です。`}
+      ]};
+  }
+  if(m===1){
+    const b=R(-6,6),c=R(-8,8),t=R(-4,4);
+    const slope=2*t+b,intercept=c-t*t;
+    return{group:true,skill:"表現技能",
+      intro:`放物線 y ＝ x²${tm(b,"x")}${tm(c,"")} 上の点で x 座標が ${t} である点における接線について、次の問いに答えなさい。`,
+      subs:[
+        {q:"接線の傾きを求めなさい。",ans:slope,unit:"",
+         ex:`y を微分すると 2x${tm(b,"")} となります。x ＝ ${t} を代入すると、傾きは ${slope} です。`},
+        {q:"接線の y 切片を求めなさい。",ans:intercept,unit:"",
+         ex:`接点の y 座標は ${t*t+b*t+c} です。接線は y ＝ ${slope}(x ${t>=0?"－ "+t:"＋ "+(-t)}) ${t*t+b*t+c>=0?"＋ "+(t*t+b*t+c):"－ "+(-(t*t+b*t+c))} と表せるので、y 切片は ${intercept} です。`}
+      ]};
+  }
+  if(m===2){
+    const al=R(-4,3),be=al+R(2,6);
+    const B=al+be,C=-al*be;
+    return{group:true,skill:"表現技能",
+      intro:`放物線 y ＝ x² と直線 y ＝ ${B===1?"x":B===-1?"－x":B+"x"}${tm(C,"")} について、次の問いに答えなさい。`,
+      subs:[
+        {q:"2つの交点の x 座標の差を求めなさい。",ans:be-al,unit:"",
+         ex:`x² ${tm(-B,"x")}${tm(-C,"")} ＝ 0 を解くと x ＝ ${al}、${be} です。\n差は ${be} － (${al}) ＝ ${be-al} です。`},
+        {q:"放物線と直線で囲まれた部分の面積を求めなさい。",ans:fr(Math.pow(be-al,3),6),unit:"",
+         ex:`面積は交点の x 座標の差の3乗を6で割ったものになります。\n${be-al} の3乗 ÷ 6 ＝ ${fr(Math.pow(be-al,3),6)} です。`}
+      ]};
+  }
+  const k=R(1,4),a=R(2,6);
+  return{group:true,skill:"表現技能",
+    intro:`直線 y ＝ ${k===1?"x":k+"x"} と x 軸および直線 x ＝ ${a} で囲まれた部分を、x 軸のまわりに1回転してできる立体について、次の問いに答えなさい。`,
+    subs:[
+      {q:"この立体の体積は nπ と表せます。n の値を求めなさい。",ans:fr(k*k*a*a*a,3),unit:"",
+       ex:`体積は π ∫ (${k}x)² dx（x ＝ 0 から x ＝ ${a} まで）です。\n計算すると ${fr(k*k*a*a*a,3)}π となるので、n ＝ ${fr(k*k*a*a*a,3)} です。`},
+      {q:`x ＝ ${a} における断面の円の半径を求めなさい。`,ans:k*a,unit:"",
+       ex:`x ＝ ${a} のとき y ＝ ${k}×${a} ＝ ${k*a} です。\n断面の円の半径は ${k*a} です。`}
+    ]};
+}}
+];
+GEN["準1"]=[
+{topic:"対数不等式・方程式",kind:"calc",gen(){
+ const m=R(0,5),a=pick([2,3,4,5,10]),sub={2:"₂",3:"₃",4:"₄",5:"₅",10:"₁₀"}[a],b=R(2,6),s=R(1,30);
+ if(m===0)return{q:`log${sub} x ＜ ${b} を満たす最大の整数 x を求めなさい。`,ans:Math.pow(a,b)-1,unit:"",ex:`0 ＜ x ＜ ${a}の${b}乗 ＝ ${Math.pow(a,b)} なので、最大の整数は ${Math.pow(a,b)-1} です。`};
+ if(m===1)return{q:`方程式 log${sub} (x － ${s}) ＝ ${b} の解 x を求めなさい。`,ans:s+Math.pow(a,b),unit:"",ex:`x － ${s} ＝ ${Math.pow(a,b)} なので、x ＝ ${s+Math.pow(a,b)} です。`};
+ if(m===2)return{q:`log${sub} x ＞ ${b} を満たす最小の整数 x を求めなさい。`,ans:Math.pow(a,b)+1,unit:"",ex:`x ＞ ${Math.pow(a,b)} なので、最小の整数は ${Math.pow(a,b)+1} です。`};
+ if(m===3){const k=R(2,7),c=pick([2,3,4,5]);return{q:`底が 1/${c} の対数について、log x ≧ －${k}（底は 1/${c}）を満たす最大の整数 x を求めなさい。`,ans:Math.pow(c,k),unit:"",ex:`底が1より小さいので、0 ＜ x ≦ ${c}の${k}乗 ＝ ${Math.pow(c,k)} です。最大の整数は ${Math.pow(c,k)} です。`};}
+ if(m===4){const k=R(2,11),c=R(2,9);return{q:`方程式 ${c}^(2x) ＝ ${Math.pow(c,k)} の解 x を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(k,2)),unit:"",ex:`両辺を底 ${c} の累乗で表すと 2x ＝ ${k} となり、x ＝ ${fracStr(k,2)} です。`};}
+ return{q:`方程式 log${sub} (x ＋ ${s}) ＝ ${b} の解 x を求めなさい。`,ans:Math.pow(a,b)-s,unit:"",ex:`x ＋ ${s} ＝ ${Math.pow(a,b)} なので、x ＝ ${Math.pow(a,b)-s} です。`};
+}},
+{topic:"図形と方程式（応用）",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const a=R(1,5),b=R(1,5),c1=R(-9,9);let c2=R(-9,9);if(c2===c1)c2+=3;const d2=fracStr((c1-c2)*(c1-c2),a*a+b*b);
+  return{q:`2直線 ${a}x ＋ ${b}y ＋ ${c1} ＝ 0 と ${a}x ＋ ${b}y ＋ ${c2} ＝ 0 の距離の2乗を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(d2),unit:"",ex:`平行な2直線の距離は |${c1} － (${c2})| ÷ √(${a}² ＋ ${b}²) です。その2乗は ${d2} です。`};}
+ if(m===1){const r=R(5,13),a=pick([3,4,6,8]),b=pick([3,4,6,8]),c=R(-10,10);const d2=fracStr(c*c,a*a+b*b);
+  return{q:`原点と直線 ${a}x ＋ ${b}y ＋ ${c} ＝ 0 の距離の2乗を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(d2),unit:"",ex:`点と直線の距離の公式より、距離は |${c}| ÷ √(${a}² ＋ ${b}²) です。その2乗は ${d2} です。`};}
+ if(m===2){const t=pick([[5,3,4],[13,5,12],[10,6,8],[25,7,24],[17,8,15]]);const r=t[0],d=t[2];
+  return{q:`円 x² ＋ y² ＝ ${r*r} を、中心からの距離が ${d} の直線で切るとき、弦の長さを求めなさい。`,ans:2*t[1],unit:"",ex:`弦の半分の長さは √(${r}² － ${d}²) ＝ ${t[1]} なので、弦の長さは ${2*t[1]} です。`};}
+ const a=R(-6,6),b=R(-6,6),c=R(-6,6),d=R(-6,6);
+ return{q:`2つの円 (x － ${a})² ＋ (y － ${b})² ＝ 9 と (x － ${c})² ＋ (y － ${d})² ＝ 16 の中心間の距離の2乗を求めなさい。`,ans:(a-c)*(a-c)+(b-d)*(b-d),unit:"",ex:`中心は (${a}, ${b}) と (${c}, ${d}) です。距離の2乗は (${a} － ${c})² ＋ (${b} － ${d})² ＝ ${(a-c)*(a-c)+(b-d)*(b-d)} です。`};
+}},
+{topic:"ベクトル（応用）",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const a=R(-6,6),b=R(-6,6),c=R(-6,6),d=R(-6,6);if(a===0&&b===0)return GEN["準1"].find(t=>t.topic==="ベクトル（応用）").gen();
+  return{q:`ベクトル a ＝ (${a}, ${b})、b ＝ (${c}, ${d}) の内積 a・b を求めなさい。`,ans:a*c+b*d,unit:"",ex:`内積は成分どうしの積の和です。${a} × ${c} ＋ ${b} × ${d} ＝ ${a*c+b*d} です。`};}
+ if(m===1){const v=pick([[3,4],[4,3],[5,12],[12,5],[6,8],[8,6],[9,12],[12,9]]),w=pick([[3,4],[4,-3],[-5,12],[12,-5],[6,-8],[-8,6],[5,0],[0,5]]);
+  const la=Math.round(Math.hypot(v[0],v[1])),lb=Math.round(Math.hypot(w[0],w[1])),dot=v[0]*w[0]+v[1]*w[1];
+  return{q:`ベクトル a ＝ (${v[0]}, ${v[1]})、b ＝ (${w[0]}, ${w[1]}) のなす角を θ とするとき、cos θ の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(dot,la*lb)),unit:"",ex:`a・b ＝ ${dot}、|a| ＝ ${la}、|b| ＝ ${lb} なので、cos θ ＝ ${dot} ÷ (${la} × ${lb}) ＝ ${fracStr(dot,la*lb)} です。`};}
+ if(m===2){const a=R(-6,6),b=R(-6,6),c=R(-6,6),d=R(-6,6);
+  return{q:`ベクトル a ＝ (${a}, ${b})、b ＝ (${c}, ${d}) について、|a ＋ b|² の値を求めなさい。`,ans:(a+c)*(a+c)+(b+d)*(b+d),unit:"",ex:`a ＋ b ＝ (${a+c}, ${b+d}) なので、|a ＋ b|² ＝ ${a+c}² ＋ ${b+d}² ＝ ${(a+c)*(a+c)+(b+d)*(b+d)} です。`};}
+ const b=R(1,6)*pick([1,-1]),c=R(1,6),d=R(-6,6),x=-b*d/c;if(!Number.isInteger(x))return GEN["準1"].find(t=>t.topic==="ベクトル（応用）").gen();
+ return{q:`ベクトル a ＝ (x, ${b})、b ＝ (${c}, ${d}) が垂直であるとき、x の値を求めなさい。`,ans:x,unit:"",ex:`垂直条件は内積が0です。${c}x ＋ ${b} × ${d} ＝ 0 より x ＝ ${x} です。`};
+}},
+{topic:"数列の和（Σ）",kind:"calc",gen(){
+ const m=R(0,3),n=R(5,30);
+ if(m===0){const a=R(1,6),b=R(-5,9);const s=a*n*(n+1)/2+b*n;
+  return{q:`Σ ( ${a}k ＋ ${b} )（k＝1, 2, …, ${n}）の値を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(s),unit:"",ex:`Σk ＝ ${n} × ${n+1} ÷ 2 ＝ ${n*(n+1)/2} を使います。${a} × ${n*(n+1)/2} ＋ ${b} × ${n} ＝ ${s} です。`};}
+ if(m===1){const s=n*(n+1)*(2*n+1)/6;
+  return{q:`Σ k²（k＝1, 2, …, ${n}）の値を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(s),unit:"",ex:`公式 n(n＋1)(2n＋1) ÷ 6 に n ＝ ${n} を代入して、${s} です。`};}
+ if(m===2){const s=n*(n+1)*(n+2)/3;
+  return{q:`Σ k(k ＋ 1)（k＝1, 2, …, ${n}）の値を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(s),unit:"",ex:`k(k＋1) ＝ k² ＋ k と分けて公式を使うと、和は n(n＋1)(n＋2) ÷ 3 ＝ ${s} です。`};}
+ return{q:`第k項が「k(k＋1) 分の 1」である数列の、初項から第${n}項までの和を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(n,n+1)),unit:"",ex:`部分分数分解により第k項は「k 分の1」から「k＋1 分の1」を引いた形に書け、途中の項が消えて和は 1 － 1/${n+1} ＝ ${fracStr(n,n+1)} です。`};
+}},
+{topic:"三角関数（応用）",kind:"calc",gen(){
+ const m=R(0,4);
+ if(m===0){const a=R(1,12),b=R(1,12),sg=pick(["＋","－"]);
+  return{q:`${a} sin θ ${sg} ${b} cos θ ＝ R sin (θ ＋ α) と合成するとき、R² の値を求めなさい。ただし R ＞ 0 とします。`,ans:a*a+b*b,unit:"",ex:`合成の振幅 R は √(${a}² ＋ ${b}²) なので、R² ＝ ${a*a+b*b} です。`};}
+ if(m===1){const f=pick(["sin","cos","tan","sin 2","cos 2"]),c=pick(["0","1/2","－1/2","1","－1","2","－2","√3/2","－√3/2"]);
+  let cnt;if(f==="tan")cnt=2;else if(c==="2"||c==="－2")cnt=0;
+  else if(f.indexOf("2")>0)cnt=(c==="1"||c==="－1")?2:4;
+  else cnt=(c==="1"||c==="－1")?1:2;
+  const eq=f.indexOf("2")>0?f+"θ":f+" θ";
+  return{q:`0 ≦ θ ＜ 2π のとき、方程式 ${eq} ＝ ${c} の解の個数を求めなさい。`,ans:cnt,unit:"個",ex:`単位円上で ${eq} ＝ ${c} となる θ の個数を数えると、解は ${cnt} 個です。`};}
+ if(m===2){const t=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[7,24,25],[20,21,29]]),k=R(1,3),c=R(-9,15);
+  return{q:`${t[0]*k} sin θ ＋ ${t[1]*k} cos θ ＋ ${c} の最大値を求めなさい。`,ans:t[2]*k+c,unit:"",ex:`合成すると振幅は ${t[2]*k} なので、最大値は ${t[2]*k} ＋ ${c} ＝ ${t[2]*k+c} です。`};}
+ if(m===3){const t=pick([[3,5],[5,13],[8,17],[7,25],[20,29],[9,41],[12,13],[4,5]]);
+  const cos2=fracStr(t[1]*t[1]-2*t[0]*t[0],t[1]*t[1]);
+  return{q:`sin θ ＝ ${t[0]}/${t[1]}、θ は鋭角であるとき、cos 2θ の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(cos2),unit:"",ex:`cos 2θ ＝ 1 － 2 sin²θ ＝ 1 － 2 × ${t[0]*t[0]}/${t[1]*t[1]} ＝ ${cos2} です。`};}
+ const t=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[7,24,25],[20,21,29]]),k=R(1,4);
+ return{q:`${t[0]*k} sin θ － ${t[1]*k} cos θ ＝ R sin (θ ＋ α) と合成するとき、R の値を求めなさい。ただし R ＞ 0 とします。`,ans:t[2]*k,unit:"",ex:`振幅は √(${t[0]*k}² ＋ ${t[1]*k}²) ＝ ${t[2]*k} です。`};
+}},
+{topic:"複素数平面",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const t=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[7,24,25]]),s1=pick([1,-1]),s2=pick([1,-1]);
+  return{q:`複素数 z ＝ ${s1*t[0]} ＋ ${s2*t[1]}i の絶対値 |z| を求めなさい。`,ans:t[2],unit:"",ex:`|z| ＝ √(${t[0]}² ＋ ${t[1]}²) ＝ ${t[2]} です。`};}
+ if(m===1){const p=pick([["1 ＋ √3 i",60],["√3 ＋ i",30],["－1 ＋ i",135],["－√3 － i",210],["1 － √3 i",300],["－2i",270],["3i",90],["－5",180]]);
+  return{q:`複素数 z ＝ ${p[0]} の偏角を、0° 以上 360° 未満の範囲で求めなさい。`,ans:p[1],unit:"°",ex:`複素数平面上で点 ${p[0]} の位置から、偏角は ${p[1]}° です。`};}
+ if(m===2){const th=pick([30,45,60,90,120]),n=R(2,9),ang=((th*n)%360+360)%360;
+  const cosv={0:1,60:"1/2",90:0,120:"－1/2",180:-1,240:"－1/2",270:0,300:"1/2"}[ang];
+  const sinv={0:0,60:"√3/2",90:1,120:"√3/2",180:0,240:"－√3/2",270:-1,300:"－√3/2"}[ang];
+  if(cosv===undefined&&sinv===undefined)return GEN["準1"].find(t=>t.topic==="複素数平面").gen();
+  if(cosv!==undefined&&(typeof cosv==="number"||cosv.indexOf("√")<0)){
+   const ans=cosv==="1/2"?"1/2":cosv==="－1/2"?"-1/2":cosv;
+   return{q:`(cos ${th}° ＋ i sin ${th}°) ^ ${n} の実部を求めなさい。`,ans:ans,unit:"",ex:`ド・モアブルの定理より、これは cos ${ang}° ＋ i sin ${ang}° です。実部は cos ${ang}° ＝ ${cosv} です。`};}
+  if(sinv!==undefined&&typeof sinv==="number"){
+   return{q:`(cos ${th}° ＋ i sin ${th}°) ^ ${n} の虚部を求めなさい。`,ans:sinv,unit:"",ex:`ド・モアブルの定理より、これは cos ${ang}° ＋ i sin ${ang}° です。虚部は sin ${ang}° ＝ ${sinv} です。`};}
+  return GEN["準1"].find(t=>t.topic==="複素数平面").gen();}
+ const a=R(-6,6),b=R(-6,6),rot=pick([90,180,270]);
+ const p=rot===90?[-b,a]:rot===180?[-a,-b]:[b,-a],comp=R(0,1);
+ return{q:`複素数平面上の点 (${a}, ${b}) を原点のまわりに ${rot}° 回転した点の${comp===0?"x":"y"}座標を求めなさい。`,ans:p[comp],unit:"",ex:`回転後の点は (${p[0]}, ${p[1]}) です。${comp===0?"x":"y"}座標は ${p[comp]} です。`};
+}},
+{topic:"極限",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const a=R(1,9),b=R(-9,9),c=R(1,9),d=R(-9,9);
+  return{q:`数列 aₙ ＝ (${a}n ＋ ${b}) ÷ (${c}n ＋ ${d}) について、n → ∞ のときの極限値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(a,c)),unit:"",ex:`分子・分母を n で割ると、極限値は ${a} ÷ ${c} ＝ ${fracStr(a,c)} です。`};}
+ if(m===1){const a=R(2,9);
+  return{q:`x → ${a} のとき、(x² － ${a*a}) ÷ (x － ${a}) の極限値を求めなさい。`,ans:2*a,unit:"",ex:`x² － ${a*a} ＝ (x － ${a})(x ＋ ${a}) なので、式は x ＋ ${a} となり、極限値は ${2*a} です。`};}
+ if(m===2){const a=R(1,9),p=R(1,5),q=R(2,6);if(p>=q)return GEN["準1"].find(t=>t.topic==="極限").gen();
+  const s=fracStr(a*q,q-p);
+  return{q:`初項 ${a}、公比 ${p}/${q} の無限等比級数の和を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(s),unit:"",ex:`和は ${a} ÷ (1 － ${p}/${q}) ＝ ${s} です。`};}
+ const a=pick([4,9,16,25]);
+ return{q:`x → 0 のとき、(√(x ＋ ${a}) － ${Math.sqrt(a)}) ÷ x の極限値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(1,2*Math.sqrt(a))),unit:"",ex:`分子を有理化すると 1 ÷ (√(x ＋ ${a}) ＋ ${Math.sqrt(a)}) となり、極限値は ${fracStr(1,2*Math.sqrt(a))} です。`};
+}},
+{topic:"微分法",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const a=R(1,5),b=R(-5,5),n=R(2,5),c=R(-3,4);const v=n*a*Math.pow(a*c+b,n-1);
+  return{q:`f(x) ＝ (${a}x ＋ ${b})^${n} のとき、f'(${c}) の値を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(v),unit:"",ex:`合成関数の微分より f'(x) ＝ ${n} × ${a} × (${a}x ＋ ${b})^${n-1} です。x ＝ ${c} を代入して ${v} です。`};}
+ if(m===1){const a=R(1,6),c=R(1,3);
+  return{q:`f(x) ＝ x³ ＋ ${a}x の逆関数を g(x) とするとき、g'(${c*c*c+a*c}) の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(1,3*c*c+a)),unit:"",ex:`f(${c}) ＝ ${c*c*c+a*c}、f'(${c}) ＝ 3 × ${c}² ＋ ${a} ＝ ${3*c*c+a} です。逆関数の微分係数はその逆数で、${fracStr(1,3*c*c+a)} です。`};}
+ if(m===2){const a=R(1,5),b=R(-6,6),c=R(-3,4);const v=3*c*c+2*a*c+b;
+  return{q:`曲線 y ＝ x³ ＋ ${a}x² ＋ ${b}x 上の点で x ＝ ${c} における接線の傾きを求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(v),unit:"",ex:`y' ＝ 3x² ＋ ${2*a}x ＋ ${b} に x ＝ ${c} を代入して、傾きは ${v} です。`};}
+ const a=R(1,5);
+ return{q:`f(x) ＝ x³ － ${3*a*a}x の極大値を求めなさい。`,ans:2*a*a*a,unit:"",ex:`f'(x) ＝ 3x² － ${3*a*a} ＝ 0 より x ＝ ±${a} です。x ＝ －${a} で極大となり、極大値は ${2*a*a*a} です。`};
+}},
+{topic:"積分法",kind:"calc",gen(){
+ const m=R(0,4);
+ if(m===0){const a=R(1,6),b=R(0,5),n=R(1,5);const v=fracStr(Math.pow(a+b,n+1)-Math.pow(b,n+1),a*(n+1));
+  return{q:`定積分 ∫₀¹ (${a}x ＋ ${b})^${n} dx の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(v),unit:"",ex:`t ＝ ${a}x ＋ ${b} と置換して計算すると、値は ${v} です。`};}
+ if(m===1){const a=R(1,12);
+  if(Math.random()<0.5)return{q:`定積分 ∫₀¹ ${a}x eˣ dx の値を求めなさい。`,ans:a,unit:"",ex:`部分積分により ∫₀¹ x eˣ dx ＝ 1 なので、値は ${a} です。`};
+  return{q:`定積分 ∫₁^e ${a} log x dx の値を求めなさい。`,ans:a,unit:"",ex:`部分積分により ∫₁^e log x dx ＝ 1 なので、値は ${a} です。`};}
+ if(m===2){const a=R(1,12),b=R(-9,9);
+  if(Math.random()<0.5)return{q:`不定積分 ∫ (${a}x ＋ ${b})² dx を展開して積分したとき、x³ の係数を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(a*a,3)),unit:"",ex:`x² の係数は ${a*a} なので、積分後の x³ の係数は ${a*a} ÷ 3 ＝ ${fracStr(a*a,3)} です。`};
+  return{q:`不定積分 ∫ (${a}x ＋ ${b})³ dx を展開して積分したとき、x⁴ の係数を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(a*a*a,4)),unit:"",ex:`x³ の係数は ${a*a*a} なので、積分後の x⁴ の係数は ${a*a*a} ÷ 4 ＝ ${fracStr(a*a*a,4)} です。`};}
+ if(m===3){const a=R(1,12);
+  return{q:`定積分 ∫₀^π ${a}x sin x dx ＝ kπ となるとき、k の値を求めなさい。`,ans:a,unit:"",ex:`部分積分により ∫₀^π x sin x dx ＝ π なので、k ＝ ${a} です。`};}
+ const a=R(2,6),n=R(1,5),sup="⁰¹²³⁴⁵⁶"[a];
+ return{q:`定積分 ∫₀${sup} x^${n} dx の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(Math.pow(a,n+1),n+1)),unit:"",ex:`∫₀${sup} x^${n} dx ＝ ${a}の${n+1}乗 ÷ ${n+1} ＝ ${fracStr(Math.pow(a,n+1),n+1)} です。`};
+}},
+{topic:"2次曲線",kind:"calc",gen(){
+ const m=R(0,2),tri=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[7,24,25],[20,21,29],[9,12,15],[12,16,20]];
+ if(m===0){const p=R(1,15)*pick([1,-1]),vert=R(0,1),ask=R(0,1);
+  if(vert)return{q:`放物線 x² ＝ ${4*p}y の${ask?"準線の方程式が y ＝ k のとき、k":"焦点の y 座標"}を求めなさい。`,ans:ask?-p:p,unit:"",ex:`x² ＝ 4py の形で p ＝ ${p} なので、焦点は (0, ${p})、準線は y ＝ ${-p} です。`};
+  return{q:`放物線 y² ＝ ${4*p}x の${ask?"準線の方程式が x ＝ k のとき、k":"焦点の x 座標"}を求めなさい。`,ans:ask?-p:p,unit:"",ex:`y² ＝ 4px の形で p ＝ ${p} なので、焦点は (${p}, 0)、準線は x ＝ ${-p} です。`};}
+ if(m===1){const t=pick(tri),k=R(1,4),A=t[2]*k,B=t[0]*k,C=t[1]*k,vert=R(0,1),ask=R(0,2);
+  const eq=vert?`(x²)/${B*B} ＋ (y²)/${A*A} ＝ 1`:`(x²)/${A*A} ＋ (y²)/${B*B} ＝ 1`;
+  if(ask===0)return{q:`楕円 ${eq} の焦点のうち、${vert?"y":"x"} 座標が正の方の ${vert?"y":"x"} 座標を求めなさい。`,ans:C,unit:"",ex:`焦点までの距離は √(${A}² － ${B}²) ＝ ${C} です。`};
+  if(ask===1)return{q:`楕円 ${eq} の離心率を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(C,A)),unit:"",ex:`離心率は焦点までの距離を長半径で割ったもので、${C} ÷ ${A} ＝ ${fracStr(C,A)} です。`};
+  return{q:`楕円 ${eq} の長軸の長さを求めなさい。`,ans:2*A,unit:"",ex:`長半径は ${A} なので、長軸の長さは ${2*A} です。`};}
+ const t=pick(tri),k=R(1,4),A=t[0]*k,B=t[1]*k,C=t[2]*k,ask=R(0,2);
+ const eq=`(x²)/${A*A} － (y²)/${B*B} ＝ 1`;
+ if(ask===0)return{q:`双曲線 ${eq} の漸近線のうち、傾きが正の方の傾きを求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(B,A)),unit:"",ex:`漸近線は y ＝ ±(${B}/${A})x なので、正の傾きは ${fracStr(B,A)} です。`};
+ if(ask===1)return{q:`双曲線 ${eq} の焦点のうち、x 座標が正の方の x 座標を求めなさい。`,ans:C,unit:"",ex:`焦点までの距離は √(${A}² ＋ ${B}²) ＝ ${C} です。`};
+ return{q:`双曲線 ${eq} の離心率を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(C,A)),unit:"",ex:`離心率は ${C} ÷ ${A} ＝ ${fracStr(C,A)} です。`};
+}},
+{topic:"行列",kind:"calc",gen(){
+ const m=R(0,3),a=R(-4,4),b=R(-4,4),c=R(-4,4),d=R(-4,4);
+ if(m===0){const e=R(-4,4),f=R(-4,4),g=R(-4,4),h=R(-4,4),i=R(0,1),j=R(0,1);
+  const A=[[a,b],[c,d]],B=[[e,f],[g,h]];const v=A[i][0]*B[0][j]+A[i][1]*B[1][j];
+  return{q:`行列 A ＝ [[${a}, ${b}], [${c}, ${d}]]、B ＝ [[${e}, ${f}], [${g}, ${h}]] の積 AB の (${i+1}, ${j+1}) 成分を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(v),unit:"",ex:`A の第${i+1}行と B の第${j+1}列の内積を計算して、${v} です。`};}
+ if(m===1){const det=a*d-b*c;if(det===0)return GEN["準1"].find(t=>t.topic==="行列").gen();
+  const comp=pick([[d,"(1, 1)"],[-b,"(1, 2)"],[-c,"(2, 1)"],[a,"(2, 2)"]]);
+  return{q:`行列 A ＝ [[${a}, ${b}], [${c}, ${d}]] の逆行列の ${comp[1]} 成分を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(comp[0],det)),unit:"",ex:`行列式は ${a} × ${d} － ${b} × ${c} ＝ ${det} です。逆行列の ${comp[1]} 成分は ${comp[0]} ÷ ${det} ＝ ${fracStr(comp[0],det)} です。`};}
+ if(m===2){return{q:`行列 A ＝ [[${a}, ${b}], [${c}, ${d}]] の行列式の値を求めなさい。`,ans:a*d-b*c,unit:"",ex:`行列式は ${a} × ${d} － ${b} × ${c} ＝ ${a*d-b*c} です。`};}
+ const ask=R(0,1);
+ if(ask)return{q:`行列 A ＝ [[${a}, ${b}], [${c}, ${d}]] について、A² － pA ＋ qE ＝ O（E は単位行列、O は零行列）となるとき、q の値を求めなさい。`,ans:a*d-b*c,unit:"",ex:`ケイリー・ハミルトンの定理より q は行列式に等しく、${a} × ${d} － ${b} × ${c} ＝ ${a*d-b*c} です。`};
+ return{q:`行列 A ＝ [[${a}, ${b}], [${c}, ${d}]] について、A² － pA ＋ qE ＝ O（E は単位行列、O は零行列）となるとき、p の値を求めなさい。`,ans:a+d,unit:"",ex:`ケイリー・ハミルトンの定理より p は対角成分の和に等しく、${a} ＋ ${d} ＝ ${a+d} です。`};
+}},
+{topic:"媒介変数・極座標",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const a=R(2,12),b=R(2,12),th=pick([0,60,90,120,180,270]);
+  const cosv={0:1,60:"1/2",90:0,120:"－1/2",180:-1,270:0}[th],sinv={0:0,60:"√3/2",90:1,120:"√3/2",180:0,270:-1}[th];
+  const comp=R(0,1);
+  if(comp===0){const v=cosv===1?a:cosv===-1?-a:cosv===0?0:fracStr(cosv==="1/2"?a:-a,2);
+   return{q:`媒介変数表示 x ＝ ${a} cos θ、y ＝ ${b} sin θ で表される曲線上の点で、θ ＝ ${th}° のときの x 座標を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(v),unit:"",ex:`cos ${th}° ＝ ${cosv} なので、x ＝ ${a} × ${cosv} ＝ ${v} です。`};}
+  if(typeof sinv!=="number")return GEN["準1"].find(t=>t.topic==="媒介変数・極座標").gen();
+  return{q:`媒介変数表示 x ＝ ${a} cos θ、y ＝ ${b} sin θ で表される曲線上の点で、θ ＝ ${th}° のときの y 座標を求めなさい。`,ans:b*sinv,unit:"",ex:`sin ${th}° ＝ ${sinv} なので、y ＝ ${b} × ${sinv} ＝ ${b*sinv} です。`};}
+ if(m===1){const p=R(1,6),t=R(1,6);
+  return{q:`放物線の媒介変数表示 x ＝ t²、y ＝ ${2*p}t で表される点で、t ＝ ${t} のときの接線の傾きを求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(p,t)),unit:"",ex:`x の t による微分は 2t、y の t による微分は ${2*p} です。傾きは ${2*p} ÷ (2 × ${t}) ＝ ${fracStr(p,t)} です。`};}
+ if(m===2){const a=R(2,12),th=pick([0,60,90,120,180]);
+  const cosv={0:1,60:"1/2",90:0,120:"－1/2",180:-1}[th];
+  const v=cosv===1?a:cosv===-1?-a:cosv===0?0:fracStr(cosv==="1/2"?a:-a,2);
+  return{q:`極方程式 r ＝ ${a} cos θ で表される曲線上の点で、θ ＝ ${th}° のときの r の値を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(v),unit:"",ex:`cos ${th}° ＝ ${cosv} なので、r ＝ ${a} × ${cosv} ＝ ${v} です。`};}
+ const a=R(1,8);
+ return{q:`極方程式 r ＝ ${a}(1 ＋ cos θ) で表される曲線（カージオイド）について、θ ＝ 0° のときの r の値を求めなさい。`,ans:2*a,unit:"",ex:`cos 0° ＝ 1 なので、r ＝ ${a} × (1 ＋ 1) ＝ ${2*a} です。`};
+}},
+{topic:"統計（基礎）",kind:"calc",gen(){
+ const m=R(0,2);
+ if(m===0){const mu=R(40,80),sg=pick([5,10,15,20]),k=pick([1,2]);
+  const phi=k===1?0.8413:0.9772;
+  return{q:`確率変数 X が正規分布 N(${mu}, ${sg*sg}) に従うとき、P(X ≦ ${mu+k*sg}) の値を求めなさい。ただし、標準正規分布に従う Z について P(Z ≦ ${k}) ＝ ${phi} とします。`,ans:phi,unit:"",ex:`標準化すると Z ＝ (X － ${mu}) ÷ ${sg} で、X ＝ ${mu+k*sg} のとき Z ＝ ${k} です。確率は ${phi} です。`};}
+ if(m===1){const mu=R(40,80),sg=pick([5,10,20]);
+  return{q:`確率変数 X が正規分布 N(${mu}, ${sg*sg}) に従うとき、P(${mu-sg} ≦ X ≦ ${mu+sg}) の値を求めなさい。ただし P(Z ≦ 1) ＝ 0.8413 とします。`,ans:0.6826,unit:"",ex:`標準化すると －1 ≦ Z ≦ 1 となります。確率は 2 × 0.8413 － 1 ＝ 0.6826 です。`};}
+ const mean=R(40,90),sg=pick([10,20,30]),n=pick([25,100,400]);const half=dec(1.96*sg/Math.sqrt(n)),up=R(0,1);
+ return{q:`母標準偏差が ${sg} の母集団から大きさ ${n} の標本をとり、標本平均が ${mean} であった。母平均に対する信頼度95%の信頼区間の${up?"上端":"下端"}の値を求めなさい。ただし 1.96 を用いること。`,ans:dec(mean+(up?half:-half)),unit:"",ex:`区間の半分の幅は 1.96 × ${sg} ÷ √${n} ＝ ${fmt(half)} です。${up?"上端":"下端"}は ${mean} ${up?"＋":"－"} ${fmt(half)} ＝ ${fmt(dec(mean+(up?half:-half)))} です。`};
+}},
+{topic:"指数・対数（応用）",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const a=R(2,6),k=R(2,9);
+  return{q:`方程式 ${a*a}ˣ ＝ ${Math.pow(a,k)} の解 x を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(k,2)),unit:"",ex:`左辺は ${a}の2x乗、右辺は ${a}の${k}乗なので 2x ＝ ${k}、x ＝ ${fracStr(k,2)} です。`};}
+ if(m===1){const r=R(3,15),a=R(1,r-1);
+  return{q:`方程式 log₂ x ＋ log₂ (x － ${a}) ＝ log₂ ${r*(r-a)} の解 x を求めなさい。`,ans:r,unit:"",ex:`左辺は log₂ (x(x － ${a})) なので x(x － ${a}) ＝ ${r*(r-a)} です。真数条件 x ＞ ${a} より x ＝ ${r} です。`};}
+ if(m===2){const b1=R(2,9),n1=R(2,40),b2=R(2,9),n2=R(2,40);
+  const v1=Math.log(n1)/Math.log(b1),v2=Math.log(n2)/Math.log(b2);
+  if(Math.abs(v1-v2)<0.02)return GEN["準1"].find(t=>t.topic==="指数・対数（応用）").gen();
+  const sub=n=>String(n).split("").map(ch=>"₀₁₂₃₄₅₆₇₈₉"[+ch]).join("");
+  return{q:`(1) log${sub(b1)} ${n1} と (2) log${sub(b2)} ${n2} のうち、大きい方の番号を答えなさい。`,ans:v1>v2?1:2,unit:"",ex:`それぞれの近似値は約 ${fmt(dec(v1))} と約 ${fmt(dec(v2))} なので、大きいのは (${v1>v2?1:2}) です。`};}
+ const base=pick([[2,0.3010],[3,0.4771],[7,0.8451]]),n=R(10,200),d=Math.floor(n*base[1])+1;
+ return{q:`log₁₀ ${base[0]} ＝ ${base[1]} とするとき、${base[0]}^${n} は何桁の数ですか。`,ans:d,unit:"桁",ex:`log₁₀ (${base[0]}^${n}) ＝ ${n} × ${base[1]} ＝ ${fmt(dec(n*base[1]))} なので、整数部分に1を加えて ${d} 桁です。`};
+}},
+{topic:"複素数平面（応用）",kind:"applied",gen(){
+ const m=R(0,2);
+ if(m===0){const t=pick([[3,4,5],[6,8,10],[5,12,13],[8,6,10],[9,12,15],[12,5,13]]),k=R(1,3),r=R(1,8);
+  const A=t[0]*k,B=t[1]*k,L=t[2]*k;
+  return{group:true,intro:`複素数平面上で、|z － (${A} ＋ ${B}i)| ＝ ${r} を満たす点 z の軌跡について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`軌跡である円の中心の虚部を求めなさい。`,ans:B,unit:"",ex:`中心は点 ${A} ＋ ${B}i なので、虚部は ${B} です。`},
+   {q:`この円上の点 z について、|z| の最大値を求めなさい。`,ans:L+r,unit:"",ex:`中心までの距離は √(${A}² ＋ ${B}²) ＝ ${L} です。|z| の最大値は ${L} ＋ ${r} ＝ ${L+r} です。`},
+   {q:`この円上の点 z について、|z| の最小値を求めなさい。`,ans:Math.abs(L-r),unit:"",ex:`|z| の最小値は |${L} － ${r}| ＝ ${Math.abs(L-r)} です。`}]};}
+ if(m===1){const th=pick([0,15,30,45,60,75,90,120,135]),r=R(2,15);
+  return{group:true,intro:`複素数 z の絶対値は ${r}、偏角は ${th}° である。w ＝ (1 ＋ i)z について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`|1 ＋ i| の2乗を求めなさい。`,ans:2,unit:"",ex:`|1 ＋ i| ＝ √2 なので、その2乗は 2 です。`},
+   {q:`w の偏角を度で求めなさい。`,ans:th+45,unit:"°",ex:`1 ＋ i の偏角は 45° なので、w の偏角は ${th}° ＋ 45° ＝ ${th+45}° です。`},
+   {q:`|w|² の値を求めなさい。`,ans:2*r*r,unit:"",ex:`|w| ＝ √2 × ${r} なので、|w|² ＝ 2 × ${r}² ＝ ${2*r*r} です。`}]};}
+ const a=R(1,12)*pick([1,-1]),b=R(1,12);
+ return{group:true,intro:`複素数 z ＝ ${a} ＋ ${b}i について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+  {q:`z の共役複素数の虚部を求めなさい。`,ans:-b,unit:"",ex:`共役複素数は ${a} － ${b}i なので、虚部は ${-b} です。`},
+  {q:`z とその共役複素数の積を求めなさい。`,ans:a*a+b*b,unit:"",ex:`積は |z|² ＝ ${a}² ＋ ${b}² ＝ ${a*a+b*b} です。`},
+  {q:`iz の実部を求めなさい。`,ans:-b,unit:"",ex:`iz ＝ i(${a} ＋ ${b}i) ＝ ${-b} ＋ ${a}i なので、実部は ${-b} です。`}]};
+}},
+{topic:"2次曲線と極座標",kind:"applied",gen(){
+ const m=R(0,2);
+ if(m===0){const p=R(1,15),t=R(1,10);
+  return{group:true,intro:`放物線 y² ＝ ${4*p}x 上の点 P(${p*t*t}, ${2*p*t}) について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`この放物線の焦点の x 座標を求めなさい。`,ans:p,unit:"",ex:`y² ＝ 4px の形で p ＝ ${p} なので、焦点は (${p}, 0) です。`},
+   {q:`準線の方程式が x ＝ k のとき、k の値を求めなさい。`,ans:-p,unit:"",ex:`準線は x ＝ －p ＝ ${-p} です。`},
+   {q:`点 P と焦点の距離を求めなさい。`,ans:p*(t*t+1),unit:"",ex:`放物線の定義より、焦点までの距離は準線までの距離に等しく、${p*t*t} ＋ ${p} ＝ ${p*(t*t+1)} です。`}]};}
+ if(m===1){const t=pick([[5,3,4],[13,12,5],[10,6,8],[5,4,3],[17,15,8],[25,24,7]]),k=R(1,5);
+  const A=t[0]*k,B=t[1]*k,C=t[2]*k;
+  return{group:true,intro:`楕円 (x²)/${A*A} ＋ (y²)/${B*B} ＝ 1 について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`焦点のうち x 座標が正の方の x 座標を求めなさい。`,ans:C,unit:"",ex:`焦点までの距離は √(${A}² － ${B}²) ＝ ${C} です。`},
+   {q:`この楕円で囲まれる部分の面積は kπ である。k の値を求めなさい。`,ans:A*B,unit:"",ex:`楕円の面積は π × ${A} × ${B} ＝ ${A*B}π なので、k ＝ ${A*B} です。`},
+   {q:`離心率を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(C,A)),unit:"",ex:`離心率は ${C} ÷ ${A} ＝ ${fracStr(C,A)} です。`}]};}
+ const l=R(2,30),e=pick([[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[3,5]]);
+ return{group:true,intro:`極方程式 r(1 ＋ ${e[0]}/${e[1]} cos θ) ＝ ${l} で表される曲線について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+  {q:`離心率を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(e[0],e[1])),unit:"",ex:`r ＝ ${l} ÷ (1 ＋ ${e[0]}/${e[1]} cos θ) の形なので、離心率は ${e[0]}/${e[1]} です。`},
+  {q:`θ ＝ 0° のときの r の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(l*e[1],e[1]+e[0])),unit:"",ex:`cos 0° ＝ 1 なので、r ＝ ${l} ÷ (1 ＋ ${e[0]}/${e[1]}) ＝ ${fracStr(l*e[1],e[1]+e[0])} です。`},
+  {q:`θ ＝ 180° のときの r の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(l*e[1],e[1]-e[0])),unit:"",ex:`cos 180° ＝ －1 なので、r ＝ ${l} ÷ (1 － ${e[0]}/${e[1]}) ＝ ${fracStr(l*e[1],e[1]-e[0])} です。`}]};
+}},
+{topic:"行列と1次変換",kind:"applied",gen(){
+ const m=R(0,2);
+ if(m===0){const a=R(-4,4),b=R(-4,4),c=R(-4,4),d=R(-4,4),det=a*d-b*c;if(det===0)return GEN["準1"].find(t=>t.topic==="行列と1次変換").gen();
+  const px=R(-5,5),py=R(-5,5);
+  return{group:true,intro:`行列 A ＝ [[${a}, ${b}], [${c}, ${d}]] の表す1次変換について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`行列 A の行列式の値を求めなさい。`,ans:det,unit:"",ex:`行列式は ${a} × ${d} － ${b} × ${c} ＝ ${det} です。`},
+   {q:`点 (${px}, ${py}) がこの変換で移る点の x 座標を求めなさい。`,ans:a*px+b*py,unit:"",ex:`移る点の x 座標は ${a} × ${px} ＋ ${b} × ${py} ＝ ${a*px+b*py} です。`},
+   {q:`逆行列の (2, 2) 成分を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(a,det)),unit:"",ex:`逆行列の (2, 2) 成分は ${a} ÷ ${det} ＝ ${fracStr(a,det)} です。`}]};}
+ if(m===1){const b=R(1,6),c=R(1,6),d=pick([1,2,3]);if((b*c)%d!==0)return GEN["準1"].find(t=>t.topic==="行列と1次変換").gen();
+  const k=b*c/d,px=R(-5,5),py=R(-5,5);
+  return{group:true,intro:`行列 A ＝ [[k, ${b}], [${c}, ${d}]]（k は定数）について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`A が逆行列をもたないときの k の値を求めなさい。`,ans:k,unit:"",ex:`行列式 k × ${d} － ${b} × ${c} ＝ 0 より、k ＝ ${k} です。`},
+   {q:`そのときの A の対角成分の和を求めなさい。`,ans:k+d,unit:"",ex:`対角成分の和は ${k} ＋ ${d} ＝ ${k+d} です。`},
+   {q:`そのとき、点 (${px}, ${py}) が A の表す変換で移る点の y 座標を求めなさい。`,ans:c*px+d*py,unit:"",ex:`移る点の y 座標は ${c} × ${px} ＋ ${d} × ${py} ＝ ${c*px+d*py} です。`}]};}
+ const a=R(2,5),px=R(-6,6),py=R(-6,6);
+ return{group:true,intro:`行列 A ＝ [[${a}, 0], [0, 1]] の表す1次変換について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+  {q:`点 (${px}, ${py}) が移る点の x 座標を求めなさい。`,ans:a*px,unit:"",ex:`x 座標は ${a} 倍されて ${a*px} になります。`},
+  {q:`この変換で動かない点（不動点）の x 座標を求めなさい。`,ans:0,unit:"",ex:`${a}x ＝ x より x ＝ 0 です。不動点は y 軸上の点です。`},
+  {q:`行列 A の行列式の値を求めなさい。`,ans:a,unit:"",ex:`行列式は ${a} × 1 － 0 ＝ ${a} です。`}]};
+}},
+{topic:"数列と極限（応用）",kind:"applied",gen(){
+ const m=R(0,2);
+ if(m===0){const q=R(1,12),a1=R(1,15),d=pick([2,3]);
+  const a2=fracStr(a1+q*d,d),lim=fracStr(q*d,d-1),a3=fracStr(a1+q*d*(d+1),d*d);
+  return{group:true,intro:`数列 {aₙ} が漸化式 aₙ₊₁ ＝ (1/${d})aₙ ＋ ${q}、初項 a₁ ＝ ${a1} を満たすとき、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`a₂ の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(a2),unit:"",ex:`a₂ ＝ (1/${d}) × ${a1} ＋ ${q} ＝ ${a2} です。`},
+   {q:`n → ∞ のとき aₙ が近づく値（極限値）を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(lim),unit:"",ex:`極限値を L とすると L ＝ (1/${d})L ＋ ${q} より、L ＝ ${lim} です。`},
+   {q:`a₃ の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(a3),unit:"",ex:`a₃ ＝ (1/${d})a₂ ＋ ${q} ＝ ${a3} です。`}]};}
+ if(m===1){const P=pick([50,100,150,200,250,300,400,500,800,1000]),rate=pick([5,10,20]),r=1+rate/100;
+  return{group:true,intro:`元金 ${P} 万円を年利率${rate}%の複利で預ける。次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`1年後の金額は何万円ですか。`,ans:dec(P*r),unit:"万円",ex:`${P} × ${r} ＝ ${fmt(dec(P*r))} 万円です。`},
+   {q:`2年後の金額は何万円ですか。`,ans:dec(P*r*r),unit:"万円",ex:`${P} × ${r}² ＝ ${fmt(dec(P*r*r))} 万円です。`},
+   {q:`2年間で増えた金額は何万円ですか。`,ans:dec(P*(r*r-1)),unit:"万円",ex:`${fmt(dec(P*r*r))} － ${P} ＝ ${fmt(dec(P*(r*r-1)))} 万円です。`}]};}
+ const a=R(1,15),d=pick([2,3,4]);
+ return{group:true,intro:`1辺の長さが ${a} の正方形の中に、面積がその ${d} 分の1、${d*d} 分の1、${d*d*d} 分の1、…となる正方形を次々に描いていく。次の問いに答えなさい。`,skill:"表現技能",subs:[
+  {q:`最初の正方形の面積を求めなさい。`,ans:a*a,unit:"",ex:`面積は ${a}² ＝ ${a*a} です。`},
+  {q:`描いた正方形すべての面積の和の極限（無限等比級数の和）を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(a*a*d,d-1)),unit:"",ex:`初項 ${a*a}、公比 1/${d} の無限等比級数の和は ${a*a} ÷ (1 － 1/${d}) ＝ ${fracStr(a*a*d,d-1)} です。`},
+  {q:`3番目の正方形の面積を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(a*a,d*d)),unit:"",ex:`3番目の面積は ${a*a} ÷ ${d*d} ＝ ${fracStr(a*a,d*d)} です。`}]};
+}},
+{topic:"積分の応用",kind:"applied",gen(){
+ const m=R(0,2);
+ if(m===0){const a=R(2,15);
+  return{group:true,intro:`曲線 y ＝ x² と直線 y ＝ ${a}x で囲まれる部分について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`2つのグラフの交点のうち、原点でない方の x 座標を求めなさい。`,ans:a,unit:"",ex:`x² ＝ ${a}x より x(x － ${a}) ＝ 0 なので、x ＝ ${a} です。`},
+   {q:`囲まれる部分の面積を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(a*a*a,6)),unit:"",ex:`面積は ∫₀ から ${a} まで (${a}x － x²) dx を積分して、${fracStr(a*a*a,6)} です。`},
+   {q:`定積分 ∫₀ から ${a} まで x² dx の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(a*a*a,3)),unit:"",ex:`積分すると ${a}³ ÷ 3 ＝ ${fracStr(a*a*a,3)} です。`}]};}
+ if(m===1){const s=R(2,20),a=s*s;
+  return{group:true,intro:`曲線 y ＝ √x と x 軸、直線 x ＝ ${a} で囲まれる部分を x 軸のまわりに1回転してできる立体について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`囲まれる部分の面積を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(2*a*s,3)),unit:"",ex:`面積は ∫₀ から ${a} まで √x dx を積分して、(2/3) × ${a} × ${s} ＝ ${fracStr(2*a*s,3)} です。`},
+   {q:`立体の体積は kπ である。k の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(a*a,2)),unit:"",ex:`体積は π ∫₀ から ${a} まで x dx ＝ π × ${a*a} ÷ 2 なので、k ＝ ${fracStr(a*a,2)} です。`},
+   {q:`x ＝ ${a} における曲線 y ＝ √x の接線の傾きを求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(1,2*s)),unit:"",ex:`y' ＝ 1 ÷ (2√x) に x ＝ ${a} を代入して、${fracStr(1,2*s)} です。`}]};}
+ const a=R(0,6),b=R(1,9),c=R(1,9);
+ return{group:true,intro:`関数 F(x) ＝ ∫_${a}^x (${b}t ＋ ${c}) dt について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+  {q:`F(${a}) の値を求めなさい。`,ans:0,unit:"",ex:`積分区間の両端が等しいので、F(${a}) ＝ 0 です。`},
+  {q:`F'(${a+2}) の値を求めなさい。`,ans:b*(a+2)+c,unit:"",ex:`F'(x) ＝ ${b}x ＋ ${c} なので、F'(${a+2}) ＝ ${b*(a+2)+c} です。`},
+  {q:`F(${a+1}) の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(b*(2*a+1)+2*c,2)),unit:"",ex:`∫_${a} から ${a+1} まで (${b}t ＋ ${c}) dt を計算して、${fracStr(b*(2*a+1)+2*c,2)} です。`}]};
+}},
+{topic:"確率分布と統計",kind:"applied",gen(){
+ const m=R(0,2);
+ if(m===0){const n=pick([10,20,30,40,50]),p=pick([[1,2],[1,5],[2,5],[3,10],[1,4]]);
+  const E=fracStr(n*p[0],p[1]),V=fracStr(n*p[0]*(p[1]-p[0]),p[1]*p[1]);
+  return{group:true,intro:`確率変数 X が二項分布 B(${n}, ${p[0]}/${p[1]}) に従うとき、次の問いに答えなさい。`,skill:"統計技能",subs:[
+   {q:`X の期待値を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(E),unit:"",ex:`期待値は ${n} × ${p[0]}/${p[1]} ＝ ${E} です。`},
+   {q:`X の分散を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(V),unit:"",ex:`分散は ${n} × ${p[0]}/${p[1]} × ${p[1]-p[0]}/${p[1]} ＝ ${V} です。`},
+   {q:`X の標準偏差の2乗を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(V),unit:"",ex:`標準偏差の2乗は分散に等しく、${V} です。`}]};}
+ if(m===1){const a=R(1,5),b=R(1,5),c=R(1,5),s=a+b+c;
+  const E=fracStr(a+2*b+3*c,s),E2=fracStr(a+4*b+9*c,s);
+  const vnum=(a+4*b+9*c)*s-(a+2*b+3*c)*(a+2*b+3*c),V=fracStr(vnum,s*s);
+  return{group:true,intro:`確率変数 X の分布が、P(X ＝ 1) ＝ ${a}/${s}、P(X ＝ 2) ＝ ${b}/${s}、P(X ＝ 3) ＝ ${c}/${s} で与えられるとき、次の問いに答えなさい。`,skill:"統計技能",subs:[
+   {q:`X の期待値を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(E),unit:"",ex:`期待値は 1 × ${a}/${s} ＋ 2 × ${b}/${s} ＋ 3 × ${c}/${s} ＝ ${E} です。`},
+   {q:`X² の期待値を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(E2),unit:"",ex:`X² の期待値は 1 × ${a}/${s} ＋ 4 × ${b}/${s} ＋ 9 × ${c}/${s} ＝ ${E2} です。`},
+   {q:`X の分散を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(V),unit:"",ex:`分散は X² の期待値から期待値の2乗を引いたもので、${V} です。`}]};}
+ const mean=R(40,90),sg=pick([10,20,30]),n=pick([25,100,400]);const half=dec(1.96*sg/Math.sqrt(n));
+ return{group:true,intro:`母標準偏差が ${sg} の母集団から大きさ ${n} の標本をとり、標本平均が ${mean} であった。次の問いに答えなさい。ただし 1.96 を用いること。`,skill:"統計技能",subs:[
+  {q:`標本平均の標準偏差を求めなさい。`,ans:dec(sg/Math.sqrt(n)),unit:"",ex:`標本平均の標準偏差は ${sg} ÷ √${n} ＝ ${fmt(dec(sg/Math.sqrt(n)))} です。`},
+  {q:`母平均に対する信頼度95%の信頼区間の幅（上端と下端の差）を求めなさい。`,ans:dec(2*half),unit:"",ex:`区間の半分の幅は 1.96 × ${sg} ÷ √${n} ＝ ${fmt(half)} なので、幅はその2倍の ${fmt(dec(2*half))} です。`},
+  {q:`信頼区間の上端の値を求めなさい。`,ans:dec(mean+half),unit:"",ex:`上端は ${mean} ＋ ${fmt(half)} ＝ ${fmt(dec(mean+half))} です。`}]};
+}},
+{topic:"特有問題（準1級）",kind:"applied",gen(){
+ const m=R(0,3),comb=(N,K)=>{let r=1;for(let i=0;i<K;i++)r=r*(N-i)/(i+1);return Math.round(r);};
+ if(m===0){const n1=R(3,15),n2=R(4,16),k=R(3,8);
+  return{group:true,intro:`地図の塗り分けについて、次の問いに答えなさい。隣り合う領域は異なる色で塗るものとします。`,skill:"整理技能",subs:[
+   {q:`${n1} 個の領域が一列に並び、隣同士だけが接しているとき、必要な色の最少の数を求めなさい。`,ans:2,unit:"色",ex:`2色を交互に使えば塗れるので、最少は 2 色です。`},
+   {q:`${n2} 個の領域が輪の形に並び、隣同士だけが接しているとき、必要な色の最少の数を求めなさい。`,ans:n2%2===0?2:3,unit:"色",ex:`輪の個数が${n2%2===0?"偶数なら2色で足ります":"奇数だと2色では最後が合わず、3色必要です"}。最少は ${n2%2===0?2:3} 色です。`},
+   {q:`${k} 個の領域がすべて互いに接しているとき、必要な色の最少の数を求めなさい。`,ans:k,unit:"色",ex:`すべて互いに異なる色が必要なので、${k} 色です。`}]};}
+ if(m===1){const solids=[["正四面体",4,6,4],["立方体",6,12,8],["正八面体",8,12,6],["正十二面体",12,30,20],["正二十面体",20,30,12]];
+  const idx=[0,1,2,3,4].sort(()=>Math.random()-0.5).slice(0,3),ask=[["面",1],["辺",2],["頂点",3]];
+  return{group:true,intro:`正多面体について、次の問いに答えなさい。`,skill:"整理技能",subs:idx.map((si,i)=>({
+   q:`${solids[si][0]}の${ask[i][0]}の数を求めなさい。`,ans:solids[si][ask[i][1]],unit:"",ex:`${solids[si][0]}の${ask[i][0]}の数は ${solids[si][ask[i][1]]} です。`}))};}
+ if(m===2){const n=R(5,20);
+  return{group:true,intro:`${n} 人の集まりについて、次の問いに答えなさい。`,skill:"整理技能",subs:[
+   {q:`全員が互いに1回ずつ握手するとき、握手の回数の合計を求めなさい。`,ans:comb(n,2),unit:"回",ex:`2人の組み合わせの数で、${n} × ${n-1} ÷ 2 ＝ ${comb(n,2)} 回です。`},
+   {q:`代表を2人選ぶ方法は何通りありますか。`,ans:comb(n,2),unit:"通り",ex:`組み合わせの数で、${comb(n,2)} 通りです。`},
+   {q:`代表を3人選ぶ方法は何通りありますか。`,ans:comb(n,3),unit:"通り",ex:`組み合わせの数で、${n} × ${n-1} × ${n-2} ÷ 6 ＝ ${comb(n,3)} 通りです。`}]};}
+ const a=R(2,8),b=R(2,8),c=R(1,6);
+ return{group:true,intro:`碁盤の目の道を、右か上へだけ進んで目的地へ行く最短経路について、次の問いに答えなさい。`,skill:"整理技能",subs:[
+  {q:`右へ ${a} 区画、上へ ${b} 区画進む目的地までの最短経路は何通りありますか。`,ans:comb(a+b,a),unit:"通り",ex:`合計 ${a+b} 回の移動のうち右へ進む ${a} 回の位置を選ぶ組み合わせで、${comb(a+b,a)} 通りです。`},
+  {q:`右へ ${a} 区画、上へ ${c} 区画進む目的地までの最短経路は何通りありますか。`,ans:comb(a+c,a),unit:"通り",ex:`組み合わせの数で、${comb(a+c,a)} 通りです。`},
+  {q:`右へ ${c} 区画、上へ ${b} 区画進む目的地までの最短経路は何通りありますか。`,ans:comb(c+b,c),unit:"通り",ex:`組み合わせの数で、${comb(c+b,c)} 通りです。`}]};
+}},
+{topic:"高次方程式・整式",kind:"applied",gen(){
+ const m=R(0,2);
+ if(m===0){let r=R(-5,6),s=R(-5,6),t=R(-5,6);if(r===0||s===0||t===0||r===s)return GEN["準1"].find(x=>x.topic==="高次方程式・整式").gen();
+  const A=-(r+s+t),B=r*s+s*t+t*r,C=-r*s*t;
+  return{group:true,intro:`3次方程式 x³ ＋ ${A}x² ＋ ${B}x ＋ ${C} ＝ 0 の3つの解のうち、2つが ${r} と ${s} であるとき、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`残りの解を求めなさい。`,ans:t,unit:"",ex:`解と係数の関係より3つの解の和は ${-A} なので、残りの解は ${-A} － ${r} － ${s} ＝ ${t} です。`},
+   {q:`3つの解の2乗の和を求めなさい。`,ans:r*r+s*s+t*t,unit:"",ex:`${r}² ＋ ${s}² ＋ ${t}² ＝ ${r*r+s*s+t*t} です。`},
+   {q:`3つの解の逆数の和を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(B,-C)),unit:"",ex:`逆数の和は、2つずつの積の和を3つの積で割ったもので、${B} ÷ ${-C} ＝ ${fracStr(B,-C)} です。`}]};}
+ if(m===1){const a=R(-4,5),b=R(-4,5),c=R(-4,5),d=R(-4,5);
+  const P=x=>x*x*x+a*x*x+b*x+c;
+  return{group:true,intro:`整式 P(x) ＝ x³ ＋ ${a}x² ＋ ${b}x ＋ ${c} について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`P(${d}) の値を求めなさい。`,ans:P(d),unit:"",ex:`x ＝ ${d} を代入して、P(${d}) ＝ ${P(d)} です。`},
+   {q:`P(x) を x － ${d} で割ったときの余りを求めなさい。`,ans:P(d),unit:"",ex:`剰余の定理より、余りは P(${d}) ＝ ${P(d)} です。`},
+   {q:`P(x) を x ＋ ${d} で割ったときの余りを求めなさい。`,ans:P(-d),unit:"",ex:`剰余の定理より、余りは P(${ -d}) ＝ ${P(-d)} です。`}]};}
+ const r=R(-5,6),s=R(-5,6),t=R(-5,6);if(r===s)return GEN["準1"].find(x=>x.topic==="高次方程式・整式").gen();
+ return{group:true,intro:`2つの2次方程式 x² ＋ ${-(r+s)}x ＋ ${r*s} ＝ 0 と x² ＋ ${-(r+t)}x ＋ ${r*t} ＝ 0 が共通の解をもつとき、次の問いに答えなさい。`,skill:"表現技能",subs:[
+  {q:`共通の解を求めなさい。`,ans:r,unit:"",ex:`2式の差をとると共通解が分かり、共通の解は ${r} です。`},
+  {q:`1つ目の方程式のもう一方の解を求めなさい。`,ans:(v=>typeof v==="string"&&!v.includes("/")?+v:v)(s),unit:"",ex:`解の和が ${r+s} なので、もう一方の解は ${s} です。`},
+  {q:`2つ目の方程式のもう一方の解を求めなさい。`,ans:t,unit:"",ex:`解の和が ${r+t} なので、もう一方の解は ${t} です。`}]};
+}},
+{topic:"微分法（応用）",kind:"applied",gen(){
+ const m=R(0,3);
+ if(m===0){const s=R(2,12),a=s*s;
+  return{group:true,intro:`関数 f(x) ＝ x ＋ ${a} ÷ x（x ＞ 0）について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`f(x) が最小値をとる x の値を求めなさい。`,ans:s,unit:"",ex:`f'(x) ＝ 1 － ${a} ÷ x² ＝ 0 より x² ＝ ${a}、x ＞ 0 なので x ＝ ${s} です。`},
+   {q:`f(x) の最小値を求めなさい。`,ans:2*s,unit:"",ex:`f(${s}) ＝ ${s} ＋ ${a} ÷ ${s} ＝ ${2*s} です。`},
+   {q:`f''(${s}) の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(2*a,s*s*s)),unit:"",ex:`f''(x) ＝ ${2*a} ÷ x³ なので、f''(${s}) ＝ ${fracStr(2*a,s*s*s)} です。`}]};}
+ if(m===1){const t=pick([[3,4,5],[4,3,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25]]),k=R(1,5);
+  const A=t[0]*k,B=t[1]*k,C=t[2]*k;
+  return{group:true,intro:`関数 f(x) ＝ √(x² ＋ ${B*B}) について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`f(0) の値を求めなさい。`,ans:B,unit:"",ex:`f(0) ＝ √${B*B} ＝ ${B} です。`},
+   {q:`f'(${A}) の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(A,C)),unit:"",ex:`f'(x) ＝ x ÷ √(x² ＋ ${B*B}) なので、f'(${A}) ＝ ${A} ÷ ${C} ＝ ${fracStr(A,C)} です。`},
+   {q:`f(x) の最小値を求めなさい。`,ans:B,unit:"",ex:`x² ≧ 0 なので f(x) ≧ √${B*B} ＝ ${B} で、最小値は ${B} です。`}]};}
+ if(m===2){const a=R(1,20),b=R(1,20);if(a===b)return GEN["準1"].find(x=>x.topic==="微分法（応用）").gen();
+  return{group:true,intro:`関数 f(x) ＝ (x － ${a}) ÷ (x － ${b}) について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+   {q:`f(0) の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(a,b)),unit:"",ex:`f(0) ＝ (${-a}) ÷ (${-b}) ＝ ${fracStr(a,b)} です。`},
+   {q:`f'(0) の値を求めなさい。`,ans:(v=>v.includes("/")?v:+v)(fracStr(a-b,b*b)),unit:"",ex:`商の微分より f'(x) ＝ (${a} － ${b}) ÷ (x － ${b})² なので、f'(0) ＝ ${fracStr(a-b,b*b)} です。`},
+   {q:`x → ∞ のとき f(x) が近づく値（極限値）を求めなさい。`,ans:1,unit:"",ex:`分子・分母を x で割ると、極限値は 1 です。`}]};}
+ const a=R(1,15);
+ return{group:true,intro:`関数 f(x) ＝ x³ － ${3*a*a}x について、次の問いに答えなさい。`,skill:"表現技能",subs:[
+  {q:`f(x) が極大値をとる x の値を求めなさい。`,ans:-a,unit:"",ex:`f'(x) ＝ 3x² － ${3*a*a} ＝ 0 より x ＝ ±${a} で、x ＝ ${-a} のとき極大となります。`},
+  {q:`f(x) の極大値を求めなさい。`,ans:2*a*a*a,unit:"",ex:`f(${ -a}) ＝ ${2*a*a*a} です。`},
+  {q:`変曲点の x 座標を求めなさい。`,ans:0,unit:"",ex:`f''(x) ＝ 6x ＝ 0 より、変曲点の x 座標は 0 です。`}]};
+}}
+];
+GEN["1"]=[
+{topic:"代数（対称式・解と係数）",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const p=R(-9,12),q=R(-15,20),r=R(-30,30);const mode=R(0,2);
+  const eq=`x³ ${p>=0?"－ "+p:"＋ "+(-p)}x² ${q>=0?"＋ "+q:"－ "+(-q)}x ${r>=0?"－ "+r:"＋ "+(-r)} ＝ 0`;
+  if(mode===0)return{q:`3次方程式 ${eq} の3つの解を α、β、γ とします。α²＋β²＋γ² の値を求めなさい。`,ans:p*p-2*q,unit:"",ex:`解と係数の関係から α＋β＋γ ＝ ${p}、αβ＋βγ＋γα ＝ ${q} です。\nα²＋β²＋γ² ＝ (α＋β＋γ)² － 2(αβ＋βγ＋γα) ＝ ${p*p} － ${2*q} ＝ ${p*p-2*q}`};
+  if(mode===1)return{q:`3次方程式 ${eq} の3つの解を α、β、γ とします。αβγ の値を求めなさい。`,ans:r,unit:"",ex:`3次方程式 x³ ＋ Ax² ＋ Bx ＋ C ＝ 0 では解の積は －C です。\nこの方程式では定数項が ${-r} なので、αβγ ＝ ${r} です。`};
+  return{q:`3次方程式 ${eq} の3つの解を α、β、γ とします。(α＋β)(β＋γ)(γ＋α) の値を求めなさい。`,ans:p*q-r,unit:"",ex:`(α＋β)(β＋γ)(γ＋α) ＝ (α＋β＋γ)(αβ＋βγ＋γα) － αβγ です。\n解と係数の関係から ${p} × ${q} － ${r} ＝ ${p*q-r} です。`};}
+ if(m===1){const s=R(-12,15),p=R(-20,25);const mode=R(0,2);
+  if(mode===0)return{q:`a＋b ＝ ${s}、ab ＝ ${p} のとき、a²＋b² の値を求めなさい。`,ans:s*s-2*p,unit:"",ex:`a²＋b² ＝ (a＋b)² － 2ab ＝ ${s*s} － ${2*p} ＝ ${s*s-2*p}`};
+  if(mode===1)return{q:`a＋b ＝ ${s}、ab ＝ ${p} のとき、a³＋b³ の値を求めなさい。`,ans:s*s*s-3*p*s,unit:"",ex:`a³＋b³ ＝ (a＋b)³ － 3ab(a＋b) ＝ ${s*s*s} － 3 × ${p} × ${s} ＝ ${s*s*s-3*p*s}`};
+  return{q:`a＋b ＝ ${s}、ab ＝ ${p} のとき、(a－b)² の値を求めなさい。`,ans:s*s-4*p,unit:"",ex:`(a－b)² ＝ (a＋b)² － 4ab ＝ ${s*s} － ${4*p} ＝ ${s*s-4*p}`};}
+ if(m===2){const k=R(3,15);const mode=R(0,1);
+  if(mode===0)return{q:`x ＋ x⁻¹ ＝ ${k} のとき、x² ＋ x⁻² の値を求めなさい。`,ans:k*k-2,unit:"",ex:`両辺を2乗すると x² ＋ 2 ＋ x⁻² ＝ ${k*k} です。\nよって x² ＋ x⁻² ＝ ${k*k} － 2 ＝ ${k*k-2} です。`};
+  return{q:`x ＋ x⁻¹ ＝ ${k} のとき、x³ ＋ x⁻³ の値を求めなさい。`,ans:k*k*k-3*k,unit:"",ex:`x³ ＋ x⁻³ ＝ (x ＋ x⁻¹)³ － 3(x ＋ x⁻¹) ＝ ${k*k*k} － ${3*k} ＝ ${k*k*k-3*k}`};}
+ const a=R(-6,8),b=R(-6,8),c=R(-6,8),d=R(-6,8);const s=a+b+c+d;
+ return{q:`4次方程式 (x－${a})(x－${b})(x－${c})(x－${d}) ＝ 0 を展開したとき、x³ の係数を求めなさい。`,ans:-s,unit:"",ex:`解と係数の関係から、x³ の係数は解の和の符号を変えたものになります。\n解の和は ${a}＋${b}＋${c}＋${d} ＝ ${s} なので、係数は ${-s} です。`};
+}},
+{topic:"合同式・整数論",kind:"calc",gen(){
+ const m=R(0,2);
+ if(m===0){const p=pick([7,11,13,17,19,23,29,31]);let a=R(2,60);if(a%p===0)a+=1;const k=R(1,40),r=R(0,p-2);const n=k*(p-1)+r;let rem=1;for(let i=0;i<r;i++)rem=(rem*a)%p;
+  return{q:`${a}^${n} を ${p} で割った余りを求めなさい。`,ans:rem,unit:"",ex:`${p} は素数で ${a} は ${p} の倍数ではないので、フェルマーの小定理から ${a}^${p-1} ≡ 1 (mod ${p}) です。\n指数は ${n} ＝ ${k} × ${p-1} ＋ ${r} なので、余りは ${a}^${r} を ${p} で割った余りと等しく、${rem} です。`};}
+ if(m===1){const pair=pick([[5,7],[7,9],[8,11],[9,10],[11,13],[12,17],[13,16],[15,16],[17,19],[19,23]]);const m1=pair[0],m2=pair[1];const s=R(1,m1*m2-1);const r1=s%m1,r2=s%m2;
+  return{q:`x ≡ ${r1} (mod ${m1})、x ≡ ${r2} (mod ${m2}) を満たす最小の正の整数 x を求めなさい。`,ans:s,unit:"",ex:`${m1} と ${m2} は互いに素なので、中国剰余定理により解は ${m1*m2} を法として一意に決まります。\n条件を満たす最小の正の整数は ${s} です（${s} を ${m1} で割ると余り ${r1}、${m2} で割ると余り ${r2}）。`};}
+ const a=R(2,99),n=R(2,60);let rem=1;for(let i=0;i<n;i++)rem=(rem*a)%10;
+ return{q:`${a}^${n} の一の位の数字を求めなさい。`,ans:rem,unit:"",ex:`一の位は積の一の位だけで決まります。${a} の累乗の一の位を順に計算すると、${a}^${n} の一の位は ${rem} です。`};
+}},
+{topic:"複素数と三角関数",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const n=R(2,80);let re=1,im=0;for(let i=0;i<n;i++){const nr=re-im,ni=re+im;re=nr;im=ni;}const askRe=Math.random()<0.5;
+  return{q:`複素数 1＋i は √2 (cos 45° ＋ i sin 45°) と表せます。(1＋i)^${n} の${askRe?"実部":"虚部"}を求めなさい。`,ans:askRe?re:im,unit:"",ex:`ド・モアブルの定理から (1＋i)^${n} ＝ (√2)^${n} (cos ${45*n}° ＋ i sin ${45*n}°) です。\n直接計算しても (1＋i)^${n} ＝ ${re} ${im>=0?"＋":"－"} ${Math.abs(im)}i となるので、${askRe?"実部":"虚部"}は ${askRe?re:im} です。`};}
+ if(m===1){const t=pick([[0,"arcsin 0",0],[1,"arcsin (1/2)",30],[2,"arccos (1/2)",60],[3,"arctan 1",45],[4,"arccos 0",90],[5,"arctan √3",60],[6,"arcsin (√3/2)",60],[7,"arccos (√3/2)",30],[8,"arctan (√3/3)",30],[9,"arcsin 1",90]]);const k=R(1,12);
+  return{q:`${t[1]} の値を度で表すと ${k}θ° となります。θ の値を求めなさい。ただし、逆三角関数の値は主値とします。`,ans:fracStr(t[2],k),unit:"",ex:`${t[1]} ＝ ${t[2]}° です。\n${t[2]}° ＝ ${k}θ° なので θ ＝ ${fracStr(t[2],k)} です。`};}
+ if(m===2){const k=R(2,60);const mode=R(0,2);
+  if(mode===0)return{q:`t ＝ log ${k} のとき、cosh t の値を求めなさい。ただし log は自然対数とします。`,ans:fracStr(k*k+1,2*k),unit:"",ex:`cosh t ＝ (exp t ＋ exp(－t))/2 です。exp t ＝ ${k}、exp(－t) ＝ ${fracStr(1,k)} なので、cosh t ＝ ${fracStr(k*k+1,2*k)} です。`};
+  if(mode===1)return{q:`t ＝ log ${k} のとき、sinh t の値を求めなさい。ただし log は自然対数とします。`,ans:fracStr(k*k-1,2*k),unit:"",ex:`sinh t ＝ (exp t － exp(－t))/2 です。exp t ＝ ${k}、exp(－t) ＝ ${fracStr(1,k)} なので、sinh t ＝ ${fracStr(k*k-1,2*k)} です。`};
+  return{q:`t ＝ log ${k} のとき、tanh t の値を求めなさい。ただし log は自然対数とします。`,ans:fracStr(k*k-1,k*k+1),unit:"",ex:`tanh t は sinh t を cosh t で割った値です。sinh t ＝ ${fracStr(k*k-1,2*k)}、cosh t ＝ ${fracStr(k*k+1,2*k)} なので、tanh t ＝ ${fracStr(k*k-1,k*k+1)} です。`};}
+ const r=R(2,20),deg=pick([30,45,60,90,120,150,180,210,270,330]);const n=R(2,9);const total=((deg*n)%360+360)%360;
+ const cosv={0:1,90:0,180:-1,270:0}[total];
+ if(cosv===undefined)return GEN["1"].find(t=>t.topic==="複素数と三角関数").gen();
+ const val=Math.pow(r,n)*cosv;
+ return{q:`複素数 z ＝ ${r} (cos ${deg}° ＋ i sin ${deg}°) について、z^${n} の実部を求めなさい。`,ans:val,unit:"",ex:`ド・モアブルの定理から z^${n} ＝ ${r}^${n} (cos ${deg*n}° ＋ i sin ${deg*n}°) です。\ncos ${deg*n}° ＝ ${cosv} なので、実部は ${r}^${n} × ${cosv} ＝ ${val} です。`};
+}},
+{topic:"空間図形",kind:"calc",gen(){
+ const m=R(0,2);
+ if(m===0){const a=R(-6,9),b=R(-6,9),c=R(-6,9);if(a===0&&b===0&&c===0)return GEN["1"].find(t=>t.topic==="空間図形").gen();const x=R(-5,8),y=R(-5,8),z=R(-5,8);const d=a*x+b*y+c*z;const ask=R(0,3);const names=["x の係数","y の係数","z の係数","右辺の定数"];const vals=[a,b,c,d];
+  return{q:`点 (${x}, ${y}, ${z}) を通り、法線ベクトルが (${a}, ${b}, ${c}) である平面の方程式を Ax ＋ By ＋ Cz ＝ D の形で書いたとき、${names[ask]}を求めなさい。`,ans:vals[ask],unit:"",ex:`平面の方程式は ${a}(x－${x}) ＋ ${b}(y－${y}) ＋ ${c}(z－${z}) ＝ 0、すなわち ${a}x ＋ ${b}y ＋ ${c}z ＝ ${d} です。\nよって${names[ask]}は ${vals[ask]} です。`};}
+ if(m===1){const a=R(-5,8),b=R(-5,8),c=R(-5,8);if(a===0&&b===0&&c===0)return GEN["1"].find(t=>t.topic==="空間図形").gen();const d=R(-20,30);const x=R(-6,9),y=R(-6,9),z=R(-6,9);const num=a*x+b*y+c*z-d;const den=a*a+b*b+c*c;
+  return{q:`平面 ${a}x ＋ ${b}y ＋ ${c}z ＝ ${d} と点 (${x}, ${y}, ${z}) との距離の2乗を求めなさい。`,ans:fracStr(num*num,den),unit:"",ex:`点と平面の距離は、分子が |${a} × ${x} ＋ ${b} × ${y} ＋ ${c} × ${z} － ${d}| ＝ ${Math.abs(num)}、分母が √(${a}²＋${b}²＋${c}²) ＝ √${den} の分数です。\n2乗すると ${num*num}/${den} ＝ ${fracStr(num*num,den)} です。`};}
+ const a1=R(-7,9),a2=R(-7,9),a3=R(-7,9),b1=R(-7,9),b2=R(-7,9),b3=R(-7,9);const cx=a2*b3-a3*b2,cy=a3*b1-a1*b3,cz=a1*b2-a2*b1;const ask=R(0,2);const vals=[cx,cy,cz];const names=["第1成分","第2成分","第3成分"];
+ return{q:`ベクトル a ＝ (${a1}, ${a2}, ${a3})、b ＝ (${b1}, ${b2}, ${b3}) の外積 a × b の${names[ask]}を求めなさい。`,ans:vals[ask],unit:"",ex:`外積は (${a2} × ${b3} － ${a3} × ${b2}, ${a3} × ${b1} － ${a1} × ${b3}, ${a1} × ${b2} － ${a2} × ${b1}) ＝ (${cx}, ${cy}, ${cz}) です。\nよって${names[ask]}は ${vals[ask]} です。`};
+}},
+{topic:"行列式・固有値",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){if(Math.random()<0.5){const a=R(-9,12),b=R(-9,12),c=R(-9,12),d=R(-9,12);
+   return{q:`2行2列の行列 A の第1行が (${a}, ${b})、第2行が (${c}, ${d}) であるとき、行列式 det A の値を求めなさい。`,ans:a*d-b*c,unit:"",ex:`2行2列の行列式は ${a} × ${d} － ${b} × ${c} ＝ ${a*d-b*c} です。`};}
+  const v=[];for(let i=0;i<9;i++)v.push(R(-5,7));const det=v[0]*(v[4]*v[8]-v[5]*v[7])-v[1]*(v[3]*v[8]-v[5]*v[6])+v[2]*(v[3]*v[7]-v[4]*v[6]);
+  return{q:`3行3列の行列 A の第1行が (${v[0]}, ${v[1]}, ${v[2]})、第2行が (${v[3]}, ${v[4]}, ${v[5]})、第3行が (${v[6]}, ${v[7]}, ${v[8]}) であるとき、行列式 det A の値を求めなさい。`,ans:det,unit:"",ex:`第1行で余因子展開すると、det A ＝ ${v[0]} × (${v[4]*v[8]-v[5]*v[7]}) － ${v[1]} × (${v[3]*v[8]-v[5]*v[6]}) ＋ ${v[2]} × (${v[3]*v[7]-v[4]*v[6]}) ＝ ${det} です。`};}
+ if(m===1){if(Math.random()<0.5){const a=R(-8,12),b=R(-9,9),d=R(-8,12);if(a===d)return GEN["1"].find(t=>t.topic==="行列式・固有値").gen();const big=Math.max(a,d),small=Math.min(a,d);const askBig=Math.random()<0.5;
+   return{q:`2行2列の行列 A の第1行が (${a}, ${b})、第2行が (0, ${d}) であるとき、A の固有値のうち${askBig?"大きい":"小さい"}方を求めなさい。`,ans:askBig?big:small,unit:"",ex:`上三角行列の固有値は対角成分 ${a} と ${d} です。\n${askBig?"大きい":"小さい"}方は ${askBig?big:small} です。`};}
+  const a=R(-6,12),b=R(1,10);const askBig=Math.random()<0.5;
+  return{q:`2行2列の行列 A の第1行が (${a}, ${b})、第2行が (${b}, ${a}) であるとき、A の固有値のうち${askBig?"大きい":"小さい"}方を求めなさい。`,ans:askBig?a+b:a-b,unit:"",ex:`固有方程式は (${a}－λ)² － ${b}² ＝ 0 となり、固有値は ${a+b} と ${a-b} です。\n${askBig?"大きい":"小さい"}方は ${askBig?a+b:a-b} です。`};}
+ if(m===2){const a=R(-8,12),b=R(-8,12),c=R(-8,12),d=R(-8,12);const det=a*d-b*c;if(det===0)return GEN["1"].find(t=>t.topic==="行列式・固有値").gen();const ask=R(0,3);const inv=[d,-b,-c,a];const names=["(1,1) 成分","(1,2) 成分","(2,1) 成分","(2,2) 成分"];
+  return{q:`2行2列の行列 A の第1行が (${a}, ${b})、第2行が (${c}, ${d}) であるとき、逆行列 A⁻¹ の${names[ask]}を求めなさい。`,ans:fracStr(inv[ask],det),unit:"",ex:`det A ＝ ${a} × ${d} － ${b} × ${c} ＝ ${det} です。\n逆行列は行列式の逆数を、成分を入れ替えて符号を付けた行列に掛けたものなので、${names[ask]}は ${fracStr(inv[ask],det)} です。`};}
+ const a=R(-6,9),b=R(-6,9),k=R(-3,4);if((a===0&&b===0)||k===0)return GEN["1"].find(t=>t.topic==="行列式・固有値").gen();const mode=R(0,1);
+ if(mode===0)return{q:`2行2列の行列 A の第1行が (${a}, ${b})、第2行が (${k*a}, ${k*b}) であるとき、A の階数（ランク）を求めなさい。`,ans:1,unit:"",ex:`第2行は第1行の ${k} 倍であり、第1行は零ベクトルではありません。\n独立な行は1つだけなので、階数は 1 です。`};
+ const c=R(-6,9),d=R(-6,9),e=R(-6,9),f=R(-6,9);const minors=[a*d-b*c,a*f-b*e,c*f-d*e];const rank2=minors.some(v=>v!==0);
+ return{q:`3行2列の行列 A の第1行が (${a}, ${b})、第2行が (${c}, ${d})、第3行が (${e}, ${f}) であるとき、A の階数（ランク）が2であるかどうかを、2であれば 1、そうでなければ 0 と答えなさい。`,ans:rank2?1:0,unit:"",ex:rank2?`2行2列の小行列式のうち少なくとも1つが0ではありません（値は ${minors.join("、")}）。独立な行が2つあり、列は2つしかないので階数は 2、答えは 1 です。`:`すべての2行2列の小行列式が0であり、独立な行は最大で1つしかありません。階数は2ではないので、答えは 0 です。`};
+}},
+{topic:"線形方程式",kind:"calc",gen(){
+ const m=R(0,2);
+ if(m===0){const x=R(-9,12),y=R(-9,12);let a=R(-6,9),b=R(-6,9),c=R(-6,9),d=R(-6,9);if(a*d-b*c===0)return GEN["1"].find(t=>t.topic==="線形方程式").gen();const e=a*x+b*y,f=c*x+d*y;const askX=Math.random()<0.5;
+  return{q:`連立1次方程式 ${a}x ＋ ${b}y ＝ ${e}、${c}x ＋ ${d}y ＝ ${f} の解のうち、${askX?"x":"y"} の値を求めなさい。`,ans:askX?x:y,unit:"",ex:`係数行列の行列式は ${a} × ${d} － ${b} × ${c} ＝ ${a*d-b*c} で0ではないので解は一意です。\n解は x ＝ ${x}、y ＝ ${y} なので、${askX?"x":"y"} の値は ${askX?x:y} です。`};}
+ if(m===1){const x=R(-6,9),y=R(-6,9),z=R(-6,9);const rows=[];for(let i=0;i<3;i++){const r=[R(-4,6),R(-4,6),R(-4,6)];rows.push(r);}const det=rows[0][0]*(rows[1][1]*rows[2][2]-rows[1][2]*rows[2][1])-rows[0][1]*(rows[1][0]*rows[2][2]-rows[1][2]*rows[2][0])+rows[0][2]*(rows[1][0]*rows[2][1]-rows[1][1]*rows[2][0]);if(det===0)return GEN["1"].find(t=>t.topic==="線形方程式").gen();const rhs=rows.map(r=>r[0]*x+r[1]*y+r[2]*z);const ask=R(0,2);const names=["x","y","z"];const vals=[x,y,z];
+  const eqs=rows.map((r,i)=>`${r[0]}x ＋ ${r[1]}y ＋ ${r[2]}z ＝ ${rhs[i]}`).join("、");
+  return{q:`連立1次方程式 ${eqs} の解のうち、${names[ask]} の値を求めなさい。`,ans:vals[ask],unit:"",ex:`係数行列の行列式は ${det} で0ではないので解は一意です。掃き出し法で解くと x ＝ ${x}、y ＝ ${y}、z ＝ ${z} となります。\nよって ${names[ask]} の値は ${vals[ask]} です。`};}
+ const mode=R(0,1);
+ if(mode===0){const a=R(-9,12),b=R(-9,12),c=R(-9,12);const k=R(-5,8);if(k===0)return GEN["1"].find(t=>t.topic==="線形方程式").gen();const s=a+b+c;
+  return{q:`連立1次方程式 x ＋ y ＋ z ＝ ${s}、${k}x ＋ ${k}y ＋ ${k}z ＝ t が解をもつような定数 t の値を求めなさい。`,ans:k*s,unit:"",ex:`第2式の左辺は第1式の左辺の ${k} 倍です。解をもつためには右辺も ${k} 倍でなければなりません。\nよって t ＝ ${k} × ${s} ＝ ${k*s} です。`};}
+ const b=R(2,12),c=R(2,12),d=pick([2,3,4,6]);if((b*c)%d!==0)return GEN["1"].find(t=>t.topic==="線形方程式").gen();const a=b*c/d;
+ return{q:`同次連立1次方程式 ax ＋ ${b}y ＝ 0、${c}x ＋ ${d}y ＝ 0 が自明でない解（x ＝ y ＝ 0 以外の解）をもつような定数 a の値を求めなさい。`,ans:a,unit:"",ex:`自明でない解をもつ条件は係数行列の行列式が0であることです。\na × ${d} － ${b} × ${c} ＝ 0 より a ＝ ${b*c}/${d} ＝ ${a} です。`};
+}},
+{topic:"極限・級数",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const a=R(1,30);const mode=R(0,2);
+  if(mode===0)return{q:`x → 0 のとき、分子が exp(${a}x) － 1 － ${a}x、分母が x² である分数の極限値を求めなさい。`,ans:fracStr(a*a,2),unit:"",ex:`ロピタルの定理を2回使うか、exp(${a}x) の展開 exp(${a}x) ＝ 1 ＋ ${a}x ＋ (${a*a}x²)/2 ＋ … を使うと、極限値は ${a*a}/2 ＝ ${fracStr(a*a,2)} です。`};
+  if(mode===1)return{q:`x → 0 のとき、分子が sin ${a}x、分母が x である分数の極限値を求めなさい。`,ans:a,unit:"",ex:`sin ${a}x の展開は ${a}x － (${a*a*a}x³)/6 ＋ … です。x で割って x → 0 とすると極限値は ${a} です。`};
+  return{q:`x → 0 のとき、分子が 1 － cos ${a}x、分母が x² である分数の極限値を求めなさい。`,ans:fracStr(a*a,2),unit:"",ex:`cos ${a}x の展開は 1 － (${a*a}x²)/2 ＋ … です。分子は (${a*a}x²)/2 ＋ … となるので、極限値は ${a*a}/2 ＝ ${fracStr(a*a,2)} です。`};}
+ if(m===1){const c=R(2,40),k=R(0,5);const mode=R(0,1);
+  if(mode===0)return{q:`べき級数 Σ cₙxⁿ（n ＝ 1 から ∞ まで）で、係数 cₙ が ${c}ⁿ を n^${k} で割った値であるとき、このべき級数の収束半径を求めなさい。`,ans:fracStr(1,c),unit:"",ex:`比判定法により、隣り合う項の比の絶対値の極限は ${c}|x| です。収束するのは ${c}|x| ＜ 1 のときなので、収束半径は ${fracStr(1,c)} です。`};
+  return{q:`べき級数 Σ cₙxⁿ（n ＝ 0 から ∞ まで）で、係数 cₙ が n! を ${c}ⁿ で割った値であるとき、このべき級数の収束半径を求めなさい。`,ans:0,unit:"",ex:`隣り合う係数の比の絶対値は (n＋1)/${c} で、n → ∞ で ∞ に発散します。\nx ＝ 0 以外では収束しないので、収束半径は 0 です。`};}
+ if(m===2){const k=R(1,12);let num=0,den=1;for(let i=1;i<=k;i++){num=num*i+den;den=den*i;const g=gcd(num,den);num/=g;den/=g;}const sn=num,snDen=den*k;const g2=gcd(sn,snDen);
+  return{q:`無限級数 Σ aₙ（n ＝ 1 から ∞ まで）で、一般項 aₙ が n(n＋${k}) の逆数であるとき、この級数の和を求めなさい。`,ans:fracStr(sn/g2,snDen/g2),unit:"",ex:`部分分数分解により、一般項は ${fracStr(1,k)} × (n の逆数 － (n＋${k}) の逆数) と書けます。\n和を取ると途中の項が消えて、和は ${fracStr(1,k)} × (1 ＋ 1/2 ＋ … ＋ 1/${k}) ＝ ${fracStr(sn/g2,snDen/g2)} です。`};}
+ const a=R(1,60),num=R(1,9),den=pick([2,3,4,5,6,8,10]);if(num>=den)return GEN["1"].find(t=>t.topic==="極限・級数").gen();
+ return{q:`初項が ${a}、公比が ${num}/${den} である無限等比級数の和を求めなさい。`,ans:fracStr(a*den,den-num),unit:"",ex:`公比の絶対値が1より小さいので和は存在し、初項を (1 － 公比) で割った値になります。\n${a} を (1 － ${num}/${den}) で割ると ${fracStr(a*den,den-num)} です。`};
+}},
+{topic:"微分法（応用）",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const a=R(2,9),n=R(2,7);const mode=R(0,1);
+  if(mode===0)return{q:`f(x) ＝ exp(${a}x) の ${n} 階導関数について、x ＝ 0 における値を求めなさい。`,ans:Math.pow(a,n),unit:"",ex:`f(x) を ${n} 回微分すると ${a}^${n} exp(${a}x) となります。\nx ＝ 0 では exp 0 ＝ 1 なので、値は ${a}^${n} ＝ ${Math.pow(a,n)} です。`};
+  return{q:`f(x) ＝ sin ${a}x の ${n} 階導関数について、x ＝ 0 における値の絶対値を求めなさい。`,ans:n%2===0?0:Math.pow(a,n),unit:"",ex:`sin ${a}x を微分するごとに係数 ${a} が掛かり、sin と cos が入れ替わります。\n${n} 回微分した関数は ${n%2===0?"sin":"cos"} の定数倍となり、x ＝ 0 における値の絶対値は ${n%2===0?0:Math.pow(a,n)} です。`};}
+ if(m===1){const a=R(1,9),n=R(1,7);const mode=R(0,2);let fact=1;for(let i=2;i<=n;i++)fact*=i;
+  if(mode===0)return{q:`exp(${a}x) のマクローリン展開における x^${n} の係数を求めなさい。`,ans:fracStr(Math.pow(a,n),fact),unit:"",ex:`exp(${a}x) ＝ Σ (${a}x)ⁿ を n! で割った項の和です。\nx^${n} の係数は ${a}^${n} を ${n}! ＝ ${fact} で割った値、すなわち ${fracStr(Math.pow(a,n),fact)} です。`};
+  if(mode===1)return{q:`(1 － ${a}x) の逆数をマクローリン展開したときの x^${n} の係数を求めなさい。`,ans:Math.pow(a,n),unit:"",ex:`(1 － ${a}x) の逆数は 1 ＋ ${a}x ＋ ${a*a}x² ＋ … と展開できます。\nx^${n} の係数は ${a}^${n} ＝ ${Math.pow(a,n)} です。`};
+  return{q:`cos ${a}x のマクローリン展開における x^${2*n} の係数の絶対値を求めなさい。`,ans:fracStr(Math.pow(a,2*n),fact*0+(()=>{let f=1;for(let i=2;i<=2*n;i++)f*=i;return f;})()),unit:"",ex:`cos ${a}x の展開で x^${2*n} の項は符号を除いて (${a}x)^${2*n} を (${2*n})! で割ったものです。\n係数の絶対値は ${fracStr(Math.pow(a,2*n),(()=>{let f=1;for(let i=2;i<=2*n;i++)f*=i;return f;})())} です。`};}
+ if(m===2){const p=R(1,6),q=R(1,6),a=R(1,9),x=R(1,6),y=R(1,6);const askX=Math.random()<0.5;
+  const fx=p*Math.pow(x,p-1)*Math.pow(y,q)+a*y;
+  const fy=q*Math.pow(x,p)*Math.pow(y,q-1)+a*x;
+  return{q:`2変数関数 f(x, y) ＝ x^${p}y^${q} ＋ ${a}xy を ${askX?"x":"y"} で偏微分した関数の、点 (${x}, ${y}) における値を求めなさい。`,ans:askX?fx:fy,unit:"",ex:askX?`y を定数とみて x で微分すると ${p}x^${p-1}y^${q} ＋ ${a}y となります。\nx ＝ ${x}、y ＝ ${y} を代入すると ${fx} です。`:`x を定数とみて y で微分すると ${q}x^${p}y^${q-1} ＋ ${a}x となります。\nx ＝ ${x}、y ＝ ${y} を代入すると ${fy} です。`};}
+ const a=R(1,9),n=R(1,8);const mode=R(0,1);
+ if(mode===0)return{q:`f(x) ＝ log(1 ＋ ${a}x) のマクローリン展開における x^${n} の係数の絶対値を求めなさい。`,ans:fracStr(Math.pow(a,n),n),unit:"",ex:`log(1 ＋ ${a}x) の展開では x^${n} の項は符号を除いて (${a}x)^${n} を ${n} で割ったものです。\n係数の絶対値は ${fracStr(Math.pow(a,n),n)} です。`};
+ return{q:`f(x) ＝ x^${n} exp(${a}x) の ${n} 階導関数について、x ＝ 0 における値を求めなさい。`,ans:(()=>{let f=1;for(let i=2;i<=n;i++)f*=i;return f;})(),unit:"",ex:`ライプニッツの公式で ${n} 回微分すると、x ＝ 0 で残るのは x^${n} を ${n} 回微分した項だけです。\nその値は ${n}! ＝ ${(()=>{let f=1;for(let i=2;i<=n;i++)f*=i;return f;})()} です。`};
+}},
+{topic:"積分法（応用）",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const c=R(1,40);const mode=R(0,1);
+  if(mode===0)return{q:`被積分関数が (x² ＋ ${c*c}) の逆数である定積分を x ＝ 0 から x ＝ ${c} まで計算した値を kπ と書くとき、k の値を求めなさい。`,ans:fracStr(1,4*c),unit:"",ex:`原始関数は (${fracStr(1,c)}) arctan(x を ${c} で割った値) です。x ＝ ${c} では arctan 1 ＝ (1/4)π となります。\nよって積分値は π を ${4*c} で割った値となり、k ＝ ${fracStr(1,4*c)} です。`};
+  return{q:`被積分関数が (x² ＋ ${c*c}) の逆数である定積分を x ＝ 0 から x ＝ ∞ まで計算した値を kπ と書くとき、k の値を求めなさい。`,ans:fracStr(1,2*c),unit:"",ex:`原始関数は (${fracStr(1,c)}) arctan(x を ${c} で割った値) です。x → ∞ で arctan は (1/2)π に近づきます。\nよって積分値は π を ${2*c} で割った値となり、k ＝ ${fracStr(1,2*c)} です。`};}
+ if(m===1){const n=R(0,15);let fact=1;for(let i=2;i<=n;i++)fact*=i;const a=R(1,9);
+  if(Math.random()<0.5)return{q:`定積分 ∫ x^${n} exp(－x) dx（x ＝ 0 から ∞ まで）の値を求めなさい。`,ans:fact,unit:"",ex:`この積分はガンマ関数 Γ(${n+1}) であり、Γ(${n+1}) ＝ ${n}! です。\nよって値は ${fact} です。`};
+  return{q:`定積分 ∫ x^${n} exp(－${a}x) dx（x ＝ 0 から ∞ まで）の値を求めなさい。`,ans:fracStr(fact,Math.pow(a,n+1)),unit:"",ex:`置換 t ＝ ${a}x により、積分は ${n}! を ${a}^${n+1} で割った値になります。\nよって値は ${fact}/${Math.pow(a,n+1)} ＝ ${fracStr(fact,Math.pow(a,n+1))} です。`};}
+ if(m===2){const p=R(1,8),q=R(1,8);const fact=n=>{let f=1;for(let i=2;i<=n;i++)f*=i;return f;};
+  return{q:`定積分 ∫ x^${p-1}(1－x)^${q-1} dx（x ＝ 0 から 1 まで）の値を求めなさい。`,ans:fracStr(fact(p-1)*fact(q-1),fact(p+q-1)),unit:"",ex:`この積分はベータ関数 B(${p}, ${q}) であり、ガンマ関数を用いて (${p-1}! × ${q-1}!) を (${p+q-1}!) で割った値に等しくなります。\nよって値は ${fracStr(fact(p-1)*fact(q-1),fact(p+q-1))} です。`};}
+ const n=R(1,7);const fact=v=>{let f=1;for(let i=2;i<=v;i++)f*=i;return f;};
+ if(Math.random()<0.5){const num=fact(2*n),den=Math.pow(4,n)*fact(n)*fact(n)*2;
+  return{q:`定積分 ∫ (sin x)^${2*n} dx（x ＝ 0 から (1/2)π まで）の値を kπ と書くとき、k の値を求めなさい。`,ans:fracStr(num,den),unit:"",ex:`ウォリスの公式により、この積分は π に (${2*n})! を (2^${2*n} × (${n}!)² × 2) で割った値を掛けたものになります。\nよって k ＝ ${fracStr(num,den)} です。`}; }
+ const num=Math.pow(4,n)*fact(n)*fact(n),den=fact(2*n+1);
+ return{q:`定積分 ∫ (sin x)^${2*n+1} dx（x ＝ 0 から (1/2)π まで）の値を求めなさい。`,ans:fracStr(num,den),unit:"",ex:`ウォリスの公式により、この積分は (2^${2*n} × (${n}!)²) を (${2*n+1})! で割った値に等しくなります。\n計算すると ${fracStr(num,den)} です。`};
+}},
+{topic:"重積分",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const a=R(1,9),b=R(1,9),w=R(1,8),h=R(1,8);
+  return{q:`長方形領域 0 ≦ x ≦ ${w}、0 ≦ y ≦ ${h} の上で、関数 ${a}x ＋ ${b}y を重積分した値を求めなさい。`,ans:fracStr(a*w*w*h+b*w*h*h,2),unit:"",ex:`x について積分すると ${a} × ${w*w}/2 × ${h}、y について積分すると ${b} × ${w} × ${h*h}/2 が得られます。\n合計は ${fracStr(a*w*w*h+b*w*h*h,2)} です。`};}
+ if(m===1){const a=R(2,15);const mode=R(0,2);
+  if(mode===0)return{q:`三角形領域 x ≧ 0、y ≧ 0、x ＋ y ≦ ${a} の面積を、定数関数 1 の重積分として求めなさい。`,ans:fracStr(a*a,2),unit:"",ex:`この三角形は直角をはさむ2辺がともに ${a} の直角三角形です。\n面積は ${a} × ${a} を 2 で割った値、すなわち ${fracStr(a*a,2)} です。`};
+  if(mode===1)return{q:`三角形領域 x ≧ 0、y ≧ 0、x ＋ y ≦ ${a} の上で、関数 x を重積分した値を求めなさい。`,ans:fracStr(a*a*a,6),unit:"",ex:`積分順序を x を外側にすると、内側の y の積分で (${a} － x) が得られます。\n∫ x(${a} － x) dx（x ＝ 0 から ${a} まで）を計算すると ${fracStr(a*a*a,6)} です。`};
+  return{q:`三角形領域 x ≧ 0、y ≧ 0、x ＋ y ≦ ${a} の上で、関数 xy を重積分した値を求めなさい。`,ans:fracStr(Math.pow(a,4),24),unit:"",ex:`y について先に積分すると、x × (${a} － x)² を 2 で割った関数の積分になります。\nx ＝ 0 から ${a} まで積分すると ${fracStr(Math.pow(a,4),24)} です。`};}
+ if(m===2){const r=R(1,12);const mode=R(0,2);
+  if(mode===0)return{q:`円板 x² ＋ y² ≦ ${r*r} の上で、関数 x² ＋ y² を重積分した値を kπ と書くとき、k の値を求めなさい。`,ans:fracStr(Math.pow(r,4),2),unit:"",ex:`極座標変換すると被積分関数は ρ²、ヤコビアンは ρ となり、積分は ∫ ρ³ dρ（ρ ＝ 0 から ${r} まで）に角度の積分 2π を掛けたものになります。\nよって値は (${fracStr(Math.pow(r,4),2)})π となり、k ＝ ${fracStr(Math.pow(r,4),2)} です。`};
+  if(mode===1)return{q:`円板 x² ＋ y² ≦ ${r*r} の面積を kπ と書くとき、k の値を求めなさい。`,ans:r*r,unit:"",ex:`半径 ${r} の円の面積は π × ${r}² ＝ ${r*r}π です。\nよって k ＝ ${r*r} です。`};
+  return{q:`円板 x² ＋ y² ≦ ${r*r} の上で、関数 1 を重積分した値と、関数 x を重積分した値の和を kπ と書くとき、k の値を求めなさい。`,ans:r*r,unit:"",ex:`関数 1 の重積分は円板の面積 ${r*r}π です。関数 x は y 軸について奇関数であり、領域は対称なので重積分は 0 です。\nよって和は ${r*r}π となり、k ＝ ${r*r} です。`};}
+ const a=R(1,8);
+ return{q:`領域 0 ≦ x ≦ ${a}、0 ≦ y ≦ x² の上で、定数関数 1 を重積分した値を求めなさい。`,ans:fracStr(a*a*a,3),unit:"",ex:`積分順序を x を外側にすると、内側の積分で x² が得られます。\n∫ x² dx（x ＝ 0 から ${a} まで）＝ ${fracStr(a*a*a,3)} です。`};
+}},
+{topic:"確率分布（応用）",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const k=R(0,9);const mode=R(0,2);
+  if(mode===0)return{q:`確率変数 X の確率密度関数が、0 ≦ x ≦ 1 で f(x) ＝ ${k+1}x^${k}、それ以外で 0 であるとき、期待値 E[X] を求めなさい。`,ans:fracStr(k+1,k+2),unit:"",ex:`E[X] ＝ ∫ x × ${k+1}x^${k} dx（x ＝ 0 から 1 まで）＝ ${k+1} を ${k+2} で割った値です。\nよって E[X] ＝ ${fracStr(k+1,k+2)} です。`};
+  if(mode===1)return{q:`確率変数 X の確率密度関数が、0 ≦ x ≦ 1 で f(x) ＝ ${k+1}x^${k}、それ以外で 0 であるとき、E[X²] を求めなさい。`,ans:fracStr(k+1,k+3),unit:"",ex:`E[X²] ＝ ∫ x² × ${k+1}x^${k} dx（x ＝ 0 から 1 まで）＝ ${k+1} を ${k+3} で割った値です。\nよって E[X²] ＝ ${fracStr(k+1,k+3)} です。`};
+  const num=(k+1),den=(k+3);const e1n=k+1,e1d=k+2;const varNum=num*e1d*e1d-e1n*e1n*den;const varDen=den*e1d*e1d;
+  return{q:`確率変数 X の確率密度関数が、0 ≦ x ≦ 1 で f(x) ＝ ${k+1}x^${k}、それ以外で 0 であるとき、分散 V[X] を求めなさい。`,ans:fracStr(varNum,varDen),unit:"",ex:`E[X] ＝ ${fracStr(k+1,k+2)}、E[X²] ＝ ${fracStr(k+1,k+3)} です。\nV[X] ＝ E[X²] － (E[X])² ＝ ${fracStr(varNum,varDen)} です。`};}
+ if(m===1){const n=R(2,60),num=R(1,9),den=pick([2,3,4,5,6,8,10]);if(num>=den)return GEN["1"].find(t=>t.topic==="確率分布（応用）").gen();const mode=R(0,1);
+  if(mode===0)return{q:`確率変数 X が二項分布 B(${n}, ${num}/${den}) に従うとき、期待値 E[X] を求めなさい。`,ans:fracStr(n*num,den),unit:"",ex:`二項分布 B(n, p) の期待値は np です。\n${n} × ${num}/${den} ＝ ${fracStr(n*num,den)} です。`};
+  return{q:`確率変数 X が二項分布 B(${n}, ${num}/${den}) に従うとき、分散 V[X] を求めなさい。`,ans:fracStr(n*num*(den-num),den*den),unit:"",ex:`二項分布 B(n, p) の分散は np(1－p) です。\n${n} × ${num}/${den} × ${den-num}/${den} ＝ ${fracStr(n*num*(den-num),den*den)} です。`};}
+ if(m===2){const lam=R(1,40);const mode=R(0,2);
+  if(mode===0)return{q:`確率変数 X が平均 ${lam} のポアソン分布に従うとき、分散 V[X] を求めなさい。`,ans:lam,unit:"",ex:`ポアソン分布では期待値と分散が等しくなります。\n平均が ${lam} なので、分散も ${lam} です。`};
+  if(mode===1)return{q:`確率変数 X が平均 ${lam} のポアソン分布に従うとき、E[X²] を求めなさい。`,ans:lam+lam*lam,unit:"",ex:`E[X] ＝ ${lam}、V[X] ＝ ${lam} です。\nE[X²] ＝ V[X] ＋ (E[X])² ＝ ${lam} ＋ ${lam*lam} ＝ ${lam+lam*lam} です。`};
+  const a=R(-20,30);
+  return{q:`確率変数 X が平均 ${lam} のポアソン分布に従うとき、期待値 E[${a}X ＋ ${lam}] を求めなさい。`,ans:a*lam+lam,unit:"",ex:`期待値の線形性から E[${a}X ＋ ${lam}] ＝ ${a}E[X] ＋ ${lam} ＝ ${a} × ${lam} ＋ ${lam} ＝ ${a*lam+lam} です。`};}
+ const a=R(-10,20),w=R(2,30);const b=a+w;const mode=R(0,1);
+ if(mode===0)return{q:`確率変数 X が区間 [${a}, ${b}] 上の一様分布に従うとき、期待値 E[X] を求めなさい。`,ans:fracStr(a+b,2),unit:"",ex:`一様分布の期待値は区間の中点です。\n(${a} ＋ ${b}) を 2 で割ると ${fracStr(a+b,2)} です。`};
+ return{q:`確率変数 X が区間 [${a}, ${b}] 上の一様分布に従うとき、分散 V[X] を求めなさい。`,ans:fracStr(w*w,12),unit:"",ex:`区間の長さが ${w} の一様分布の分散は、長さの2乗を 12 で割った値です。\n${w*w}/12 ＝ ${fracStr(w*w,12)} です。`};
+}},
+{topic:"微分方程式",kind:"calc",gen(){
+ const m=R(0,3);
+ if(m===0){const k=R(2,15),c=R(1,20),t=R(1,5);
+  return{q:`微分方程式 y' ＝ (log ${k})y、初期条件 y(0) ＝ ${c} を満たす解について、y(${t}) の値を求めなさい。ただし log は自然対数とします。`,ans:c*Math.pow(k,t),unit:"",ex:`解は y ＝ ${c} exp((log ${k})x) ＝ ${c} × ${k}^x です。\nx ＝ ${t} では y(${t}) ＝ ${c} × ${k}^${t} ＝ ${c*Math.pow(k,t)} です。`};}
+ if(m===1){const a=R(1,12),b=R(-30,40),c=R(-20,30);const mode=R(0,1);
+  if(mode===0)return{q:`微分方程式 y' ＋ ${a}y ＝ ${b}、初期条件 y(0) ＝ ${c} を満たす解について、x → ∞ のときの y の極限値を求めなさい。`,ans:fracStr(b,a),unit:"",ex:`解は y ＝ ${fracStr(b,a)} ＋ (${c} － ${fracStr(b,a)}) exp(－${a}x) です。\nx → ∞ で exp(－${a}x) → 0 となるので、極限値は ${fracStr(b,a)} です。`};
+  const aa=pick([1,2,3]);const lim=R(-15,20);const cc=R(-20,30);const val=lim+(cc-lim)/Math.pow(2,aa);
+  return{q:`微分方程式 y' ＝ (log 2)(${lim} － y)、初期条件 y(0) ＝ ${cc} を満たす解について、y(${aa}) の値を求めなさい。ただし log は自然対数とします。`,ans:fracStr(Math.round(val*8),8),unit:"",ex:`解は y ＝ ${lim} ＋ (${cc} － ${lim}) × 2^(－x) です。\nx ＝ ${aa} では 2^(－${aa}) ＝ ${fracStr(1,Math.pow(2,aa))} なので、y(${aa}) ＝ ${fracStr(Math.round(val*8),8)} です。`};}
+ if(m===2){let r1=R(-9,9),r2=R(-9,9);if(r1===r2)r2+=1;const p=-(r1+r2),q=r1*r2;const mode=R(0,2);
+  const eq=`y'' ${p>=0?"＋ "+p:"－ "+(-p)}y' ${q>=0?"＋ "+q:"－ "+(-q)}y ＝ 0`;
+  if(mode===0)return{q:`微分方程式 ${eq} の特性方程式の解のうち、大きい方を求めなさい。`,ans:Math.max(r1,r2),unit:"",ex:`特性方程式は λ² ${p>=0?"＋ "+p:"－ "+(-p)}λ ${q>=0?"＋ "+q:"－ "+(-q)} ＝ 0 で、解は λ ＝ ${r1} と λ ＝ ${r2} です。\n大きい方は ${Math.max(r1,r2)} です。`};
+  if(mode===1)return{q:`微分方程式 ${eq} の特性方程式の2つの解の和を求めなさい。`,ans:r1+r2,unit:"",ex:`特性方程式 λ² ${p>=0?"＋ "+p:"－ "+(-p)}λ ${q>=0?"＋ "+q:"－ "+(-q)} ＝ 0 の解は ${r1} と ${r2} です。\n和は ${r1+r2} です。`};
+  return{q:`微分方程式 ${eq} の一般解に現れる exp(λx) のうち、λ が大きい方の値を求めなさい。`,ans:Math.max(r1,r2),unit:"",ex:`特性方程式の解は λ ＝ ${r1} と λ ＝ ${r2} で、一般解はこの2つの指数関数の線形結合です。\n大きい方の λ は ${Math.max(r1,r2)} です。`};}
+ const a=R(1,12),c=R(1,15),t=R(1,6);
+ return{q:`微分方程式 y' ＝ ${a}x、初期条件 y(0) ＝ ${c} を満たす解について、y(${t}) の値を求めなさい。`,ans:fracStr(a*t*t+2*c,2),unit:"",ex:`両辺を積分すると y ＝ (${a}x²)/2 ＋ C です。初期条件から C ＝ ${c} です。\nx ＝ ${t} では y(${t}) ＝ ${fracStr(a*t*t+2*c,2)} です。`};
+}},
+{topic:"整数論（応用）",kind:"applied",gen(){
+ const p=pick([7,11,13,17,19,23,29]);let a=R(2,50);if(a%p===0)a+=1;const k=R(1,30),r=R(0,p-2);const n=k*(p-1)+r;let rem=1;for(let i=0;i<r;i++)rem=(rem*a)%p;
+ const pair=pick([[5,7],[7,9],[8,11],[9,10],[11,13],[12,17],[15,16],[17,19]]);const s=R(1,pair[0]*pair[1]-1);
+ const A=R(2,15),B=R(2,15),C=R(10,160);let cnt=0;for(let x=0;A*x<=C;x++){if((C-A*x)%B===0)cnt++;}
+ return{group:true,intro:"整数に関する次の問いに答えなさい。",skill:"整理技能",subs:[
+  {q:`${a}^${n} を ${p} で割った余りを求めなさい。`,ans:rem,unit:"",ex:`フェルマーの小定理から ${a}^${p-1} ≡ 1 (mod ${p}) です。指数 ${n} ＝ ${k} × ${p-1} ＋ ${r} なので、余りは ${rem} です。`},
+  {q:`x ≡ ${s%pair[0]} (mod ${pair[0]})、x ≡ ${s%pair[1]} (mod ${pair[1]}) を満たす最小の正の整数 x を求めなさい。`,ans:s,unit:"",ex:`中国剰余定理により解は ${pair[0]*pair[1]} を法として一意です。条件を満たす最小の正の整数は ${s} です。`},
+  {q:`不定方程式 ${A}x ＋ ${B}y ＝ ${C} を満たす非負整数の組 (x, y) の個数を求めなさい。`,ans:cnt,unit:"個",ex:`x の取り得る値を順に調べ、${C} － ${A}x が ${B} の倍数になる場合を数えます。\n条件を満たす組は ${cnt} 個です。`}
+ ]};
+}},
+{topic:"無限級数",kind:"applied",gen(){
+ const p=pick([1,2,3,4]);const conv=p>1?1:0;
+ const a=R(1,25),num=R(1,8),den=pick([2,3,4,5,6,8]);if(num>=den)return GEN["1"].find(t=>t.topic==="無限級数").gen();const kk=R(1,7);
+ let hn=0,hd=1;for(let i=1;i<=kk;i++){hn=hn*i+hd;hd=hd*i;const g=gcd(hn,hd);hn/=g;hd/=g;}
+ const tn=hn,td=hd*kk,g2=gcd(tn,td);
+ return{group:true,intro:"無限級数に関する次の問いに答えなさい。",skill:"整理技能",subs:[
+  {q:`無限級数 Σ n^(-${p})（n ＝ 1 から ∞ まで）が収束する場合は 1、発散する場合は 0 と答えなさい。`,ans:conv,unit:"",ex:`p 級数 Σ n^(-p) は p ＞ 1 のとき収束し、p ≦ 1 のとき発散します。ここでは p ＝ ${p} なので、${conv?"収束し、答えは 1":"発散し、答えは 0"} です。`},
+  {q:`初項が ${a}、公比が ${num}/${den} である無限等比級数の和を求めなさい。`,ans:fracStr(a*den,den-num),unit:"",ex:`公比の絶対値が1より小さいので、和は初項を (1 － 公比) で割った値 ${fracStr(a*den,den-num)} です。`},
+  {q:`無限級数 Σ aₙ（n ＝ 1 から ∞ まで）で、一般項 aₙ が n(n＋${kk}) の逆数であるとき、この級数の和を求めなさい。`,ans:fracStr(tn/g2,td/g2),unit:"",ex:`部分分数分解とテレスコーピングにより、和は ${fracStr(1,kk)} × (1 ＋ 1/2 ＋ … ＋ 1/${kk}) ＝ ${fracStr(tn/g2,td/g2)} です。`}
+ ]};
+}},
+{topic:"確率統計（応用）",kind:"applied",gen(){
+ const n=pick([16,25,36,49,64,100]);const root=Math.sqrt(n);const sigma=root*R(1,6);const mu0=R(40,90);const z=R(-4,4)||2;const mean=mu0+z*sigma/root;
+ const zc=pick([1,2,3]);const half=zc*sigma/root;const askUpper=Math.random()<0.5;
+ const sxx=R(10,200),slopeNum=R(-30,40);const sxy=slopeNum;const intercept=R(-20,40);
+ return{group:true,intro:`標本の大きさが ${n}、標本平均が ${fmt(mean)}、母標準偏差が ${sigma} であるデータについて、次の問いに答えなさい。`,skill:"統計技能",subs:[
+  {q:`母平均が ${mu0} であるという帰無仮説に対する検定統計量 z の値を求めなさい。ただし z は、標本平均から ${mu0} を引いた値を、母標準偏差を標本の大きさの平方根で割った値で割って定義します。`,ans:z,unit:"",ex:`標準誤差は ${sigma} を √${n} ＝ ${root} で割った値、すなわち ${sigma/root} です。\nz ＝ (${fmt(mean)} － ${mu0}) を ${sigma/root} で割った値 ＝ ${z} です。`},
+  {q:`信頼係数に対応する値が ${zc} であるとき、母平均の信頼区間の${askUpper?"上端":"下端"}を求めなさい。`,ans:dec(askUpper?mean+half:mean-half),unit:"",ex:`信頼区間は標本平均 ${fmt(mean)} の両側に ${zc} × ${sigma/root} ＝ ${fmt(half)} を取った区間です。\n${askUpper?"上端":"下端"}は ${fmt(dec(askUpper?mean+half:mean-half))} です。`},
+  {q:`別のデータで、x の偏差平方和が ${sxx}、x と y の偏差積和が ${sxy*sxx} であったとき、回帰直線の傾きを求めなさい。`,ans:slopeNum,unit:"",ex:`回帰直線の傾きは偏差積和を偏差平方和で割った値です。\n${sxy*sxx} を ${sxx} で割ると ${slopeNum} です。`}
+ ]};
+}},
+{topic:"幾何・不等式",kind:"applied",gen(){
+ const t=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,16,20]]);const area=t[0]*t[1]/2;const Rr=t[0]*t[1]*t[2]/(4*area);
+ const a=R(2,15),b=R(2,15),c=R(2,15);
+ const k=R(2,40);const mode=R(0,1);
+ return{group:true,intro:"図形と不等式に関する次の問いに答えなさい。",skill:"整理技能",subs:[
+  {q:`3辺の長さが ${t[0]}、${t[1]}、${t[2]} である三角形の外接円の半径を求めなさい。`,ans:fracStr(Math.round(Rr*2),2),unit:"",ex:`この三角形は直角三角形で、面積は ${area} です。外接円の半径は斜辺の半分なので、${t[2]} を 2 で割った値 ${fracStr(Math.round(Rr*2),2)} です。`},
+  {q:`1つの頂点から出る3辺が互いに垂直で、その長さが ${a}、${b}、${c} である四面体の体積を求めなさい。`,ans:fracStr(a*b*c,6),unit:"",ex:`底面を長さ ${a} と ${b} の辺で作る直角三角形（面積は ${a*b} を 2 で割った値）、高さを ${c} とすると、体積は底面積 × 高さ を 3 で割った値です。\nよって体積は ${fracStr(a*b*c,6)} です。`},
+  mode===0?
+  {q:`正の数 x に対して、x ＋ ${k*k}x⁻¹ の最小値を求めなさい。`,ans:2*k,unit:"",ex:`相加平均と相乗平均の関係から x ＋ ${k*k}x⁻¹ ≧ 2√${k*k} ＝ ${2*k} です。等号は x ＝ ${k} のとき成立します。\nよって最小値は ${2*k} です。`}:
+  {q:`正の数 x に対して x ＋ ${k*k}x⁻¹ が最小値をとる x の値を求めなさい。`,ans:k,unit:"",ex:`相加平均と相乗平均の関係で等号が成立するのは x ＝ ${k*k}x⁻¹、すなわち x² ＝ ${k*k} のときです。\nx は正なので x ＝ ${k} です。`}
+ ]};
+}},
+{topic:"特有問題（1級）",kind:"applied",gen(){
+ const n=R(3,15);const fib=[1,1];for(let i=2;i<=n;i++)fib.push(fib[i-1]+fib[i-2]);
+ let a=R(30,400),b=R(7,120);let x=a,y=b,steps=0;while(y!==0){const r=x%y;x=y;y=r;steps++;}
+ const h=R(3,12);
+ return{group:true,intro:"次の問いに答えなさい。",skill:"整理技能",subs:[
+  {q:`2行${n}列の長方形を、2行1列のドミノ（回転して1行2列にしてもよい）で隙間なく敷き詰める方法は何通りありますか。`,ans:fib[n],unit:"通り",ex:`左端の置き方で場合分けすると、方法の数はフィボナッチ数列に従います。\n2行${n}列では ${fib[n]} 通りです。`},
+  {q:`ユークリッドの互除法で ${a} と ${b} の最大公約数を求めるとき、割り算を行う回数を求めなさい。ただし、余りが0になる割り算も数えます。`,ans:steps,unit:"回",ex:`互除法を順に実行すると、余りが0になるまでに割り算は ${steps} 回行われます。最大公約数は ${x} です。`},
+  {q:`${h} 枚の円盤を使うハノイの塔で、最小の手数を求めなさい。`,ans:Math.pow(2,h)-1,unit:"手",ex:`最小手数は 2^${h} － 1 です。\nよって ${Math.pow(2,h)-1} 手です。`}
+ ]};
+}},
+{topic:"線形代数（応用）",kind:"applied",gen(){
+ const a=R(-6,10),b=R(-6,10);if(a===0&&b===0)return GEN["1"].find(t=>t.topic==="線形代数（応用）").gen();
+ const lam=R(-8,12),mu=R(-8,12);
+ const s=R(2,9);let t=R(-6,9);if(t===0)t=3;
+ return{group:true,intro:"線形写像と行列に関する次の問いに答えなさい。",skill:"整理技能",subs:[
+  {q:`線形写像 f が、平面上の点 (x, y) を (${a}x ＋ ${b}y, ${2*a}x ＋ ${2*b}y) に移すとき、f の核（カーネル）の次元を求めなさい。`,ans:1,unit:"",ex:`像の第2成分は第1成分の2倍であり、写像の階数は 1 です。定義域の次元2から階数1を引くと、核の次元は 1 です。`},
+  {q:`2行2列の行列 A の第1行が (${lam}, 0)、第2行が (${t}, ${mu}) であるとき、固有値 ${lam} に対する固有ベクトルのうち第2成分が ${t} であるものの第1成分を求めなさい。`,ans:lam-mu,unit:"",ex:`固有ベクトルを (x, ${t}) とすると、第2成分の式から ${t}x ＋ ${mu} × ${t} ＝ ${lam} × ${t} となります。\n${t} で割ると x ＝ ${lam} － ${mu} ＝ ${lam-mu} です。`},
+  {q:`線形写像 f が、平面上の点 (x, y) を (${s}x, ${s}y) に移すとき、標準基底に関する f の表現行列の (1,1) 成分を求めなさい。`,ans:s,unit:"",ex:`f はすべてのベクトルを ${s} 倍する写像なので、表現行列は対角成分がともに ${s} の対角行列です。\n(1,1) 成分は ${s} です。`}
+ ]};
+}},
+{topic:"微分積分・微分方程式",kind:"applied",gen(){
+ const k=R(2,12),c=R(1,15),t=R(1,4);
+ const r=R(1,10);
+ const a=R(-10,10),b=R(-10,10);const mode=R(0,2);
+ const critX=-a/2,critY=-b/2;const minV=-(a*a+b*b)/4;
+ return{group:true,intro:"微分積分と微分方程式に関する次の問いに答えなさい。",skill:"整理技能",subs:[
+  {q:`微分方程式 y' ＝ (log ${k})y、初期条件 y(0) ＝ ${c} を満たす解について、y(${t}) の値を求めなさい。ただし log は自然対数とします。`,ans:c*Math.pow(k,t),unit:"",ex:`解は y ＝ ${c} × ${k}^x です。x ＝ ${t} では y(${t}) ＝ ${c*Math.pow(k,t)} です。`},
+  {q:`円板 x² ＋ y² ≦ ${r*r} の上で、関数 x² ＋ y² を重積分した値を kπ と書くとき、k の値を求めなさい。`,ans:fracStr(Math.pow(r,4),2),unit:"",ex:`極座標変換により、積分は角度の積分 2π に ∫ ρ³ dρ（ρ ＝ 0 から ${r} まで）を掛けたものになります。\nよって値は (${fracStr(Math.pow(r,4),2)})π となり、k ＝ ${fracStr(Math.pow(r,4),2)} です。`},
+  mode===0?
+  {q:`2変数関数 f(x, y) ＝ x² ＋ y² ＋ ${a}x ＋ ${b}y の最小値を求めなさい。`,ans:fracStr(-(a*a+b*b),4),unit:"",ex:`平方完成すると f(x, y) ＝ (x ＋ ${fracStr(a,2)})² ＋ (y ＋ ${fracStr(b,2)})² － ${fracStr(a*a+b*b,4)} となります。\nよって最小値は ${fracStr(-(a*a+b*b),4)} です。`}:
+  mode===1?
+  {q:`2変数関数 f(x, y) ＝ x² ＋ y² ＋ ${a}x ＋ ${b}y が最小値をとる点の x 座標を求めなさい。`,ans:fracStr(-a,2),unit:"",ex:`x について平方完成すると (x ＋ ${fracStr(a,2)})² の形になります。\n最小値をとるのは x ＝ ${fracStr(-a,2)} のときです。`}:
+  {q:`2変数関数 f(x, y) ＝ x² ＋ y² ＋ ${a}x ＋ ${b}y について、x で2回偏微分した値と y で2回偏微分した値の積を求めなさい。`,ans:4,unit:"",ex:`x で2回偏微分した値は 2、y で2回偏微分した値も 2 です。\n積は 2 × 2 ＝ 4 です。`}
+ ]};
+}}
+];
 
 const BLUE={
 "11":[
@@ -1888,7 +4253,45 @@ const BLUE={
  {t:"group",topic:"平方根（大問）",n:2},
  {t:"group",topic:"二次関数（大問）",n:3},
  {t:"group",topic:"相似（大問）",n:1},
- {t:"group",topic:"平均（大問）",n:2}]
+ {t:"group",topic:"平均（大問）",n:2}],
+"準2-1":[
+ {t:"calc",n:5,pool:["展開（中3）","因数分解（中3）","平方根の計算","二次方程式","有理化","円周角と三平方"],intro:"次の問いに答えなさい。",skill:"計算技能"},
+ {t:"calc",n:5,pool:["展開（多項式の積）","因数分解（たすき掛け）","有理化（共役）","二次関数の頂点","三角比の値","集合"],intro:"次の問いに答えなさい。",skill:"計算技能"},
+ {t:"calc",n:5,pool:["二次不等式","三角比の値","集合","n進法","場合の数","確率（基本）","データの分析","整数の性質"],intro:"次の問いに答えなさい。",skill:"計算技能"}],
+"準2-2":[
+ {t:"group",topic:"二次方程式の応用",n:2},
+ {t:"mix",n:1,pool:["平方根の整数部分・小数部分","整数の性質（応用）"],intro:"次の問いに答えなさい。",skill:""},
+ {t:"topic",topic:"図形の性質",n:1,intro:"次の問いに答えなさい。",skill:""},
+ {t:"group",topic:"二次関数の最大・最小",n:2},
+ {t:"topic",topic:"三角比の測量",n:1,intro:"次の問いに答えなさい。",skill:"測定技能"},
+ {t:"groupmix",pool:["確率（反復試行・余事象）","データの分析（応用）"],n:2},
+ {t:"topic",topic:"特有問題",n:1,intro:"次の問いに答えなさい。",skill:"整理技能"}],
+"2-1":[
+ {t:"calc",n:5,pool:["展開（高次）","因数分解（高次）","有理化・分数式","二次関数の最大・最小（定数）","三角比（正弦・余弦定理）","n進法（応用）","確率（さいころ・玉）"],intro:"次の問いに答えなさい。",skill:"計算技能"},
+ {t:"calc",n:5,pool:["内分点・外分点","整式の割り算","複素数の計算","高次方程式","点と直線の距離","円の方程式"],intro:"次の問いに答えなさい。",skill:"計算技能"},
+ {t:"calc",n:5,pool:["指数の計算","対数の計算","三角関数の値","数列（等差・等比）","微分（導関数）","積分（定積分）","ベクトルの内積","確率分布"],intro:"次の問いに答えなさい。",skill:"計算技能"}],
+"2-2":[
+ {t:"groupmix",pool:["二次関数の最大・最小（応用）","確率（漸化式・反復）","軌跡と領域","円と直線","数列（応用）","整数の性質（応用）","指数・対数の応用"],n:2,introPrefix:"選択問題"},
+ {t:"groupmix",pool:["二次関数の最大・最小（応用）","確率（漸化式・反復）","軌跡と領域","円と直線","数列（応用）","整数の性質（応用）","指数・対数の応用"],n:2,introPrefix:"選択問題"},
+ {t:"groupmix",pool:["二次関数の最大・最小（応用）","確率（漸化式・反復）","軌跡と領域","円と直線","数列（応用）","整数の性質（応用）","指数・対数の応用"],n:2,introPrefix:"選択問題"},
+ {t:"group",topic:"三角比・三角形",n:2,introPrefix:"必須問題"},
+ {t:"group",topic:"微分・積分（応用）",n:2,introPrefix:"必須問題"}],
+"準1-1":[
+ {t:"calc",n:3,pool:["対数不等式・方程式","図形と方程式（応用）","ベクトル（応用）","数列の和（Σ）","三角関数（応用）","指数・対数（応用）"],intro:"次の問いに答えなさい。",skill:"計算技能"},
+ {t:"calc",n:4,pool:["複素数平面","極限","微分法","積分法","2次曲線","行列","媒介変数・極座標","統計（基礎）"],intro:"次の問いに答えなさい。",skill:"計算技能"}],
+"準1-2":[
+ {t:"groupmix",pool:["複素数平面（応用）","2次曲線と極座標","行列と1次変換","数列と極限（応用）","積分の応用","確率分布と統計","特有問題（準1級）"],n:3,introPrefix:"選択問題"},
+ {t:"groupmix",pool:["複素数平面（応用）","2次曲線と極座標","行列と1次変換","数列と極限（応用）","積分の応用","確率分布と統計","特有問題（準1級）"],n:3,introPrefix:"選択問題"},
+ {t:"group",topic:"高次方程式・整式",n:3,introPrefix:"必須問題"},
+ {t:"group",topic:"微分法（応用）",n:3,introPrefix:"必須問題"}],
+"1-1":[
+ {t:"calc",n:3,pool:["代数（対称式・解と係数）","合同式・整数論","複素数と三角関数","空間図形"],intro:"次の問いに答えなさい。",skill:"計算技能"},
+ {t:"calc",n:4,pool:["行列式・固有値","線形方程式","極限・級数","微分法（応用）","積分法（応用）","重積分","確率分布（応用）","微分方程式"],intro:"次の問いに答えなさい。",skill:"計算技能"}],
+"1-2":[
+ {t:"groupmix",pool:["整数論（応用）","無限級数","確率統計（応用）","幾何・不等式","特有問題（1級）"],n:3,introPrefix:"選択問題"},
+ {t:"groupmix",pool:["整数論（応用）","無限級数","確率統計（応用）","幾何・不等式","特有問題（1級）"],n:3,introPrefix:"選択問題"},
+ {t:"group",topic:"線形代数（応用）",n:3,introPrefix:"必須問題"},
+ {t:"group",topic:"微分積分・微分方程式",n:3,introPrefix:"必須問題"}]
 };
 function buildExam(grade,kind){
   const key=kind?grade+(kind==="calc"?"-1":"-2"):grade;
@@ -1917,6 +4320,7 @@ function buildExam(grade,kind){
     }
     return null;
   }
+  const usedGroupTopics=new Set();
   slots.forEach((slot,si)=>{
     let items=[];
     if(slot.t==="calc"){
@@ -1937,13 +4341,19 @@ function buildExam(grade,kind){
       for(let i=0;i<slot.n;i++){const p=drawSingle(grade,order[i%order.length]); if(p)items.push(p);}
     }else if(slot.t==="group"){
       items=drawGroup(grade,slot.topic,slot.n)||[];
+    }else if(slot.t==="groupmix"){
+      const cands=slot.pool.filter(t=>!usedGroupTopics.has(t));
+      const topic=pick(cands.length?cands:slot.pool);
+      usedGroupTopics.add(topic);
+      items=drawGroup(grade,topic,slot.n)||[];
     }
     items.forEach((p,i)=>{
       p.daiNo=si+1; p.daiFirst=i===0;
-      if(slot.t!=="group"){
+      if(slot.t!=="group"&&slot.t!=="groupmix"){
         p.intro=slot.intro||"次の問題に答えましょう。";
         p.skill=slot.skill||"";
       }
+      if(slot.introPrefix&&p.intro)p.intro="【"+slot.introPrefix+"】"+p.intro;
       p.subLabel="（"+(i+1)+"）";
       out.push(p);
     });
@@ -2028,21 +4438,29 @@ const EXAM_SPEC={
  "11":{count:20,time:40,pass:70},"10":{count:20,time:40,pass:70},"9":{count:20,time:40,pass:70},
  "8":{count:30,time:50,pass:70},"7":{count:30,time:50,pass:70},"6":{count:30,time:50,pass:70},
 };
+const EXAM_SPEC2={
+ "5":[{count:30,time:50,pass:70,kind:"calc"},{count:20,time:60,pass:60,kind:"applied"}],
+ "4":[{count:30,time:50,pass:70,kind:"calc"},{count:20,time:60,pass:60,kind:"applied"}],
+ "3":[{count:30,time:50,pass:70,kind:"calc"},{count:20,time:60,pass:60,kind:"applied"}],
+ "準2":[{count:15,time:50,pass:70,kind:"calc"},{count:10,time:90,pass:60,kind:"applied"}],
+ "2":[{count:15,time:50,pass:70,kind:"calc"},{count:10,time:90,pass:60,kind:"applied",countLabel:"5題（小問10問）"}],
+ "準1":[{count:7,time:60,pass:70,kind:"calc"},{count:12,time:120,pass:60,kind:"applied",countLabel:"4題（小問12問）"}],
+ "1":[{count:7,time:60,pass:70,kind:"calc"},{count:12,time:120,pass:60,kind:"applied",countLabel:"4題（小問12問）"}],
+};
 function examSections(grade){
   if(EXAM_SPEC[grade]){
     const s=EXAM_SPEC[grade];
     return [{name:"本番形式",count:s.count,time:s.time,pass:s.pass,kind:null}];
   }
-  return [
-    {name:"1次（計算技能検定）",count:30,time:50,pass:70,kind:"calc"},
-    {name:"2次（数理技能検定）",count:20,time:60,pass:60,kind:"applied"},
-  ];
+  const names=["1次（計算技能検定）","2次（数理技能検定）"];
+  return EXAM_SPEC2[grade].map((s,i)=>Object.assign({name:names[i]},s));
 }
 function examInfoText(grade){
   const secs=examSections(grade);
   const gl=(GRADES.find(g=>g.id===grade)||{}).label||grade+"級";
   if(secs.length===1)return gl+"の本番形式："+secs[0].count+"問・"+secs[0].time+"分・合格基準は全問題の"+secs[0].pass+"%程度";
-  return gl+"の本番形式：1次（計算）30問・50分・合格基準70%程度 ＋ 2次（数理）20問・60分・合格基準60%程度（両方合格で級の合格）";
+  const f=s=>(s.countLabel||s.count+"問")+"・"+s.time+"分・合格基準"+s.pass+"%程度";
+  return gl+"の本番形式：1次（計算）"+f(secs[0])+" ＋ 2次（数理）"+f(secs[1])+"（両方合格で級の合格）";
 }
 let testPassPct=70, testKind=null, curSectionName="";
 let timerId=null, timerLeft=0;
@@ -2151,15 +4569,23 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 function fracHTML(s){
   let h=esc(s);
   const F=(t,b)=>'<span class="frac"><span class="top">'+t+'</span><span class="bot">'+b+'</span></span>';
-  h=h.replace(/\(([\da-z\s＋+－\-×÷]+)\)\s*\/\s*(\d+)/g,(m,t,b)=>F(t,b));
-  h=h.replace(/(?<![\d\/])(\d+\s*×\s*\d+)\s*\/\s*(\d+\s*×\s*\d+)/g,(m,t,b)=>F(t,b));
-  h=h.replace(/(?<![\d\/])(\d+\s*×\s*\d+)\s*\/\s*(\d+)/g,(m,t,b)=>F(t,b));
+  h=h.replace(/(?<![A-Za-z0-9])\(((?:[^()]|\([^()]*\))+)\)\s*\/\s*(\d+)/g,(m,t,b)=>F(t,b));
+  h=h.replace(/(?<![\d\/])(\d+\s*×\s*\d+)\s*\/\s*(\d+\s*×\s*\d+)(?!\s*\/)/g,(m,t,b)=>F(t,b));
+  h=h.replace(/(?<![\d\/])(\d+\s*×\s*\d+)\s*\/\s*(\d+)(?!\s*\/)/g,(m,t,b)=>F(t,b));
   h=h.replace(/(?<![\d\/√])(√?\d+)\s*\/\s*(√\d+)/g,(m,t,b)=>F(t,b));
   h=h.replace(/(?<![\d\/])(√\d+)\s*\/\s*(\d+)/g,(m,t,b)=>F(t,b));
   h=h.replace(/(?<![A-Za-z0-9\/])([a-z])\s*\/\s*([a-z])(?![A-Za-z0-9])/g,(m,t,b)=>F(t,b));
   h=h.replace(/(?<![\d\/])(\d+)\s*\/\s*([a-z])(?![A-Za-z0-9])/g,(m,t,b)=>F(t,b));
   h=h.replace(/(?<![A-Za-z0-9\/])([a-z])\s*\/\s*(\d+)/g,(m,t,b)=>F(t,b));
   h=h.replace(/(\d+)\s*\/\s*(\d+)/g,(m,t,b)=>F(t,b));
+  h=h.replace(/\^\s*\(([^()]+)\)/g,'<sup>$1</sup>');
+  h=h.replace(/\^\s*(-?\d+)/g,'<sup>$1</sup>');
+  h=h.replace(/\^\s*([a-zπ])/g,'<sup>$1</sup>');
+  h=h.replace(/(∫)_(\d+|[a-z])/g,'$1<sub>$2</sub>');
+  h=h.replace(/＋\s*-/g,'－ ');
+  h=h.replace(/－\s*-/g,'＋ ');
+  h=h.replace(/-(\d)/g,'－$1');
+  h=h.replace(/-(?=<span class="frac">)/g,'－');
   return h;
 }
 $("pAnsToggle").onclick=()=>{printWithAns=!printWithAns;$("pAnsToggle").classList.toggle("sel",printWithAns);$("pAnsToggle").textContent=printWithAns?"解答・解説つき（別ページ）":"解答・解説なし";};
@@ -2219,7 +4645,7 @@ function makeExamPrint(){
   const gradeLabel=(GRADES.find(g=>g.id===curGrade)||{}).label||curGrade+"級";
   const data=secs.map(sec=>({sec:sec,problems:buildExam(curGrade,sec.kind)}));
   /* 表紙（本番の冊子風） */
-  const examName=(+curGrade>=6?"算数検定":"数学検定");
+  const examName=(["11","10","9","8","7","6"].indexOf(curGrade)>=0?"算数検定":"数学検定");
   let prob='';
   prob+='<div class="cover"><div class="coverTop">';
   prob+='<div class="coverGrade"><span class="coverGradeNum">'+esc(curGrade)+'</span><span class="coverGradeKyuu">級</span></div>';
@@ -2227,7 +4653,7 @@ function makeExamPrint(){
   prob+='<div class="coverBar"></div>';
   prob+='<div class="coverMeta"><span>名前：<span class="blank"></span></span><span>日付：<span class="blankS"></span></span></div>';
   prob+='<table class="coverInfo"><tr><th>区分</th><th>問題数</th><th>検定時間</th><th>合格基準</th></tr>';
-  data.forEach(d=>{ prob+='<tr><td>'+esc(data.length>1?d.sec.name:examName)+'</td><td>'+d.sec.count+'問</td><td>'+d.sec.time+'分</td><td>全問題の'+d.sec.pass+'%程度</td></tr>'; });
+  data.forEach(d=>{ prob+='<tr><td>'+esc(data.length>1?d.sec.name:examName)+'</td><td>'+esc(d.sec.countLabel||d.sec.count+'問')+'</td><td>'+d.sec.time+'分</td><td>全問題の'+d.sec.pass+'%程度</td></tr>'; });
   prob+='</table>';
   prob+='<div class="coverNotes">・答えは最後の「解答用紙」に書きなさい。計算は問題用紙の余白を使ってかまいません。<br>・問題数・検定時間・合格基準は実際の検定の形式に合わせています。問題は出題範囲と形式を参考に自動生成したオリジナル問題です。</div></div>';
   prob+='<div class="pageBreak"></div>';
